@@ -1,0 +1,215 @@
+/* Pickora hero — One table. Three buys. (scroll scrub) */
+
+.scrub-hero {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background:
+    radial-gradient(120% 80% at 12% 0%, rgba(255, 244, 220, 0.55), transparent 55%),
+    linear-gradient(180deg, var(--paper, #f5f2ec) 0%, var(--paper, #f5f2ec) 70%, transparent 100%);
+}
+
+.scrub-hero-track {
+  height: 220vh;
+  position: relative;
+}
+
+.scrub-hero-sticky {
+  position: sticky;
+  top: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: clamp(8px, 1.4vw, 14px);
+  padding: clamp(56px, 8vh, 72px) 0 clamp(12px, 2vh, 20px);
+  box-sizing: border-box;
+}
+
+.scrub-hero-copy {
+  display: grid;
+  gap: 8px;
+  max-width: 720px;
+}
+
+.scrub-kicker {
+  margin: 0;
+  font-family: var(--font-mono, "Space Mono", monospace);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted, #6b645c);
+}
+
+.scrub-title {
+  margin: 0;
+  font-family: var(--font-display, Fraunces, serif);
+  font-size: clamp(2rem, 4.6vw, 3.4rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  color: var(--ink, #1c1916);
+}
+
+.scrub-title em {
+  font-family: var(--font-serif, "Cormorant Garamond", serif);
+  font-style: italic;
+  font-weight: 600;
+  color: var(--accent, #c45c26);
+}
+
+.scrub-dek {
+  margin: 0;
+  max-width: 46ch;
+  font-family: var(--font-body, "Work Sans", sans-serif);
+  font-size: clamp(0.92rem, 1.2vw, 1.05rem);
+  line-height: 1.45;
+  color: var(--ink-muted, #6b645c);
+}
+
+.scrub-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.scrub-stage-wrap {
+  display: grid;
+  gap: 14px;
+}
+
+.scrub-stage {
+  position: relative;
+  width: min(980px, calc(100% - 32px));
+  margin: 0 auto;
+  aspect-ratio: 16 / 9;
+  max-height: min(48vh, 520px);
+  border-radius: 18px;
+  overflow: hidden;
+  background: #d9d0c3;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.35) inset,
+    0 24px 48px rgba(28, 22, 14, 0.18);
+}
+
+.scrub-video,
+.scrub-poster-fallback {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.scrub-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.scrub-chip {
+  appearance: none;
+  border: 1px solid rgba(40, 32, 24, 0.14);
+  background: rgba(255, 252, 247, 0.88);
+  color: var(--ink, #1c1916);
+  border-radius: 999px;
+  padding: 10px 16px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 7.5rem;
+  cursor: pointer;
+  font: inherit;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.scrub-chip:hover {
+  border-color: rgba(196, 92, 38, 0.45);
+  transform: translateY(-1px);
+}
+
+.scrub-chip[aria-selected="true"] {
+  border-color: var(--accent, #c45c26);
+  background: #fff;
+  box-shadow: 0 8px 22px rgba(196, 92, 38, 0.16);
+}
+
+.scrub-chip-label {
+  font-family: var(--font-body, "Work Sans", sans-serif);
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.scrub-chip-meta {
+  font-family: var(--font-mono, "Space Mono", monospace);
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted, #6b645c);
+}
+
+.scrub-hint {
+  margin: 0 auto;
+  text-align: center;
+  font-family: var(--font-mono, "Space Mono", monospace);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted, #6b645c);
+  opacity: 0.85;
+}
+
+html[data-theme="night"] .scrub-hero {
+  background:
+    radial-gradient(120% 80% at 12% 0%, rgba(60, 48, 32, 0.45), transparent 55%),
+    linear-gradient(180deg, #0e1113 0%, #0e1113 70%, transparent 100%);
+}
+
+html[data-theme="night"] .scrub-title { color: #f3eee6; }
+html[data-theme="night"] .scrub-dek,
+html[data-theme="night"] .scrub-kicker,
+html[data-theme="night"] .scrub-hint,
+html[data-theme="night"] .scrub-chip-meta { color: #b7aea2; }
+html[data-theme="night"] .scrub-chip {
+  background: rgba(24, 26, 28, 0.9);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #f3eee6;
+}
+html[data-theme="night"] .scrub-chip[aria-selected="true"] {
+  background: #1a1d20;
+  border-color: #e08a55;
+}
+
+@media (max-width: 720px) {
+  .scrub-hero-track { height: 200vh; }
+  .scrub-hero-sticky {
+    padding-top: 72px;
+    gap: 10px;
+  }
+  .scrub-stage {
+    width: calc(100% - 20px);
+    border-radius: 14px;
+  }
+  .scrub-chip {
+    flex: 1 1 calc(33.33% - 10px);
+    min-width: 0;
+    padding: 8px 10px;
+  }
+  .scrub-chip-label { font-size: 0.8rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrub-hero-track { height: auto; }
+  .scrub-hero-sticky {
+    position: relative;
+    min-height: 0;
+    padding-bottom: 28px;
+  }
+  .scrub-hint { display: none; }
+}

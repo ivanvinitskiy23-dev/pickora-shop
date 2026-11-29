@@ -1,1939 +1,282 @@
-<!DOCTYPE html>
-<html lang="en-US">
-<head><meta charset="UTF-8">
-	
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="max-image-preview:large">
-<title>Products – Pickora</title>
-<link rel="dns-prefetch" href="//www.googletagmanager.com">
-<style id="pk-global-reset-inline-css">
-*, *::before, *::after { box-sizing: border-box; }
-html, body { max-width: 100%; overflow-x: clip; }
-</style>
-<style id="pk-tap-targets-inline-css">
-/* Touch targets — mobile only; do not force burger/close visible on desktop */
-@media (max-width: 991px) {
-  .wp-block-navigation__responsive-container-open,
-  .wp-block-navigation__responsive-container-close {
-    min-width: 44px !important;
-    min-height: 44px !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    padding: 10px !important;
-    margin: -10px !important;
-  }
-  .wp-block-navigation__responsive-container-open {
-    display: flex !important;
-  }
-}
-.wp-block-social-links .wp-social-link {
-  min-width: 44px !important;
-  min-height: 44px !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-}
-.pk-filter-btn, .categories-filter button {
-  min-height: 44px !important;
-  padding-block: 10px !important;
-}
-
-/* Hide mobile nav icons on desktop */
-@media (min-width: 992px) {
-  .wp-block-navigation__responsive-container-open,
-  .wp-block-navigation__responsive-container-close,
-  .wp-block-navigation__responsive-container-open:not(.always-show) {
-    display: none !important;
-  }
-  header.site-header .wp-block-navigation__responsive-container:not(.is-menu-open):not(.has-modal-open) {
-    display: block !important;
-    position: static !important;
-    width: auto !important;
-    height: auto !important;
-    overflow: visible !important;
-    background: transparent !important;
-  }
-  header.site-header .wp-block-navigation__responsive-container:not(.is-menu-open):not(.has-modal-open) .wp-block-navigation__responsive-close,
-  header.site-header .wp-block-navigation__responsive-container:not(.is-menu-open):not(.has-modal-open) .wp-block-navigation__responsive-dialog {
-    display: contents !important;
-  }
-  header.site-header .wp-block-navigation__responsive-container-content {
-    display: flex !important;
-    visibility: visible !important;
-    position: static !important;
-    padding: 0 !important;
-  }
-}
-
-/* Header: logo left, menu right, one horizontal line */
-header.site-header .hostinger-ai-menu-wrapper {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  gap: 24px !important;
-  grid-template-columns: none !important;
-}
-header.site-header .hostinger-ai-site-navigation-wrapper {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: flex-end !important;
-  margin-left: auto !important;
-}
-header.site-header .hostinger-ai-site-navigation.wp-block-navigation {
-  display: flex !important;
-  align-items: center !important;
-}
-</style>
-
-<style id="wp-img-auto-sizes-contain-inline-css">
-img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
-/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
-</style>
-
-<style id="wp-block-site-title-inline-css">
-.wp-block-site-title{box-sizing:border-box}.wp-block-site-title :where(a){color:inherit;font-family:inherit;font-size:inherit;font-style:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit;text-decoration:inherit}
-/*# sourceURL=https://pickora.shop/wp-includes/blocks/site-title/style.min.css */
-</style>
-<style id="wp-block-group-inline-css">
-.wp-block-group{box-sizing:border-box}:where(.wp-block-group.wp-block-group-is-layout-constrained){position:relative}
-/*# sourceURL=https://pickora.shop/wp-includes/blocks/group/style.min.css */
-</style>
-<style id="wp-block-navigation-link-inline-css">
-.wp-block-navigation .wp-block-navigation-item__label{overflow-wrap:break-word}.wp-block-navigation .wp-block-navigation-item__description{display:none}.link-ui-tools{outline:1px solid #f0f0f0;padding:8px}.link-ui-block-inserter{padding-top:8px}.link-ui-block-inserter__back{margin-left:8px;text-transform:uppercase}
-/*# sourceURL=https://pickora.shop/wp-includes/blocks/navigation-link/style.min.css */
-</style>
-<link rel="stylesheet" id="wp-block-navigation-css" href="https://pickora.shop/wp-includes/blocks/navigation/style.min.css?ver=7.0" media="all">
-<style id="wp-block-post-content-inline-css">
-.wp-block-post-content{display:flow-root}
-/*# sourceURL=https://pickora.shop/wp-includes/blocks/post-content/style.min.css */
-</style>
-<style id="wp-block-heading-inline-css">
-h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-background,h3:where(.wp-block-heading).has-background,h4:where(.wp-block-heading).has-background,h5:where(.wp-block-heading).has-background,h6:where(.wp-block-heading).has-background{padding:1.25em 2.375em}h1.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h1.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h2.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h2.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h3.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h3.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h4.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h4.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h5.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h5.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h6.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h6.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]){rotate:180deg}
-/*# sourceURL=https://pickora.shop/wp-includes/blocks/heading/style.min.css */
-</style>
-<style id="wp-block-paragraph-inline-css">
-.is-small-text{font-size:.875em}.is-regular-text{font-size:1em}.is-large-text{font-size:2.25em}.is-larger-text{font-size:3em}.has-drop-cap:not(:focus):first-letter{float:left;font-size:8.4em;font-style:normal;font-weight:100;line-height:.68;margin:.05em .1em 0 0;text-transform:uppercase}body.rtl .has-drop-cap:not(:focus):first-letter{float:none;margin-left:.1em}p.has-drop-cap.has-background{overflow:hidden}:root :where(p.has-background){padding:1.25em 2.375em}:where(p.has-text-color:not(.has-link-color)) a{color:inherit}p.has-text-align-left[style*="writing-mode:vertical-lr"],p.has-text-align-right[style*="writing-mode:vertical-rl"]{rotate:180deg}
-/*# sourceURL=https://pickora.shop/wp-includes/blocks/paragraph/style.min.css */
-</style>
-<style id="wp-block-social-links-inline-css">
-.wp-block-social-links{background:none;box-sizing:border-box;margin-left:0;padding-left:0;padding-right:0;text-indent:0}.wp-block-social-links .wp-social-link a,.wp-block-social-links .wp-social-link a:hover{border-bottom:0;box-shadow:none;text-decoration:none}.wp-block-social-links .wp-social-link svg{height:1em;width:1em}.wp-block-social-links .wp-social-link span:not(.screen-reader-text){font-size:.65em;margin-left:.5em;margin-right:.5em}.wp-block-social-links.has-small-icon-size{font-size:16px}.wp-block-social-links,.wp-block-social-links.has-normal-icon-size{font-size:24px}.wp-block-social-links.has-large-icon-size{font-size:36px}.wp-block-social-links.has-huge-icon-size{font-size:48px}.wp-block-social-links.aligncenter{display:flex;justify-content:center}.wp-block-social-links.alignright{justify-content:flex-end}.wp-block-social-link{border-radius:9999px;display:block}@media not (prefers-reduced-motion){.wp-block-social-link{transition:transform .1s ease}}.wp-block-social-link{height:auto}.wp-block-social-link a{align-items:center;display:flex;line-height:0}.wp-block-social-link:hover{transform:scale(1.1)}.wp-block-social-links .wp-block-social-link.wp-social-link{display:inline-block;margin:0;padding:0}.wp-block-social-links .wp-block-social-link.wp-social-link .wp-block-social-link-anchor,.wp-block-social-links .wp-block-social-link.wp-social-link .wp-block-social-link-anchor svg,.wp-block-social-links .wp-block-social-link.wp-social-link .wp-block-social-link-anchor:active,.wp-block-social-links .wp-block-social-link.wp-social-link .wp-block-social-link-anchor:hover,.wp-block-social-links .wp-block-social-link.wp-social-link .wp-block-social-link-anchor:visited{fill:currentColor;color:currentColor}:where(.wp-block-social-links:not(.is-style-logos-only)) .wp-social-link{background-color:#f0f0f0;color:#444}:where(.wp-block-social-links:not(.is-style-logos-only)) .wp-social-link-amazon{background-color:#f90;color:#fff}:where(.wp-block-social-links:not(.is-style-logos-only)) .wp-social-link-bandcamp{background-color:#1ea0c3;color:#fff}:where(.wp-block-social-links:not(.is-style-logos-only)) .wp-social-link-behance{background-color:#0757fe;color:#fff}:where(.wp-block-social-links:not(.is-style-logos-only)) .wp-social-link-bluesky{background-color:#0a7aff;color:#fff}:where(.wp-block-social-links:not(.is-style-logos-only)) .wp-social-link-codepen{background-color:#1e1f26;color:#fff}:where(.wp-block-social-links:not(.is-style-logos-only)) .wp-social-link-deviantart{background-color:#02e49b;color:#fff}:where(.wp-block-social-links:not(.is-style-logos-only)) .wp-social-link-discord{background-color:#5865f2;color:#fff}:where(.wp-block-social-links:not(.is-style-logos-only)) .wp-social-link-dribbble{background-color:#e94c89;color:#fff}:where(.wp-block-social-links:not(.is-style-logos-only)) .wp-social-link-dropbox{background-color:#4280ff;color:#fff}:where(.wp-block-social-links:not(.is-style-logos-only)) .wp-social-link-etsy{background-color:#f45800;color:#fff}:where(.wp-block-social-links:not(.is-style-logos-only)) .wp-social-link-facebook{background-color:#0866ff;color:#fff}:where(.wp-block-social-links:not(.is-style-logos-only)) .wp-social-link-fivehundredpx{background-color:#000;color:#fff}:where(.wp-block-social-links:not(.is-style-logos-only)) .wp-social-link-flickr{background-color:#0461dd;color:#fff}:where(.wp-block-social-links:not(.is-style-logos-only)) .wp-social-link-foursquare{background-color:#e65678;color:#fff}:where(.wp-block-social-links:not(.is-style-logos-only)) .wp-social-link-github{background-color:#24292d;color:#fff}:where(.wp-block-social-links:not(.is-style-logos-only)) .wp-social-link-goodreads{background-color:#eceadd;color:#382110}:where(.wp-block-social-links:not(.is-style-logos-only)) .wp-social-link-google{background-color:#ea4434;color:#fff}:where(.wp-block-social-links:not(.is-style-logos-only)) .wp-social-link-gravatar{background-color:#1d4fc4;color:#fff}:where(.wp-block-social-links:not(.is-style-logos-only)) .wp-social-link-instagram{background-color:#f00075;color:#fff}:where(.wp-block-social-links:not(.is-style-logos-only)) .wp-social-link-lastfm{background-color:#e21b24;color:#fff}:where(.wp-block-social-links:not(.is-style-logos-only)) .wp-social-link-linkedin{background-color:#0d66c2;color:#fff}:where(.wp-block-social-links:not(.is-style-logos-only)) .wp-social-link-mastodon{background-color:#3288d4;color:#fff}:where(.wp-block-social-links:not(.is-style-logos-only)) .wp-social-link-medium{background-color:#000;color:#fff}:where(.wp-block-social-links:not(.is-style-logos-only)) .wp-social-link-meetup{background-color:#f6405f;color:#fff}:where(.wp-block-social-links:not(.is-style-logos-only)) .wp-social-link-patreon{background-color:#000;color:#fff}:where(.wp-block-social-links:not(.is-style-logos-only)) .wp-social-link-pinterest{background-color:#e60122;color:#fff}:where(.wp-block-social-links:not(.is-style-logos-only)) .wp-social-link-pocket{background-color:#ef4155;color:#fff}:where(.wp-block-social-links:not(.is-style-logos-only)) .wp-social-link-reddit{background-color:#ff4500;color:#fff}:where(.wp-block-social-links:not(.is-style-logos-only)) .wp-social-link-skype{background-color:#0478d7;color:#fff}:where(.wp-block-social-links:not(.is-style-logos-only)) .wp-social-link-snapchat{stroke:#000;background-color:#fefc00;color:#fff}:where(.wp-block-social-links:not(.is-style-logos-only)) .wp-social-link-soundcloud{background-color:#ff5600;color:#fff}:where(.wp-block-social-links:not(.is-style-logos-only)) .wp-social-link-spotify{background-color:#1bd760;color:#fff}:where(.wp-block-social-links:not(.is-style-logos-only)) .wp-social-link-telegram{background-color:#2aabee;color:#fff}:where(.wp-block-social-links:not(.is-style-logos-only)) .wp-social-link-threads{background-color:#000;color:#fff}:where(.wp-block-social-links:not(.is-style-logos-only)) .wp-social-link-tiktok{background-color:#000;color:#fff}:where(.wp-block-social-links:not(.is-style-logos-only)) .wp-social-link-tumblr{background-color:#011835;color:#fff}:where(.wp-block-social-links:not(.is-style-logos-only)) .wp-social-link-twitch{background-color:#6440a4;color:#fff}:where(.wp-block-social-links:not(.is-style-logos-only)) .wp-social-link-twitter{background-color:#1da1f2;color:#fff}:where(.wp-block-social-links:not(.is-style-logos-only)) .wp-social-link-vimeo{background-color:#1eb7ea;color:#fff}:where(.wp-block-social-links:not(.is-style-logos-only)) .wp-social-link-vk{background-color:#4680c2;color:#fff}:where(.wp-block-social-links:not(.is-style-logos-only)) .wp-social-link-wordpress{background-color:#3499cd;color:#fff}:where(.wp-block-social-links:not(.is-style-logos-only)) .wp-social-link-whatsapp{background-color:#25d366;color:#fff}:where(.wp-block-social-links:not(.is-style-logos-only)) .wp-social-link-x{background-color:#000;color:#fff}:where(.wp-block-social-links:not(.is-style-logos-only)) .wp-social-link-yelp{background-color:#d32422;color:#fff}:where(.wp-block-social-links:not(.is-style-logos-only)) .wp-social-link-youtube{background-color:red;color:#fff}:where(.wp-block-social-links.is-style-logos-only) .wp-social-link{background:none}:where(.wp-block-social-links.is-style-logos-only) .wp-social-link svg{height:1.25em;width:1.25em}:where(.wp-block-social-links.is-style-logos-only) .wp-social-link-amazon{color:#f90}:where(.wp-block-social-links.is-style-logos-only) .wp-social-link-bandcamp{color:#1ea0c3}:where(.wp-block-social-links.is-style-logos-only) .wp-social-link-behance{color:#0757fe}:where(.wp-block-social-links.is-style-logos-only) .wp-social-link-bluesky{color:#0a7aff}:where(.wp-block-social-links.is-style-logos-only) .wp-social-link-codepen{color:#1e1f26}:where(.wp-block-social-links.is-style-logos-only) .wp-social-link-deviantart{color:#02e49b}:where(.wp-block-social-links.is-style-logos-only) .wp-social-link-discord{color:#5865f2}:where(.wp-block-social-links.is-style-logos-only) .wp-social-link-dribbble{color:#e94c89}:where(.wp-block-social-links.is-style-logos-only) .wp-social-link-dropbox{color:#4280ff}:where(.wp-block-social-links.is-style-logos-only) .wp-social-link-etsy{color:#f45800}:where(.wp-block-social-links.is-style-logos-only) .wp-social-link-facebook{color:#0866ff}:where(.wp-block-social-links.is-style-logos-only) .wp-social-link-fivehundredpx{color:#000}:where(.wp-block-social-links.is-style-logos-only) .wp-social-link-flickr{color:#0461dd}:where(.wp-block-social-links.is-style-logos-only) .wp-social-link-foursquare{color:#e65678}:where(.wp-block-social-links.is-style-logos-only) .wp-social-link-github{color:#24292d}:where(.wp-block-social-links.is-style-logos-only) .wp-social-link-goodreads{color:#382110}:where(.wp-block-social-links.is-style-logos-only) .wp-social-link-google{color:#ea4434}:where(.wp-block-social-links.is-style-logos-only) .wp-social-link-gravatar{color:#1d4fc4}:where(.wp-block-social-links.is-style-logos-only) .wp-social-link-instagram{color:#f00075}:where(.wp-block-social-links.is-style-logos-only) .wp-social-link-lastfm{color:#e21b24}:where(.wp-block-social-links.is-style-logos-only) .wp-social-link-linkedin{color:#0d66c2}:where(.wp-block-social-links.is-style-logos-only) .wp-social-link-mastodon{color:#3288d4}:where(.wp-block-social-links.is-style-logos-only) .wp-social-link-medium{color:#000}:where(.wp-block-social-links.is-style-logos-only) .wp-social-link-meetup{color:#f6405f}:where(.wp-block-social-links.is-style-logos-only) .wp-social-link-patreon{color:#000}:where(.wp-block-social-links.is-style-logos-only) .wp-social-link-pinterest{color:#e60122}:where(.wp-block-social-links.is-style-logos-only) .wp-social-link-pocket{color:#ef4155}:where(.wp-block-social-links.is-style-logos-only) .wp-social-link-reddit{color:#ff4500}:where(.wp-block-social-links.is-style-logos-only) .wp-social-link-skype{color:#0478d7}:where(.wp-block-social-links.is-style-logos-only) .wp-social-link-snapchat{stroke:#000;color:#fff}:where(.wp-block-social-links.is-style-logos-only) .wp-social-link-soundcloud{color:#ff5600}:where(.wp-block-social-links.is-style-logos-only) .wp-social-link-spotify{color:#1bd760}:where(.wp-block-social-links.is-style-logos-only) .wp-social-link-telegram{color:#2aabee}:where(.wp-block-social-links.is-style-logos-only) .wp-social-link-threads{color:#000}:where(.wp-block-social-links.is-style-logos-only) .wp-social-link-tiktok{color:#000}:where(.wp-block-social-links.is-style-logos-only) .wp-social-link-tumblr{color:#011835}:where(.wp-block-social-links.is-style-logos-only) .wp-social-link-twitch{color:#6440a4}:where(.wp-block-social-links.is-style-logos-only) .wp-social-link-twitter{color:#1da1f2}:where(.wp-block-social-links.is-style-logos-only) .wp-social-link-vimeo{color:#1eb7ea}:where(.wp-block-social-links.is-style-logos-only) .wp-social-link-vk{color:#4680c2}:where(.wp-block-social-links.is-style-logos-only) .wp-social-link-whatsapp{color:#25d366}:where(.wp-block-social-links.is-style-logos-only) .wp-social-link-wordpress{color:#3499cd}:where(.wp-block-social-links.is-style-logos-only) .wp-social-link-x{color:#000}:where(.wp-block-social-links.is-style-logos-only) .wp-social-link-yelp{color:#d32422}:where(.wp-block-social-links.is-style-logos-only) .wp-social-link-youtube{color:red}.wp-block-social-links.is-style-pill-shape .wp-social-link{width:auto}:root :where(.wp-block-social-links .wp-social-link a){padding:.25em}:root :where(.wp-block-social-links.is-style-logos-only .wp-social-link a){padding:0}:root :where(.wp-block-social-links.is-style-pill-shape .wp-social-link a){padding-left:.6666666667em;padding-right:.6666666667em}.wp-block-social-links:not(.has-icon-color):not(.has-icon-background-color) .wp-social-link-snapchat .wp-block-social-link-label{color:#000}
-/*# sourceURL=https://pickora.shop/wp-includes/blocks/social-links/style.min.css */
-</style>
-<style id="wp-block-columns-inline-css">
-.wp-block-columns{box-sizing:border-box;display:flex;flex-wrap:wrap!important}@media (min-width:782px){.wp-block-columns{flex-wrap:nowrap!important}}.wp-block-columns{align-items:normal!important}.wp-block-columns.are-vertically-aligned-top{align-items:flex-start}.wp-block-columns.are-vertically-aligned-center{align-items:center}.wp-block-columns.are-vertically-aligned-bottom{align-items:flex-end}@media (max-width:781px){.wp-block-columns:not(.is-not-stacked-on-mobile)>.wp-block-column{flex-basis:100%!important}}@media (min-width:782px){.wp-block-columns:not(.is-not-stacked-on-mobile)>.wp-block-column{flex-basis:0;flex-grow:1}.wp-block-columns:not(.is-not-stacked-on-mobile)>.wp-block-column[style*=flex-basis]{flex-grow:0}}.wp-block-columns.is-not-stacked-on-mobile{flex-wrap:nowrap!important}.wp-block-columns.is-not-stacked-on-mobile>.wp-block-column{flex-basis:0;flex-grow:1}.wp-block-columns.is-not-stacked-on-mobile>.wp-block-column[style*=flex-basis]{flex-grow:0}:where(.wp-block-columns){margin-bottom:1.75em}:where(.wp-block-columns.has-background){padding:1.25em 2.375em}.wp-block-column{flex-grow:1;min-width:0;overflow-wrap:break-word;word-break:break-word}.wp-block-column.is-vertically-aligned-top{align-self:flex-start}.wp-block-column.is-vertically-aligned-center{align-self:center}.wp-block-column.is-vertically-aligned-bottom{align-self:flex-end}.wp-block-column.is-vertically-aligned-stretch{align-self:stretch}.wp-block-column.is-vertically-aligned-bottom,.wp-block-column.is-vertically-aligned-center,.wp-block-column.is-vertically-aligned-top{width:100%}
-/*# sourceURL=https://pickora.shop/wp-includes/blocks/columns/style.min.css */
-</style>
-<style id="wp-block-library-inline-css">
-:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{word-wrap:normal!important;border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style*=border-color]){border-style:solid}html :where([style*=border-top-color]){border-top-style:solid}html :where([style*=border-right-color]){border-right-style:solid}html :where([style*=border-bottom-color]){border-bottom-style:solid}html :where([style*=border-left-color]){border-left-style:solid}html :where([style*=border-width]){border-style:solid}html :where([style*=border-top-width]){border-top-style:solid}html :where([style*=border-right-width]){border-right-style:solid}html :where([style*=border-bottom-width]){border-bottom-style:solid}html :where([style*=border-left-width]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}
-/*# sourceURL=/wp-includes/css/dist/block-library/common.min.css */
-</style>
-<style id="global-styles-inline-css">
-:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--color--color-1: #F5FAFF;--wp--preset--color--color-2: #15223B;--wp--preset--color--color-3: #2075d2;--wp--preset--color--light: #ffffff;--wp--preset--color--dark: #0d141a;--wp--preset--color--grey: #B8C0CC;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--gradient--gradient-one: linear-gradient(135deg, #2075d2 0%, linear-gradient(90deg, #F5FAFF 0%, #2077d5 50%, #43e6b2 100%) 100%);--wp--preset--font-size--small: 12px;--wp--preset--font-size--medium: 16px;--wp--preset--font-size--large: 18px;--wp--preset--font-size--x-large: 38px;--wp--preset--font-size--xx-large: 60px;--wp--preset--font-family--system: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",sans-serif;--wp--preset--font-family--serif: "Times New Roman","New York",Times,"Noto Serif",serif;--wp--preset--font-family--monospace: Consolas,Menlo,Monaco,"SF Mono","DejaVu Sans Mono","Roboto Mono","Courier New",Courier,monospace;--wp--preset--font-family--dmsans: DMSans, sans-serif;--wp--preset--font-family--caudex: Caudex, serif;--wp--preset--font-family--cormorant: Cormorant, serif;--wp--preset--font-family--dmserif-display: DMSerifDisplay, serif;--wp--preset--font-family--firasans: FiraSans, sans-serif;--wp--preset--font-family--gruppo: Gruppo, sans-serif;--wp--preset--font-family--junge: Junge, serif;--wp--preset--font-family--montserrat: Montserrat, sans-serif;--wp--preset--font-family--nunitosans: NunitoSans, sans-serif;--wp--preset--font-family--playfairdisplay: PlayfairDisplay, serif;--wp--preset--font-family--poppins: Poppins, sans-serif;--wp--preset--font-family--prompt: Prompt, sans-serif;--wp--preset--font-family--prostoone: ProstoOne, sans-serif;--wp--preset--font-family--roboto: Roboto, sans-serif;--wp--preset--font-family--titilliumweb: TitilliumWeb, sans-serif;--wp--preset--font-family--trirong: Trirong, serif;--wp--preset--font-family--lato: Lato, sans-serif;--wp--preset--font-family--ibm-plex-mono: IBM Plex Mono, monospace, sans-serif;--wp--preset--font-family--prata: Prata, serif;--wp--preset--font-family--catamaran: Catamaran, sans-serif;--wp--preset--font-family--open-sans: Open Sans, sans-serif;--wp--preset--font-family--manrope: Manrope, sans-serif;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}:root { --wp--style--global--content-size: 700px;--wp--style--global--wide-size: 1100px; }:where(body) { margin: 0; }.wp-site-blocks { padding-top: var(--wp--style--root--padding-top); padding-bottom: var(--wp--style--root--padding-bottom); }.has-global-padding { padding-right: var(--wp--style--root--padding-right); padding-left: var(--wp--style--root--padding-left); }.has-global-padding > .alignfull { margin-right: calc(var(--wp--style--root--padding-right) * -1); margin-left: calc(var(--wp--style--root--padding-left) * -1); }.has-global-padding :where(:not(.alignfull.is-layout-flow) > .has-global-padding:not(.wp-block-block, .alignfull)) { padding-right: 0; padding-left: 0; }.has-global-padding :where(:not(.alignfull.is-layout-flow) > .has-global-padding:not(.wp-block-block, .alignfull)) > .alignfull { margin-left: 0; margin-right: 0; }.wp-site-blocks > .alignleft { float: left; margin-right: 2em; }.wp-site-blocks > .alignright { float: right; margin-left: 2em; }.wp-site-blocks > .aligncenter { justify-content: center; margin-left: auto; margin-right: auto; }:where(.wp-site-blocks) > * { margin-block-start: 40px; margin-block-end: 0; }:where(.wp-site-blocks) > :first-child { margin-block-start: 0; }:where(.wp-site-blocks) > :last-child { margin-block-end: 0; }:root { --wp--style--block-gap: 40px; }:root :where(.is-layout-flow) > :first-child{margin-block-start: 0;}:root :where(.is-layout-flow) > :last-child{margin-block-end: 0;}:root :where(.is-layout-flow) > *{margin-block-start: 40px;margin-block-end: 0;}:root :where(.is-layout-constrained) > :first-child{margin-block-start: 0;}:root :where(.is-layout-constrained) > :last-child{margin-block-end: 0;}:root :where(.is-layout-constrained) > *{margin-block-start: 40px;margin-block-end: 0;}:root :where(.is-layout-flex){gap: 40px;}:root :where(.is-layout-grid){gap: 40px;}.is-layout-flow > .alignleft{float: left;margin-inline-start: 0;margin-inline-end: 2em;}.is-layout-flow > .alignright{float: right;margin-inline-start: 2em;margin-inline-end: 0;}.is-layout-flow > .aligncenter{margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > .alignleft{float: left;margin-inline-start: 0;margin-inline-end: 2em;}.is-layout-constrained > .alignright{float: right;margin-inline-start: 2em;margin-inline-end: 0;}.is-layout-constrained > .aligncenter{margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > :where(:not(.alignleft):not(.alignright):not(.alignfull)){max-width: var(--wp--style--global--content-size);margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > .alignwide{max-width: var(--wp--style--global--wide-size);}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{color: var(--wp--preset--color--contrast);font-family: Open Sans, sans-serif;font-size: var(--wp--preset--font-size--medium);line-height: 1.5;--wp--style--root--padding-top: 0px;--wp--style--root--padding-right: var(--wp--preset--spacing--50);--wp--style--root--padding-bottom: 0px;--wp--style--root--padding-left: var(--wp--preset--spacing--50);}a:where(:not(.wp-element-button)){color: var(--wp--preset--color--contrast);}:root :where(a:where(:not(.wp-element-button)):hover){color: var(--wp--preset--color--contrast);text-decoration: none;}:root :where(a:where(:not(.wp-element-button)):focus){color: var(--wp--preset--color--contrast);}:root :where(a:where(:not(.wp-element-button)):active){color: var(--wp--preset--color--contrast);}h1, h2, h3, h4, h5, h6{font-family: Montserrat, sans-serif;}:root :where(.wp-element-button, .wp-block-button__link){background-color: var(--wp--preset--color--primary);border-radius: 28px;border-color: var(--wp--preset--color--transparent);border-width: 1px;border-style: solid;color: var(--wp--preset--color--contrast);font-family: inherit;font-size: var(--wp--preset--font-size--small);font-style: inherit;font-weight: 500;letter-spacing: inherit;line-height: inherit;padding-top: var(--wp--preset--spacing--30);padding-right: var(--wp--preset--spacing--30);padding-bottom: var(--wp--preset--spacing--30);padding-left: var(--wp--preset--spacing--30);text-decoration: none;text-transform: inherit;}:root :where(.wp-element-button:hover, .wp-block-button__link:hover){border-color: var(--wp--preset--color--secondary);}:root :where(.wp-element-caption, .wp-block-audio figcaption, .wp-block-embed figcaption, .wp-block-gallery figcaption, .wp-block-image figcaption, .wp-block-table figcaption, .wp-block-video figcaption){color: var(--wp--preset--color--primary);}cite{color: var(--wp--preset--color--primary);}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-color-1-color{color: var(--wp--preset--color--color-1) !important;}.has-color-2-color{color: var(--wp--preset--color--color-2) !important;}.has-color-3-color{color: var(--wp--preset--color--color-3) !important;}.has-light-color{color: var(--wp--preset--color--light) !important;}.has-dark-color{color: var(--wp--preset--color--dark) !important;}.has-grey-color{color: var(--wp--preset--color--grey) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-color-1-background-color{background-color: var(--wp--preset--color--color-1) !important;}.has-color-2-background-color{background-color: var(--wp--preset--color--color-2) !important;}.has-color-3-background-color{background-color: var(--wp--preset--color--color-3) !important;}.has-light-background-color{background-color: var(--wp--preset--color--light) !important;}.has-dark-background-color{background-color: var(--wp--preset--color--dark) !important;}.has-grey-background-color{background-color: var(--wp--preset--color--grey) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-color-1-border-color{border-color: var(--wp--preset--color--color-1) !important;}.has-color-2-border-color{border-color: var(--wp--preset--color--color-2) !important;}.has-color-3-border-color{border-color: var(--wp--preset--color--color-3) !important;}.has-light-border-color{border-color: var(--wp--preset--color--light) !important;}.has-dark-border-color{border-color: var(--wp--preset--color--dark) !important;}.has-grey-border-color{border-color: var(--wp--preset--color--grey) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-gradient-one-gradient-background{background: var(--wp--preset--gradient--gradient-one) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}.has-xx-large-font-size{font-size: var(--wp--preset--font-size--xx-large) !important;}.has-system-font-family{font-family: var(--wp--preset--font-family--system) !important;}.has-serif-font-family{font-family: var(--wp--preset--font-family--serif) !important;}.has-monospace-font-family{font-family: var(--wp--preset--font-family--monospace) !important;}.has-dmsans-font-family{font-family: var(--wp--preset--font-family--dmsans) !important;}.has-caudex-font-family{font-family: var(--wp--preset--font-family--caudex) !important;}.has-cormorant-font-family{font-family: var(--wp--preset--font-family--cormorant) !important;}.has-dmserif-display-font-family{font-family: var(--wp--preset--font-family--dmserif-display) !important;}.has-firasans-font-family{font-family: var(--wp--preset--font-family--firasans) !important;}.has-gruppo-font-family{font-family: var(--wp--preset--font-family--gruppo) !important;}.has-junge-font-family{font-family: var(--wp--preset--font-family--junge) !important;}.has-montserrat-font-family{font-family: var(--wp--preset--font-family--montserrat) !important;}.has-nunitosans-font-family{font-family: var(--wp--preset--font-family--nunitosans) !important;}.has-playfairdisplay-font-family{font-family: var(--wp--preset--font-family--playfairdisplay) !important;}.has-poppins-font-family{font-family: var(--wp--preset--font-family--poppins) !important;}.has-prompt-font-family{font-family: var(--wp--preset--font-family--prompt) !important;}.has-prostoone-font-family{font-family: var(--wp--preset--font-family--prostoone) !important;}.has-roboto-font-family{font-family: var(--wp--preset--font-family--roboto) !important;}.has-titilliumweb-font-family{font-family: var(--wp--preset--font-family--titilliumweb) !important;}.has-trirong-font-family{font-family: var(--wp--preset--font-family--trirong) !important;}.has-lato-font-family{font-family: var(--wp--preset--font-family--lato) !important;}.has-ibm-plex-mono-font-family{font-family: var(--wp--preset--font-family--ibm-plex-mono) !important;}.has-prata-font-family{font-family: var(--wp--preset--font-family--prata) !important;}.has-catamaran-font-family{font-family: var(--wp--preset--font-family--catamaran) !important;}.has-open-sans-font-family{font-family: var(--wp--preset--font-family--open-sans) !important;}.has-manrope-font-family{font-family: var(--wp--preset--font-family--manrope) !important;}
-:root :where(.wp-block-heading){line-height: 1.2;}
-/*# sourceURL=global-styles-inline-css */
-</style>
-<style id="core-block-supports-inline-css">
-.wp-elements-51a1c652b428c38aaa01fc4cea114070 a:where(:not(.wp-element-button)){color:var(--wp--preset--color--color-3);}.wp-elements-51a1c652b428c38aaa01fc4cea114070 a:where(:not(.wp-element-button)):hover{color:var(--wp--preset--color--color-3);}.wp-container-core-group-is-layout-7094c525{flex-wrap:nowrap;}.wp-container-core-group-is-layout-8f614a2c{flex-wrap:nowrap;justify-content:flex-end;}.wp-container-core-group-is-layout-46703f0f{grid-template-columns:repeat(2, minmax(0, 1fr));}.wp-elements-8bcb85dba70b1825e61d65d4780a9f01 a:where(:not(.wp-element-button)){color:var(--wp--preset--color--light);}.wp-container-core-navigation-is-layout-55b6a12f{gap:var(--wp--preset--spacing--30);flex-direction:column;align-items:flex-start;}.wp-elements-c2a0dd262116d47410b00474bebbda23 a:where(:not(.wp-element-button)){color:var(--wp--preset--color--light);}.wp-elements-f8607804e1199f92668658b8c64ba78c a:where(:not(.wp-element-button)){color:var(--wp--preset--color--light);}.wp-elements-5ae2023f0bdf7002e795580d67ad0dcb a:where(:not(.wp-element-button)){color:var(--wp--preset--color--light);}.wp-container-core-social-links-is-layout-87452e7f{gap:40px var(--wp--preset--spacing--20);}.wp-elements-1f6518724eb976793f640f13eec34eee a:where(:not(.wp-element-button)){color:var(--wp--preset--color--light);}.wp-container-core-columns-is-layout-7094c525{flex-wrap:nowrap;}.wp-elements-4c8a89dfccf171208bb684cb4addcde5 a:where(:not(.wp-element-button)){color:var(--wp--preset--color--light);}.wp-container-core-group-is-layout-da6cc66d{justify-content:center;}
-/*# sourceURL=core-block-supports-inline-css */
-</style>
-<style id="wp-block-template-skip-link-inline-css">
-/*! This file is auto-generated */
-.skip-link.screen-reader-text{border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute!important;width:1px;word-wrap:normal!important;word-break:normal!important}.skip-link.screen-reader-text:focus{background-color:#eee;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}
-/*# sourceURL=/wp-includes/css/wp-block-template-skip-link.min.css */
-</style>
-
-<link rel="stylesheet" id="hostinger-ai-style-css" href="https://pickora.shop/wp-content/themes/hostinger-ai-theme/assets/css/style.min.css?ver=2.0.22" media="all">
-<style id="hostinger-ai-style-inline-css">
-.hostinger-ai-fade-up { opacity: 0; }
-.hostinger-ai-font-title { font-family: Montserrat, sans-serif; } body.elementor-page { font-family: Open Sans, sans-serif; }
-/*# sourceURL=hostinger-ai-style-inline-css */
-</style>
-<link rel="stylesheet" id="elementor-frontend-css" href="https://pickora.shop/wp-content/plugins/elementor/assets/css/frontend.min.css?ver=4.1.4" media="all">
-<style id="elementor-frontend-inline-css">
-.elementor-kit-4{--e-global-color-primary:#6EC1E4;--e-global-color-secondary:#54595F;--e-global-color-text:#7A7A7A;--e-global-color-accent:#61CE70;--e-global-color-b5aeb33:#F5FAFF;--e-global-color-c58817e:#15223B;--e-global-color-5420d44:#2075d2;--e-global-color-58be983:#ffffff;--e-global-color-09cc561:#0d141a;--e-global-color-a495fd4:#B8C0CC;--e-global-color-dff8941:linear-gradient(90deg;--e-global-typography-primary-font-family:"Roboto";--e-global-typography-primary-font-weight:600;--e-global-typography-secondary-font-family:"Roboto Slab";--e-global-typography-secondary-font-weight:400;--e-global-typography-text-font-family:"Roboto";--e-global-typography-text-font-weight:400;--e-global-typography-accent-font-family:"Roboto";--e-global-typography-accent-font-weight:500;--e-global-typography-5535e8e-font-family:"Montserrat";--e-global-typography-5535e8e-font-size:3rem;--e-global-typography-5535e8e-font-weight:700;--e-global-typography-c83476d-font-family:"Montserrat";--e-global-typography-c83476d-font-size:2.5rem;--e-global-typography-c83476d-font-weight:bold;--e-global-typography-ff8f921-font-family:"Montserrat";--e-global-typography-ff8f921-font-size:2.3rem;--e-global-typography-ff8f921-font-weight:bold;--e-global-typography-887fca2-font-family:"Open Sans";--e-global-typography-887fca2-font-size:1rem;--e-global-typography-887fca2-font-weight:400;--e-global-typography-2142591-font-family:"Open Sans";--e-global-typography-2142591-font-size:1rem;--e-global-typography-2142591-font-weight:700;--e-global-typography-6e52843-font-family:"Open Sans";--e-global-typography-6e52843-font-size:1rem;--e-global-typography-6e52843-font-weight:500;}.elementor-section.elementor-section-boxed > .elementor-container{max-width:1140px;}.e-con{--container-max-width:1140px;}.elementor-widget:not(:last-child){margin-block-end:20px;}.elementor-element{--widgets-spacing:20px 20px;--widgets-spacing-row:20px;--widgets-spacing-column:20px;}{}.entry-title, .wp-block-post-title{display:var(--page-title-display);}@media(max-width:1024px){.elementor-section.elementor-section-boxed > .elementor-container{max-width:1024px;}.e-con{--container-max-width:1024px;}}@media(max-width:767px){.elementor-kit-4{--e-global-typography-c83476d-font-size:1.9rem;--e-global-typography-ff8f921-font-size:1.9rem;}.elementor-section.elementor-section-boxed > .elementor-container{max-width:767px;}.e-con{--container-max-width:767px;}}
-.hostinger-elementor-aos { opacity: 0; } .hostinger-elementor-aos.aos-animate { opacity: 1; }
-.e-heading-base a, .e-paragraph-base a { all: unset; cursor: pointer; }form[data-element_type="e-form"].form-state-success [data-element_type="e-form-success-message"],form[data-element_type="e-form"].form-state-error [data-element_type="e-form-error-message"]{ display: block; }
-/*# sourceURL=elementor-frontend-inline-css */
-</style>
-<link rel="stylesheet" id="base-desktop-css" href="https://pickora.shop/wp-content/uploads/elementor/css/base-desktop.css?ver=6a4a7c673a636" media="all">
-<link rel="stylesheet" id="local-10-frontend-desktop-css" href="https://pickora.shop/wp-content/uploads/elementor/css/local-10-frontend-desktop.css?ver=6a4a7f832e13c" media="all">
-<link rel="stylesheet" id="elementor-gf-roboto-css" href="https://fonts.googleapis.com/css?family=Roboto:100,100italic,200,200italic,300,300italic,400,400italic,500,500italic,600,600italic,700,700italic,800,800italic,900,900italic&amp;display=swap" media="all">
-<link rel="stylesheet" id="elementor-gf-robotoslab-css" href="https://fonts.googleapis.com/css?family=Roboto+Slab:100,100italic,200,200italic,300,300italic,400,400italic,500,500italic,600,600italic,700,700italic,800,800italic,900,900italic&amp;display=swap" media="all">
-<link rel="stylesheet" id="elementor-gf-montserrat-css" href="https://fonts.googleapis.com/css?family=Montserrat:100,100italic,200,200italic,300,300italic,400,400italic,500,500italic,600,600italic,700,700italic,800,800italic,900,900italic&amp;display=swap" media="all">
-<link rel="stylesheet" id="elementor-gf-opensans-css" href="https://fonts.googleapis.com/css?family=Open+Sans:100,100italic,200,200italic,300,300italic,400,400italic,500,500italic,600,600italic,700,700italic,800,800italic,900,900italic&amp;display=swap" media="all">
-<script id="jquery-core-js" src="https://pickora.shop/wp-includes/js/jquery/jquery.min.js?ver=3.7.1" defer></script>
-<!-- ============ Google Analytics 4 + Consent Mode v2 ============ -->
-<!-- Place as high as possible in <head>, before other scripts -->
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+<meta charset="utf-8" />
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-
-  // 1) Before GA loads: default consent for EU/UK/CH (denied until accept).
-  gtag('consent', 'default', {
-    'ad_storage': 'denied',
-    'ad_user_data': 'denied',
-    'ad_personalization': 'denied',
-    'analytics_storage': 'denied',
-    'functionality_storage': 'granted',
-    'security_storage': 'granted',
-    'wait_for_update': 500,
-    'region': ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE',
-               'IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE',
-               'GB','CH','NO','IS','LI']
-  });
-
-  // 2) Rest of world (US = main Amazon traffic): analytics allowed.
-  gtag('consent', 'default', {
-    'ad_storage': 'denied',
-    'ad_user_data': 'denied',
-    'ad_personalization': 'denied',
-    'analytics_storage': 'granted',
-    'functionality_storage': 'granted',
-    'security_storage': 'granted'
-  });
-
-  // 3) Restore previously saved user choice.
+/* Theme + scroll boot before first paint */
+(function () {
+  var t = "day";
+  var y = 0;
   try {
-    var saved = JSON.parse(localStorage.getItem('pk_consent') || 'null');
-    if (saved && saved.analytics_storage) {
-      gtag('consent', 'update', saved);
-    }
+    var s = localStorage.getItem("pickora_proto_theme");
+    if (s === "day" || s === "rain" || s === "night") t = s;
   } catch (e) {}
-
-  gtag('js', new Date());
-  gtag('config', 'G-Q4SCHBR4QM', {
-    'anonymize_ip': true,
-    'send_page_view': true,
-    'cookie_flags': 'SameSite=None;Secure'
-  });
+  try {
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    var scrollKey = "pickora_scroll_y:" + (location.pathname || "/");
+    y = parseInt(sessionStorage.getItem(scrollKey) || "0", 10) || 0;
+    window.__PICKORA_SCROLL_KEY__ = scrollKey;
+    try { sessionStorage.removeItem("pickora_scroll_y"); } catch (eScrollKey) {}
+  } catch (e2) {}
+  var root = document.documentElement;
+  root.setAttribute("data-theme", t);
+  root.style.colorScheme = t === "night" ? "dark" : "light";
+  root.style.backgroundColor = t === "night" ? "#0e1113" : t === "rain" ? "#e4e9ed" : "#f5f2ec";
+  window.__PICKORA_THEME__ = t;
+  window.__PICKORA_SCROLL_Y__ = y;
+  try {
+    var host = location.hostname || "";
+    var isLab = host === "127.0.0.1" || host === "localhost" || host === "[::1]";
+    if (!isLab && !localStorage.getItem("pk_consent")) root.classList.add("pk-consent-open");
+    else root.classList.remove("pk-consent-open");
+  } catch (e3) {}
+  if (y > 80) root.classList.add("is-scroll-pending");
+})();
 </script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-Q4SCHBR4QM"></script>
-
-<meta name="generator" content="WordPress 7.0">
-<link rel="canonical" href="https://pickora.shop/products/">
-
-<meta name="generator" content="Site Kit by Google 1.182.0"><meta name="keywords" content="best amazon products, honest reviews, top picks">
-<meta name="description" content="Browse current Amazon picks for home, tech, fitness, and pets. Every card opens a comparison review that lists the flaws, not only the sale price.">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Pickora">
-<meta property="og:title" content="Products – Pickora">
-<meta property="og:description" content="Browse current Amazon picks for home, tech, fitness, and pets. Every card opens a comparison review that lists the flaws, not only the sale price.">
-<meta property="og:url" content="https://pickora.shop/products/">
-<meta property="og:image" content="https://pickora.shop/wp-content/uploads/2026/06/Tech_gadgets_on_desk_202606231445.webp">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Products – Pickora">
-<meta name="twitter:description" content="Browse current Amazon picks for home, tech, fitness, and pets. Every card opens a comparison review that lists the flaws, not only the sale price.">
-<meta name="twitter:image" content="https://pickora.shop/wp-content/uploads/2026/06/Tech_gadgets_on_desk_202606231445.webp">
-<meta name="title" content="Top Amazon Picks for Every Need 2026">
-<script id="wp-importmap" type="importmap">
-{"imports":{"@wordpress/interactivity":"https://pickora.shop/wp-includes/js/dist/script-modules/interactivity/index.min.js?ver=efaa5193bbad9c60ffd1"}}
-</script>
-<link rel="modulepreload" href="https://pickora.shop/wp-includes/js/dist/script-modules/interactivity/index.min.js?ver=efaa5193bbad9c60ffd1" id="@wordpress/interactivity-js-modulepreload" fetchpriority="low">
-<style class="wp-fonts-local">
-@font-face{font-family:DMSans;font-style:normal;font-weight:400;font-display:fallback;src:url('https://pickora.shop/wp-content/themes/hostinger-ai-theme/assets/fonts/DMSans-Regular.ttf') format('truetype');}
-@font-face{font-family:DMSans;font-style:italic;font-weight:400;font-display:fallback;src:url('https://pickora.shop/wp-content/themes/hostinger-ai-theme/assets/fonts/DMSans-Italic.ttf') format('truetype');}
-@font-face{font-family:DMSans;font-style:normal;font-weight:500;font-display:fallback;src:url('https://pickora.shop/wp-content/themes/hostinger-ai-theme/assets/fonts/DMSans-Medium.ttf') format('truetype');}
-@font-face{font-family:DMSans;font-style:italic;font-weight:500;font-display:fallback;src:url('https://pickora.shop/wp-content/themes/hostinger-ai-theme/assets/fonts/DMSans-MediumItalic.ttf') format('truetype');}
-@font-face{font-family:DMSans;font-style:normal;font-weight:700;font-display:fallback;src:url('https://pickora.shop/wp-content/themes/hostinger-ai-theme/assets/fonts/DMSans-Bold.ttf') format('truetype');}
-@font-face{font-family:DMSans;font-style:italic;font-weight:700;font-display:fallback;src:url('https://pickora.shop/wp-content/themes/hostinger-ai-theme/assets/fonts/DMSans-BoldItalic.ttf') format('truetype');}
-@font-face{font-family:Caudex;font-style:normal;font-weight:400;font-display:fallback;src:url('https://pickora.shop/wp-content/themes/hostinger-ai-theme/assets/fonts/Caudex-Regular.ttf') format('truetype');}
-@font-face{font-family:Cormorant;font-style:normal;font-weight:400;font-display:fallback;src:url('https://pickora.shop/wp-content/themes/hostinger-ai-theme/assets/fonts/Cormorant-Regular.ttf') format('truetype');}
-@font-face{font-family:DMSerifDisplay;font-style:normal;font-weight:400;font-display:fallback;src:url('https://pickora.shop/wp-content/themes/hostinger-ai-theme/assets/fonts/DMSerifDisplay-Regular.ttf') format('truetype');}
-@font-face{font-family:FiraSans;font-style:normal;font-weight:400;font-display:fallback;src:url('https://pickora.shop/wp-content/themes/hostinger-ai-theme/assets/fonts/FiraSans-Regular.ttf') format('truetype');}
-@font-face{font-family:Gruppo;font-style:normal;font-weight:400;font-display:fallback;src:url('https://pickora.shop/wp-content/themes/hostinger-ai-theme/assets/fonts/Gruppo-Regular.ttf') format('truetype');}
-@font-face{font-family:Junge;font-style:normal;font-weight:400;font-display:fallback;src:url('https://pickora.shop/wp-content/themes/hostinger-ai-theme/assets/fonts/Junge-Regular.ttf') format('truetype');}
-@font-face{font-family:Montserrat;font-style:normal;font-weight:400;font-display:fallback;src:url('https://pickora.shop/wp-content/themes/hostinger-ai-theme/assets/fonts/Montserrat-Regular.ttf') format('truetype');}
-@font-face{font-family:NunitoSans;font-style:normal;font-weight:variable;font-display:fallback;src:url('https://pickora.shop/wp-content/themes/hostinger-ai-theme/assets/fonts/NunitoSans-Variable.ttf') format('truetype');}
-@font-face{font-family:PlayfairDisplay;font-style:normal;font-weight:400;font-display:fallback;src:url('https://pickora.shop/wp-content/themes/hostinger-ai-theme/assets/fonts/PlayfairDisplay-Regular.ttf') format('truetype');}
-@font-face{font-family:Poppins;font-style:normal;font-weight:400;font-display:fallback;src:url('https://pickora.shop/wp-content/themes/hostinger-ai-theme/assets/fonts/Poppins-Regular.ttf') format('truetype');}
-@font-face{font-family:Prompt;font-style:normal;font-weight:400;font-display:fallback;src:url('https://pickora.shop/wp-content/themes/hostinger-ai-theme/assets/fonts/Prompt-Regular.ttf') format('truetype');}
-@font-face{font-family:ProstoOne;font-style:normal;font-weight:400;font-display:fallback;src:url('https://pickora.shop/wp-content/themes/hostinger-ai-theme/assets/fonts/ProstoOne-Regular.ttf') format('truetype');}
-@font-face{font-family:Roboto;font-style:normal;font-weight:400;font-display:fallback;src:url('https://pickora.shop/wp-content/themes/hostinger-ai-theme/assets/fonts/Roboto-Regular.ttf') format('truetype');}
-@font-face{font-family:TitilliumWeb;font-style:normal;font-weight:400;font-display:fallback;src:url('https://pickora.shop/wp-content/themes/hostinger-ai-theme/assets/fonts/TitilliumWeb-Regular.ttf') format('truetype');}
-@font-face{font-family:Trirong;font-style:normal;font-weight:400;font-display:fallback;src:url('https://pickora.shop/wp-content/themes/hostinger-ai-theme/assets/fonts/Trirong-Regular.ttf') format('truetype');}
-@font-face{font-family:Lato;font-style:normal;font-weight:400;font-display:fallback;src:url('https://pickora.shop/wp-content/themes/hostinger-ai-theme/assets/fonts/Lato-Regular.ttf') format('truetype');}
-@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:fallback;src:url('https://pickora.shop/wp-content/themes/hostinger-ai-theme/assets/fonts/IBMPlexMono-Regular.ttf') format('truetype');}
-@font-face{font-family:Prata;font-style:normal;font-weight:400;font-display:fallback;src:url('https://pickora.shop/wp-content/themes/hostinger-ai-theme/assets/fonts/Prata-Regular.ttf') format('truetype');}
-@font-face{font-family:Catamaran;font-style:normal;font-weight:variable;font-display:fallback;src:url('https://pickora.shop/wp-content/themes/hostinger-ai-theme/assets/fonts/Catamaran-Variable.ttf') format('truetype');}
-@font-face{font-family:"Open Sans";font-style:normal;font-weight:variable;font-display:fallback;src:url('https://pickora.shop/wp-content/themes/hostinger-ai-theme/assets/fonts/OpenSans-Variable.ttf') format('truetype');}
-@font-face{font-family:Manrope;font-style:normal;font-weight:variable;font-display:fallback;src:url('https://pickora.shop/wp-content/themes/hostinger-ai-theme/assets/fonts/Manrope-Variable.ttf') format('truetype');}
-</style>
-<link rel="icon" href="/favicon.ico" type="image/x-icon">
-<link rel="icon" href="https://pickora.shop/wp-content/uploads/2026/06/cropped-EBB147B3-3B2F-4397-A012-C55F9BECCDC1-32x32.webp" sizes="32x32">
-<link rel="icon" href="https://pickora.shop/wp-content/uploads/2026/06/cropped-EBB147B3-3B2F-4397-A012-C55F9BECCDC1-192x192.webp" sizes="192x192">
-<link rel="apple-touch-icon" href="https://pickora.shop/wp-content/uploads/2026/06/cropped-EBB147B3-3B2F-4397-A012-C55F9BECCDC1-180x180.webp">
-<meta name="msapplication-TileImage" content="https://pickora.shop/wp-content/uploads/2026/06/cropped-EBB147B3-3B2F-4397-A012-C55F9BECCDC1-270x270.webp">
-<!-- pk-analytics-head -->
-
-<style id="pk-disclosure-footer-inline-css">
-.pk-disclosure-footer {
-  max-width: 1140px !important;
-  width: 100% !important;
-  margin: 40px auto 24px !important;
-  padding: 0 20px !important;
-  text-align: center !important;
-  color: #64748b !important;
-  font-size: 13px !important;
-  line-height: 1.5 !important;
-  white-space: nowrap;
-  box-sizing: border-box !important;
-}
-.pk-disclosure-footer--inline {
-  max-width: 1140px !important;
-  margin: 40px auto 24px !important;
-  padding: 0 20px !important;
-}
-.pk-disclosure-footer,
-.pk-disclosure-footer * {
-  box-sizing: border-box;
-}
-.pk-disclosure-footer p {
-  margin: 0 !important;
-  display: inline-block;
-  max-width: 100%;
-  white-space: nowrap;
-}
-.pk-disclosure-footer a {
-  color: #2075d2 !important;
-  text-decoration: underline;
-  white-space: nowrap;
-}
-@media (max-width: 900px) {
-  .pk-disclosure-footer,
-  .pk-disclosure-footer p {
-    white-space: normal;
-  }
-}
+<style id="pickora-theme-boot">
+  html, body { background-color: #f5f2ec; }
+  html[data-theme="rain"], html[data-theme="rain"] body { background-color: #e4e9ed; }
+  html[data-theme="night"], html[data-theme="night"] body { background-color: #0e1113; }
+  html.is-scroll-pending { scroll-behavior: auto !important; }
+  html.is-scroll-pending,
+  html.is-scroll-pending body { visibility: hidden !important; }
 </style>
 
-<style id="pk-footer-bottom-inline-css">
-.pk-footer-bottom,
-.pk-footer-bottom *,
-.pk-footer-bottom *::before,
-.pk-footer-bottom *::after {
-  box-sizing: border-box;
-}
-.pk-footer-bottom {
-  max-width: 1140px !important;
-  width: 100% !important;
-  margin: 24px auto 0 !important;
-  padding: 20px 20px 32px !important;
-  border-top: 1px solid rgba(255,255,255,0.1) !important;
-  display: flex !important;
-  justify-content: space-between !important;
-  align-items: center !important;
-  font-size: 13px !important;
-  line-height: 1.4 !important;
-  box-sizing: border-box !important;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-footer.site-footer {
-  padding-bottom: 8px !important;
-}
-.pk-footer-legal a,
-.pk-footer-legal .pk-sep,
-.pk-footer-copyright {
-  line-height: 1.4 !important;
-}
-.pk-footer-legal {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin: 0;
-}
-.pk-footer-legal a {
-  color: rgba(255, 255, 255, 0.7);
-  text-decoration: none;
-  line-height: 1;
-}
-.pk-footer-legal a:hover {
-  color: #ffffff;
-}
-.pk-footer-legal .pk-sep {
-  color: rgba(255, 255, 255, 0.3);
-  line-height: 1;
-}
-.pk-footer-copyright {
-  margin: 0 !important;
-  color: rgba(255, 255, 255, 0.7) !important;
-  font-size: 13px !important;
-  line-height: 1 !important;
-  text-align: right;
-  white-space: nowrap;
-}
-@media (max-width: 768px) {
-  .pk-footer-bottom {
-    flex-direction: column !important;
-    justify-content: center !important;
-    text-align: center !important;
-    gap: 12px !important;
-  }
-  .pk-footer-legal {
-    justify-content: center;
-  }
-  .pk-footer-copyright {
-    text-align: center;
-    white-space: normal;
-  }
-}
-</style>
-<style id="pk-mobile-menu-footer-fix-inline-css">
-/* =========================================================
-   Pickora — premium header + mobile navigation (sitewide)
-   ========================================================= */
-
-/* --- Sticky header bar --- */
-header.site-header {
-  position: sticky !important;
-  top: 0 !important;
-  z-index: 10000 !important;
-  background: #ffffff !important;
-  width: 100% !important;
-  flex: 0 0 auto !important;
-  min-height: 72px !important;
-  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.06) !important;
-}
-
-header.site-header .hostinger-ai-menu-wrapper {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  gap: 24px !important;
-  grid-template-columns: none !important;
-  width: 100% !important;
-  max-width: 1140px !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-  box-sizing: border-box !important;
-}
-
-header.site-header .hostinger-ai-site-navigation-wrapper {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: flex-end !important;
-  margin-left: auto !important;
-}
-
-header.site-header .hostinger-ai-site-navigation.wp-block-navigation {
-  display: flex !important;
-  align-items: center !important;
-}
-
-/* --- Desktop nav: one clean horizontal row --- */
-@media (min-width: 992px) {
-  header.site-header .wp-block-navigation__responsive-container:not(.is-menu-open):not(.has-modal-open) {
-    display: block !important;
-    position: static !important;
-    width: auto !important;
-    height: auto !important;
-    overflow: visible !important;
-    background: transparent !important;
-  }
-  header.site-header .wp-block-navigation__responsive-container:not(.is-menu-open):not(.has-modal-open) .wp-block-navigation__responsive-close,
-  header.site-header .wp-block-navigation__responsive-container:not(.is-menu-open):not(.has-modal-open) .wp-block-navigation__responsive-dialog {
-    display: contents !important;
-  }
-  header.site-header .wp-block-navigation__responsive-container-content {
-    display: flex !important;
-    visibility: visible !important;
-    position: static !important;
-    padding: 0 !important;
-  }
-  header.site-header .wp-block-navigation__container {
-    display: flex !important;
-    flex-direction: row !important;
-    flex-wrap: nowrap !important;
-    align-items: center !important;
-    justify-content: flex-end !important;
-    gap: 32px !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    list-style: none !important;
-  }
-  header.site-header .wp-block-navigation-item {
-    display: inline-flex !important;
-    align-items: center !important;
-    margin: 0 !important;
-    padding: 0 !important;
-  }
-  header.site-header .wp-block-navigation-item__content {
-    display: inline-block !important;
-    padding: 4px 0 !important;
-    margin: 0 !important;
-    white-space: nowrap !important;
-    font-size: 15px !important;
-    font-weight: 500 !important;
-    letter-spacing: -0.01em !important;
-    color: #0f172a !important;
-    line-height: 1.2 !important;
-  }
-  header.site-header .wp-block-navigation-item__content:hover {
-    color: #2075d2 !important;
-  }
-  header.site-header .current-menu-item > .wp-block-navigation-item__content,
-  header.site-header .wp-block-navigation-item__content[aria-current="page"] {
-    color: #2075d2 !important;
-    font-weight: 600 !important;
-    background: transparent !important;
-    border: 0 !important;
-    outline: 0 !important;
-    box-shadow: none !important;
-  }
-  header.site-header .wp-block-navigation,
-  header.site-header .wp-block-navigation ul,
-  header.site-header .wp-block-navigation li,
-  header.site-header .wp-block-navigation a {
-    border: 0 !important;
-    outline: 0 !important;
-    box-shadow: none !important;
-  }
-}
-
-/* --- Kill outlines / underlines / borders on ALL header + overlay nav links --- */
-header.site-header .wp-block-navigation a.wp-block-navigation-item__content,
-header.site-header .wp-block-navigation a.wp-block-navigation-item__content:link,
-header.site-header .wp-block-navigation a.wp-block-navigation-item__content:visited,
-header.site-header .wp-block-navigation a.wp-block-navigation-item__content:hover,
-header.site-header .wp-block-navigation a.wp-block-navigation-item__content:active,
-header.site-header .wp-block-navigation a.wp-block-navigation-item__content:focus,
-header.site-header .wp-block-navigation a.wp-block-navigation-item__content:focus-visible,
-header.site-header .wp-block-navigation .current-menu-item > a,
-header.site-header .wp-block-navigation a[aria-current="page"],
-.wp-block-navigation__responsive-container.is-menu-open a,
-.wp-block-navigation__responsive-container.has-modal-open a,
-.wp-block-navigation__responsive-container.is-menu-open a:link,
-.wp-block-navigation__responsive-container.has-modal-open a:link,
-.wp-block-navigation__responsive-container.is-menu-open a:visited,
-.wp-block-navigation__responsive-container.has-modal-open a:visited,
-.wp-block-navigation__responsive-container.is-menu-open a:hover,
-.wp-block-navigation__responsive-container.has-modal-open a:hover,
-.wp-block-navigation__responsive-container.is-menu-open a:active,
-.wp-block-navigation__responsive-container.has-modal-open a:active,
-.wp-block-navigation__responsive-container.is-menu-open a:focus,
-.wp-block-navigation__responsive-container.has-modal-open a:focus,
-.wp-block-navigation__responsive-container.is-menu-open a:focus-visible,
-.wp-block-navigation__responsive-container.has-modal-open a:focus-visible {
-  outline: 0 !important;
-  outline-offset: 0 !important;
-  border: 0 !important;
-  border-bottom: 0 !important;
-  border-top: 0 !important;
-  border-left: 0 !important;
-  border-right: 0 !important;
-  box-shadow: none !important;
-  text-decoration: none !important;
-  text-decoration-line: none !important;
-  text-underline-offset: unset !important;
-  -webkit-tap-highlight-color: transparent !important;
-}
-
-header.site-header .wp-block-navigation .wp-block-navigation-item__label,
-.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__label,
-.wp-block-navigation__responsive-container.has-modal-open .wp-block-navigation-item__label {
-  text-decoration: none !important;
-  border: 0 !important;
-  box-shadow: none !important;
-}
-
-header.site-header .wp-block-navigation .current-menu-item > a::after,
-header.site-header .wp-block-navigation .current-menu-item > a::before,
-header.site-header .wp-block-navigation a[aria-current="page"]::after,
-header.site-header .wp-block-navigation a[aria-current="page"]::before,
-.wp-block-navigation__responsive-container.is-menu-open .current-menu-item > a::after,
-.wp-block-navigation__responsive-container.has-modal-open .current-menu-item > a::after,
-.wp-block-navigation__responsive-container.is-menu-open .current-menu-item > a::before,
-.wp-block-navigation__responsive-container.has-modal-open .current-menu-item > a::before,
-.wp-block-navigation__responsive-container.is-menu-open a[aria-current="page"]::after,
-.wp-block-navigation__responsive-container.has-modal-open a[aria-current="page"]::after,
-.wp-block-navigation__responsive-container.is-menu-open a[aria-current="page"]::before,
-.wp-block-navigation__responsive-container.has-modal-open a[aria-current="page"]::before {
-  content: none !important;
-  display: none !important;
-  border: 0 !important;
-  width: 0 !important;
-  height: 0 !important;
-}
-
-/* MOBILE OVERLAY styles moved to /assets/css/pickora-nav.css (Variant C drawer) */
-/* Search stacking under sticky header */
-#pk-search-system,
-.pk-search-container,
-.pk-search-box,
-.pk-search-outer-container,
-input[type="search"],
-input#pk-realtime-search {
-  position: relative !important;
-  z-index: 1 !important;
-}
-
-/* Hub titles: keep space under sticky header (do not collapse) */
-.pk-hub-header-section {
-  margin-top: 56px !important;
-  padding-top: 12px !important;
-}
-.pk-catalog-header {
-  padding-top: 48px !important;
-}
-@media (max-width: 768px) {
-  .pk-hub-header-section {
-    margin-top: 36px !important;
-    padding-top: 12px !important;
-  }
-  .pk-catalog-header {
-    padding-top: 36px !important;
-  }
-  .pk-main-title {
-    line-height: 1.15 !important;
-  }
-}
-
-/* Categories board must stay visible; no flex-grown empty gap */
-.pickora-pins-container {
-  display: block !important;
-  min-height: 0 !important;
-}
-.pickora-board-grid {
-  display: grid !important;
-}
-.wp-site-blocks > .elementor-widget-container,
-.wp-site-blocks > .elementor-element,
-.e-con.e-flexbox-base,
-.elementor-widget-container {
-  flex-grow: 0 !important;
-  flex-shrink: 0 !important;
-  width: 100% !important;
-  max-width: 100% !important;
-  min-height: 0 !important;
-}
-
-/* =========================================================
-   Sticky footer WITHOUT painting legal content navy
-   ========================================================= */
-html {
-  background-color: #ffffff !important;
-  height: 100% !important;
-}
-
-body {
-  min-height: 100vh !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  display: flex !important;
-  flex-direction: column !important;
-  background-color: #ffffff !important;
-  color: #0f172a !important;
-}
-
-body > .wp-site-blocks {
-  display: flex !important;
-  flex-direction: column !important;
-  flex: 1 0 auto !important;
-  min-height: 100vh !important;
-  width: 100% !important;
-  box-sizing: border-box !important;
-  background-color: #ffffff !important;
-}
-
-main {
-  flex: 1 0 auto !important;
-  background-color: #ffffff !important;
-  color: #0f172a !important;
-}
-
-.entry-content,
-.pk-legal-container,
-.pk-legal-content,
-.pk-legal-hero {
-  background-color: #ffffff !important;
-  color: #0f172a !important;
-}
-
-.pk-legal-content p,
-.pk-legal-content li,
-.pk-legal-content h2,
-.pk-legal-content h3 {
-  color: #0f172a !important;
-}
-
-footer,
-footer.site-footer {
-  flex-shrink: 0 !important;
-  width: 100% !important;
-  margin-top: auto !important;
-  margin-bottom: 0 !important;
-  padding-bottom: 30px !important;
-  background-color: #15223B !important;
-  box-shadow: 0 50vh 0 0 #15223B;
-}
-
-footer.site-footer > .wp-block-group.has-color-2-background-color {
-  background-color: #15223B !important;
-}
-</style>
-<link rel="stylesheet" href="/assets/css/pickora-nav.css?v=5">
-<link rel="stylesheet" href="/assets/css/pickora-hats.css?v=2">
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://pickora.shop/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Products"
-        }
-      ]
-    },
-    {
-      "@type": "CollectionPage",
-      "name": "Products",
-      "url": "https://pickora.shop/products/",
-      "description": "Browse current Amazon picks for home, tech, fitness, and pets. Every card opens a comparison review that lists the flaws, not only the sale price.",
-      "isPartOf": {
-        "@id": "https://pickora.shop/#website"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "Pickora",
-        "url": "https://pickora.shop/"
-      }
-    }
-  ]
-}
-</script>
-<!-- MailerLite Universal -->
-<script>
-    (function(w,d,u,l,e,r){w['_$mailerliteObject']=l;w[l]=w[l]||function(){
-    (w[l].q=w[l].q||[]).push(arguments)},w[l].l=1*new Date();e=d.createElement(u),
-    r=d.getElementsByTagName(u)[0];e.async=1;e.src=l;r.parentNode.insertBefore(e,r)
-    })(window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');
-    ml('account', '2575871');
-</script>
-<!-- End MailerLite Universal -->
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Product Categories 2026 — Tech, Kitchen, Fitness &amp; Pets | Pickora</title>
+<meta name="description" content="Browse Pickora categories: consumer electronics, home &amp; kitchen, fitness, and pet supplies. Clear shortlists from independent buying guides." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Space+Mono:wght@400;700&family=Work+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../css/site.css?v=glass-header9" />
 </head>
+<body class="page-products">
+<script src="../js/boot-scroll.js?v=2"></script>
 
-<body data-rsssl="1" class="wp-singular page-template page-template-no-title page page-id-10 wp-embed-responsive wp-theme-hostinger-ai-theme hostinger-ai-builder-elementor elementor-default elementor-kit-4 elementor-page elementor-page-10">
+<a class="skip-link" href="#productsMain">Skip to products</a>
 
-<a class="skip-link screen-reader-text" id="wp-skip-link" href="#wp--skip-link--target">Skip to content</a><div class="wp-site-blocks"><header class="site-header wp-block-template-part">
-<div class="wp-block-group hostinger-ai-menu has-color-1-background-color has-background has-global-padding is-layout-constrained wp-block-group-is-layout-constrained">
-    <div class="wp-block-group alignwide hostinger-ai-menu-wrapper is-layout-grid wp-container-core-group-is-layout-46703f0f wp-block-group-is-layout-grid" style="padding-top:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--50)">
-        <div class="wp-block-group is-nowrap is-layout-flex wp-container-core-group-is-layout-7094c525 wp-block-group-is-layout-flex">
+<!-- ============ HEADER ============ -->
+<header class="site-header">
+  <div class="header-inner">
+    <a class="mark" href="../index.html">pickora<span class="dot">.</span>shop</a>
 
-            <p class="has-link-color hostinger-ai-site-title wp-elements-51a1c652b428c38aaa01fc4cea114070 wp-block-site-title has-text-color has-color-3-color has-large-font-size"><a href="https://pickora.shop/" target="_self" rel="home">Pickora</a></p></div>
-        
+    <nav class="header-nav" aria-label="Primary">
+      <a href="./" aria-current="page">Products</a>
+      <a href="../guides/">Guides</a>
+      <a href="../ideas/">Ideas</a>
+      <a href="../about/">About</a>
+    </nav>
 
-        
-        <div class="wp-block-group hostinger-ai-site-navigation-wrapper is-content-justification-right is-nowrap is-layout-flex wp-container-core-group-is-layout-8f614a2c wp-block-group-is-layout-flex"><nav class="has-text-color has-color2-color has-medium-font-size is-responsive hostinger-ai-site-navigation wp-block-navigation is-horizontal is-layout-flex wp-block-navigation-is-layout-flex" aria-label="Primary" data-wp-interactive="core/navigation" data-wp-context='{"overlayOpenedBy":{"click":false,"hover":false,"focus":false},"type":"overlay","roleAttribute":"","ariaLabel":"Menu"}'><button aria-haspopup="dialog" aria-label="Open menu" class="wp-block-navigation__responsive-container-open" data-wp-on--click="actions.openMenuOnClick" data-wp-on--keydown="actions.handleMenuKeydown"><svg width="24" height="24" xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7.5h16v1.5H4z"></path><path d="M4 15h16v1.5H4z"></path></svg></button>
-				<div class="wp-block-navigation__responsive-container" id="modal-1" data-wp-class--has-modal-open="state.isMenuOpen" data-wp-class--is-menu-open="state.isMenuOpen" data-wp-watch="callbacks.initMenu" data-wp-on--keydown="actions.handleMenuKeydown" data-wp-on--focusout="actions.handleMenuFocusout" tabindex="-1">
-					<div class="wp-block-navigation__responsive-close" tabindex="-1">
-						<div class="wp-block-navigation__responsive-dialog" data-wp-bind--aria-modal="state.ariaModal" data-wp-bind--aria-label="state.ariaLabel" data-wp-bind--role="state.roleAttribute">
-							<button aria-label="Close menu" class="wp-block-navigation__responsive-container-close" data-wp-on--click="actions.closeMenuOnClick"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="m13.06 12 6.47-6.47-1.06-1.06L12 10.94 5.53 4.47 4.47 5.53 10.94 12l-6.47 6.47 1.06 1.06L12 13.06l6.47 6.47 1.06-1.06L13.06 12Z"></path></svg></button>
-							<div class="wp-block-navigation__responsive-container-content" data-wp-watch="callbacks.focusFirstElement" id="modal-1-content">
-								<ul class="wp-block-navigation__container has-text-color has-color2-color has-medium-font-size is-responsive hostinger-ai-site-navigation wp-block-navigation"><li class="has-medium-font-size wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="https://pickora.shop/"><span class="wp-block-navigation-item__label">Home</span></a></li><li class="has-medium-font-size wp-block-navigation-item current-menu-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="https://pickora.shop/products/" aria-current="page"><span class="wp-block-navigation-item__label">Products</span></a></li><li class="has-medium-font-size wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="https://pickora.shop/articles/"><span class="wp-block-navigation-item__label">Articles</span></a></li><li class="has-medium-font-size wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="https://pickora.shop/categories/"><span class="wp-block-navigation-item__label">Categories</span></a></li><li class="has-medium-font-size wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="https://pickora.shop/about/"><span class="wp-block-navigation-item__label">About</span></a></li></ul>
-								
-							</div>
-						</div>
-					</div>
-				</div></nav>
-
-            
-
-            </div>
+    <div class="header-tools">
+      <div
+        class="scenic-switch"
+        id="scenicSwitch"
+        data-mood="day"
+        role="slider"
+        tabindex="0"
+        aria-label="Site lighting: Day, Rain, Night"
+        aria-valuemin="0"
+        aria-valuemax="2"
+        aria-valuenow="0"
+        aria-valuetext="Day"
+      >
+        <div class="scenic-track" aria-hidden="true">
+          <div class="scenic-scene is-day"></div>
+          <div class="scenic-scene is-rain"></div>
+          <div class="scenic-scene is-night"></div>
+          <span class="scenic-hit" data-mood="day" title="Day"></span>
+          <span class="scenic-hit" data-mood="rain" title="Rain"></span>
+          <span class="scenic-hit" data-mood="night" title="Night"></span>
         </div>
+        <span class="scenic-thumb" aria-hidden="true"></span>
+      </div>
+<script>
+(function () {
+  var t = document.documentElement.getAttribute("data-theme") || window.__PICKORA_THEME__ || "day";
+  var el = document.getElementById("scenicSwitch");
+  if (!el) return;
+  var idx = { day: 0, rain: 1, night: 2 };
+  var labels = { day: "Day", rain: "Rain", night: "Night" };
+  el.setAttribute("data-mood", t);
+  el.setAttribute("aria-valuenow", String(idx[t] || 0));
+  el.setAttribute("aria-valuetext", labels[t] || "Day");
+})();
+</script>
+      <button class="edge-btn" id="sfxToggleBtn" type="button" aria-pressed="false" title="Toggle sound">Sound</button>
+      <button class="edge-btn nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mobileNav">Menu</button>
     </div>
-
+  </div>
 </header>
 
+<nav class="mobile-nav" id="mobileNav" aria-label="Primary mobile" hidden>
+  <a href="./" aria-current="page">Products</a>
+  <a href="../guides/">Guides</a>
+  <a href="../ideas/">Ideas</a>
+  <a href="../about/">About</a>
+  <a href="#guidesRail">Latest guides</a>
+</nav>
 
-<main id="wp--skip-link--target" class="wp-block-group is-layout-flow wp-block-group-is-layout-flow" style="padding-top:0;padding-bottom:0">
-    <div class="entry-content wp-block-post-content has-global-padding is-layout-constrained wp-block-post-content-is-layout-constrained">		<div data-elementor-type="wp-page" data-elementor-id="10" class="elementor elementor-10">
-				<div class="elementor-element elementor-element-dda40de e-con e-atomic-element e-flexbox-base e-2046308 " data-id="dda40de" data-element_type="e-flexbox" data-e-type="e-flexbox" data-interaction-id="dda40de">
-    		<div class="elementor-element elementor-element-2c7bb41 elementor-widget elementor-widget-html" data-id="2c7bb41" data-element_type="widget" data-e-type="widget" data-widget_type="html.default">
-				<div class="elementor-widget-container">
-					<section class="pk-products-hub" id="pk-products-page">
-    <!-- Intro Header -->
-    <div class="pk-hub-header pk-page-hat pk-page-hat--center" style="max-width:800px;margin:0 auto 60px;padding:0 20px;">
-        <div class="pk-page-hat-eyebrow"><span class="pk-page-hat-dot"></span> Pickora Catalog 2026</div>
-        <h1 class="pk-page-hat-title" style="font-size:clamp(34px,5vw,56px);">From product to <span class="pk-page-hat-accent">pick</span></h1>
-        <p class="pk-page-hat-dek">Tech, kitchen, fitness, or pets. Then see which models made the shortlist.</p>
+<main id="top">
+  <section class="products-page wrap" id="productsMain" aria-labelledby="productsPageHeading">
+    <header class="products-page-hat">
+      <p class="kicker">Pickora Catalog 2026</p>
+      <h1 id="productsPageHeading">From product to <em class="accent-word">pick</em></h1>
+      <p class="products-page-dek">Tech, kitchen, fitness, or pets. Then see which models made the shortlist.</p>
+    </header>
+
+    <div class="products-page-tools">
+      <label class="search-glow" for="productsSearch">
+        <span class="search-glow-caret" aria-hidden="true"></span>
+        <input
+          id="productsSearch"
+          type="search"
+          placeholder="Search products by name, category, or keyword…"
+          autocomplete="off"
+        />
+        <span class="search-glow-spark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" focusable="false">
+            <path d="M12 2.6l1.35 5.1 5.15 1.35-5.15 1.35L12 15.5l-1.35-5.1L5.5 9.05l5.15-1.35L12 2.6z" fill="currentColor"/>
+            <path d="M18.4 14.2l.7 2.55 2.55.7-2.55.7-.7 2.55-.7-2.55-2.55-.7 2.55-.7.7-2.55z" fill="currentColor" opacity=".85"/>
+            <path d="M5.2 16.1l.45 1.55 1.55.45-1.55.45-.45 1.55-.45-1.55-1.55-.45 1.55-.45.45-1.55z" fill="currentColor" opacity=".7"/>
+          </svg>
+        </span>
+      </label>
+      <span id="productsSearchCount" class="visually-hidden" aria-live="polite"></span>
     </div>
 
-<div id="pk-search-system" data-pk-search-mode="products" data-pk-search-source="#pk-products-page">
-  <div class="pk-search-outer-container">
-    <div class="pk-search-field-group">
-      <div class="pk-search-icon-inside">
-        <svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="#3A86E1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+    <div class="products-cat-grid" id="productsCatGrid" aria-label="Product categories">
+      <article class="products-cat-card" data-search="tech consumer electronics keyboards earbuds desk gadgets laptops headphones">
+        <a class="products-cat-link" href="../consumer-electronics/">
+          <div class="products-cat-media">
+            <img src="../assets/v07/cats/cat-electronics.jpg?v=2k" alt="" width="1200" height="800" loading="eager" fetchpriority="high" decoding="async" />
+            <span class="products-cat-badge">Tech</span>
+          </div>
+          <div class="products-cat-body">
+            <h2>Consumer Electronics</h2>
+            <p>Keyboards, earbuds, and desk gadgets compared for daily use.</p>
+            <span class="products-cat-cta">View collection <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </article>
+
+      <article class="products-cat-card" data-search="home kitchen coffee air fryers kitchen tools machines counter">
+        <a class="products-cat-link" href="../home-kitchen/">
+          <div class="products-cat-media">
+            <img src="../assets/v07/cats/cat-kitchen.jpg?v=2k" alt="" width="1200" height="800" loading="lazy" decoding="async" style="object-position:center 65%" />
+            <span class="products-cat-badge">Home</span>
+          </div>
+          <div class="products-cat-body">
+            <h2>Home &amp; Kitchen</h2>
+            <p>Coffee machines, air fryers, and kitchen tools worth the counter space.</p>
+            <span class="products-cat-cta">View collection <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </article>
+
+      <article class="products-cat-card" data-search="fitness health wellness gym trackers comfort">
+        <a class="products-cat-link" href="../fitness-health/">
+          <div class="products-cat-media">
+            <img src="../assets/v07/cats/cat-fitness.jpg?v=2k" alt="" width="1200" height="800" loading="lazy" decoding="async" style="object-position:center 70%" />
+            <span class="products-cat-badge">Wellness</span>
+          </div>
+          <div class="products-cat-body">
+            <h2>Fitness &amp; Health</h2>
+            <p>Home gym gear and trackers ranked by comfort and owner complaints.</p>
+            <span class="products-cat-cta">View collection <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </article>
+
+      <article class="products-cat-card" data-search="pets pet supplies feeders fountains cameras dogs cats">
+        <a class="products-cat-link" href="../pet-supplies/">
+          <div class="products-cat-media">
+            <img src="../assets/v07/cats/cat-pets.jpg?v=2k" alt="" width="1200" height="800" loading="lazy" decoding="async" style="object-position:center 55%" />
+            <span class="products-cat-badge">Pets</span>
+          </div>
+          <div class="products-cat-body">
+            <h2>Pet Supplies</h2>
+            <p>Feeders, fountains, and cameras for dogs and cats.</p>
+            <span class="products-cat-cta">View collection <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </article>
+    </div>
+
+    <section class="guides-spine" id="guidesRail" aria-labelledby="guidesSpineHeading">
+      <div class="guides-spine-band">
+        <div class="guides-spine-anchor">
+          <div>
+            <p class="kicker">Latest review guides</p>
+            <h2 class="guides-spine-title" id="guidesSpineHeading">Fresh <em>guides</em></h2>
+            <p class="guides-spine-count" id="guidesSpineCount">On the shelf</p>
+          </div>
+          <div class="guides-spine-actions">
+            <div class="guides-spine-arrows">
+              <button class="guides-spine-arrow" id="guidesSpinePrev" type="button" aria-label="Scroll guides left">&larr;</button>
+              <button class="guides-spine-arrow" id="guidesSpineNext" type="button" aria-label="Scroll guides right">&rarr;</button>
+            </div>
+            <a class="guides-spine-browse" href="../guides/">Browse all guides →</a>
+          </div>
+        </div>
+        <div class="guides-spine-rail" id="productsGuidesRail" aria-label="Review guides"></div>
       </div>
-      <input type="text" id="pk-realtime-search" placeholder="Search products by name, category, or keyword…" autocomplete="off">
-      <button type="button" id="pk-search-clear" aria-label="Clear search">×</button>
-    </div>
-    <div id="pk-search-suggestions" class="pk-suggestions-dropdown" role="listbox"></div>
-  </div>
-</div>
-<link rel="stylesheet" href="/assets/css/pickora-search.css">
-<script src="/assets/js/pickora-search.js" defer></script>
-
-    <!-- Categories Grid -->
-    <div class="pk-category-grid" id="pk-category-grid">
-        
-        
-        <article class="pk-cat-card">
-            <a href="/consumer-electronics/" class="pk-cat-link">
-                <div class="pk-cat-image">
-                    <img src="https://pickora.shop/wp-content/uploads/2026/06/Tech_gadgets_on_desk_202606231445.webp" alt="Consumer Electronics" width="1200" height="896" loading="eager" fetchpriority="high" decoding="async">
-                    <div class="pk-cat-badge">Tech</div>
-                </div>
-                <div class="pk-cat-body">
-                    <h3>Consumer Electronics</h3>
-                    <p>Keyboards, earbuds, and desk gadgets compared for daily use.</p>
-                    <div class="pk-cat-footer">
-                        <span class="pk-cat-more">View Collection</span>
-                        <span class="pk-cat-arrow">→</span>
-                    </div>
-                </div>
-            </a>
-        </article>
-
-        <article class="pk-cat-card">
-            <a href="/home-kitchen/" class="pk-cat-link">
-                <div class="pk-cat-image">
-                    <img src="https://pickora.shop/wp-content/uploads/2026/06/Commercial_studio_photography_of_modern_202606231450-scaled.webp" alt="Home &amp; Kitchen" width="1200" height="670" loading="lazy" decoding="async">
-                    <div class="pk-cat-badge">Home</div>
-                </div>
-                <div class="pk-cat-body">
-                    <h3>Home &amp; Kitchen</h3>
-                    <p>Coffee machines, air fryers, and kitchen tools worth the counter space.</p>
-                    <div class="pk-cat-footer">
-                        <span class="pk-cat-more">View Collection</span>
-                        <span class="pk-cat-arrow">→</span>
-                    </div>
-                </div>
-            </a>
-        </article>
-
-        <article class="pk-cat-card">
-            <a href="/fitness-health/" class="pk-cat-link">
-                <div class="pk-cat-image">
-                    <img src="https://pickora.shop/wp-content/uploads/2026/06/Commercial_studio_photography_of_modern_202606231456-scaled.webp" alt="Fitness &amp; Health" width="1200" height="670" loading="lazy" decoding="async">
-                    <div class="pk-cat-badge">Wellness</div>
-                </div>
-                <div class="pk-cat-body">
-                    <h3>Fitness &amp; Health</h3>
-                    <p>Home gym gear and trackers ranked by comfort and owner complaints.</p>
-                    <div class="pk-cat-footer">
-                        <span class="pk-cat-more">View Collection</span>
-                        <span class="pk-cat-arrow">→</span>
-                    </div>
-                </div>
-            </a>
-        </article>
-
-        <article class="pk-cat-card">
-            <a href="/pet-supplies/" class="pk-cat-link">
-                <div class="pk-cat-image">
-                    <img src="https://pickora.shop/wp-content/uploads/2026/06/Commercial_studio_photography_of_premium_202606231533-scaled.webp" alt="Pet Supplies" width="1200" height="896" loading="lazy" decoding="async">
-                    <div class="pk-cat-badge">Pets</div>
-                </div>
-                <div class="pk-cat-body">
-                    <h3>Pet Supplies</h3>
-                    <p>Feeders, fountains, and cameras for dogs and cats.</p>
-                    <div class="pk-cat-footer">
-                        <span class="pk-cat-more">View Collection</span>
-                        <span class="pk-cat-arrow">→</span>
-                    </div>
-                </div>
-            </a>
-        </article>
-
-    </div>
-
-    <!-- Review guides rail — auto-loaded from /articles/ (no manual sync) -->
-    <div class="pk-reviews-rail-wrap">
-        <p class="pk-reviews-rail-label">Latest review guides</p>
-        <div id="pk-reviews-rail" class="pk-reviews-rail" data-pk-reviews-source="/articles/" aria-label="Review guides"></div>
-    </div>
-
-    <div class="pk-disclosure-footer pk-disclosure-footer--inline"><p>Pickora is reader-supported. When you buy through links on our site, we may earn an affiliate commission at no extra cost to you. As an Amazon Associate we earn from qualifying purchases. <a href="/affiliate-disclosure/">Learn more</a>.</p></div>
-</section>
-
-<style>
-/* VARIABLES & BASE */
-.pk-products-hub {
-    --pk-blue: #2075d2;
-    --pk-dark: #111D37;
-    --pk-text: #4B5563;
-    --pk-radius: 24px;
-    --transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
-    /* Shared hub top offset with /articles/ and /categories/ (48px after WP sibling margin reset) */
-    padding: 48px 0 60px;
-    max-width: 1240px;
-    margin: 0 auto;
-    box-sizing: border-box;
-}
-
-/* Cancel WP .wp-site-blocks > * { margin-block-start: 40px } so hub spacing is identical across pages */
-main#wp--skip-link--target {
-    margin-block-start: 0 !important;
-}
-
-/* HEADER STYLE */
-.pk-hub-header {
-    text-align: center;
-    max-width: 800px;
-    margin: 0 auto 60px;
-    padding: 0 20px;
-    box-sizing: border-box;
-}
-
-.pk-pre-title-hub {
-    font-size: 13px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    color: var(--pk-text);
-    margin: 0 0 16px;
-    padding: 0;
-    line-height: 1.2;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-}
-
-.pk-dot-blue {
-    width: 8px;
-    height: 8px;
-    background: var(--pk-blue);
-    border-radius: 50%;
-    display: inline-block;
-}
-
-.pk-hub-main-title {
-    font-size: clamp(34px, 5vw, 56px) !important;
-    font-weight: 900 !important;
-    color: var(--pk-dark) !important;
-    margin-bottom: 20px !important;
-    letter-spacing: -0.04em !important;
-}
-
-.pk-blue-text { color: var(--pk-blue); }
-
-.pk-hub-description {
-    font-size: 18px !important;
-    line-height: 1.6 !important;
-    color: var(--pk-text) !important;
-}
-
-/* GRID SYSTEM */
-.pk-category-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr); /* 2x2 look as requested */
-    gap: 30px;
-    padding: 0 20px;
-}
-
-/* CARD STYLE */
-.pk-cat-card {
-    background: #fff;
-    border-radius: var(--pk-radius);
-    overflow: hidden;
-    border: 1px solid rgba(0,0,0,0.05);
-    transition: var(--transition);
-}
-
-.pk-cat-link { text-decoration: none !important; color: inherit; }
-
-.pk-cat-image {
-    position: relative;
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
-    background: #f3f4f6;
-}
-
-.pk-cat-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: var(--transition);
-}
-
-.pk-cat-badge {
-    position: absolute;
-    top: 20px;
-    left: 20px;
-    background: #fff;
-    color: var(--pk-dark);
-    padding: 6px 14px;
-    border-radius: 10px;
-    font-size: 12px;
-    font-weight: 800;
-    text-transform: uppercase;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-    z-index: 2;
-}
-
-.pk-cat-body {
-    padding: 30px;
-}
-
-.pk-cat-body h3 {
-    margin: 0 0 10px 0 !important;
-    font-size: 24px !important;
-    font-weight: 800 !important;
-    color: var(--pk-dark) !important;
-    transition: var(--transition);
-}
-
-.pk-cat-body p {
-    margin: 0 0 25px 0 !important;
-    font-size: 16px !important;
-    color: var(--pk-text) !important;
-    line-height: 1.5;
-}
-
-.pk-cat-footer {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: var(--pk-blue);
-    font-weight: 700;
-    text-transform: uppercase;
-    font-size: 13px;
-    letter-spacing: 1px;
-}
-
-.pk-cat-arrow {
-    transition: var(--transition);
-    font-size: 18px;
-}
-
-/* HOVER EFFECTS */
-@media (hover: hover) {
-    .pk-cat-card:hover {
-        transform: translateY(-10px);
-        box-shadow: 0 30px 60px rgba(17, 29, 55, 0.1), 0 0 0 1px #2075d2;
-        border-color: #2075d2 !important;
-    }
-    .pk-cat-card:hover img { transform: scale(1.1); }
-    .pk-cat-card:hover h3 { color: #2075d2 !important; }
-    .pk-cat-card:hover .pk-cat-arrow { transform: translateX(8px); }
-}
-
-/* RESPONSIVENESS */
-@media (max-width: 1024px) {
-    .pk-category-grid { gap: 20px; }
-    .pk-cat-body { padding: 20px; }
-    .pk-cat-body h3 { font-size: 20px !important; }
-}
-
-@media (max-width: 767px) {
-    .pk-category-grid {
-        grid-template-columns: 1fr; /* На мобилках лучше в ряд для фокуса на контенте */
-        gap: 25px;
-    }
-    .pk-cat-image { aspect-ratio: 4 / 3; }
-    .pk-hub-main-title { font-size: 32px !important; }
-}
-
-/* Minimal review rail — populated from /articles/ by pickora-search.js */
-.pk-reviews-rail-wrap {
-    margin: 56px 0 0;
-    padding: 0 20px;
-}
-
-.pk-reviews-rail-label {
-    margin: 0 0 16px !important;
-    font-size: 13px !important;
-    font-weight: 800 !important;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: var(--pk-text) !important;
-}
-
-.pk-reviews-rail {
-    overflow-x: auto;
-    overflow-y: hidden;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: thin;
-    padding-bottom: 6px;
-    scroll-snap-type: x proximity;
-}
-
-.pk-reviews-rail-track {
-    display: flex;
-    gap: 13px;
-    width: max-content;
-    min-width: 100%;
-    padding-right: 6px;
-}
-
-.pk-reviews-rail-chip {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    flex: 0 0 auto;
-    width: min(282px, 78vw);
-    padding: 11px 14px;
-    border-radius: 15px;
-    border: 1px solid #e8edf3;
-    background: #fff;
-    text-decoration: none;
-    color: inherit;
-    transition: var(--transition);
-    scroll-snap-align: start;
-}
-
-.pk-reviews-rail-chip:hover {
-    border-color: var(--pk-blue);
-    box-shadow: 0 8px 24px rgba(58, 134, 225, 0.12);
-    transform: translateY(-2px);
-}
-
-.pk-reviews-rail-chip-img {
-    width: 62px;
-    height: 62px;
-    border-radius: 11px;
-    object-fit: cover;
-    flex-shrink: 0;
-    background: #f3f4f6;
-}
-
-.pk-reviews-rail-chip-body {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    min-width: 0;
-}
-
-.pk-reviews-rail-chip-tag {
-    font-size: 11px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.4px;
-    color: var(--pk-blue);
-}
-
-.pk-reviews-rail-chip-title {
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--pk-dark);
-    line-height: 1.4;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-}
-
-@media (max-width: 767px) {
-    .pk-reviews-rail-wrap { margin-top: 40px; }
-    .pk-reviews-rail-chip { width: min(300px, 84vw); }
-}
-</style>				</div>
-				</div>
-		
-</div>
+    </section>
+  </section>
 </main>
-<footer class="site-footer wp-block-template-part">
-<div class="wp-block-group has-color-2-background-color has-background has-global-padding is-layout-constrained wp-block-group-is-layout-constrained" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
-<div class="wp-block-columns alignwide is-layout-flex wp-container-core-columns-is-layout-7094c525 wp-block-columns-is-layout-flex">
-<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:33.34%">
-<h3 class="wp-block-heading hostinger-locale has-light-color has-text-color has-link-color has-large-font-size wp-elements-8bcb85dba70b1825e61d65d4780a9f01">
-                Menu</h3>
 
-
-<nav class="has-text-color has-light-color has-medium-font-size is-responsive is-vertical hostinger-ai-site-navigation wp-block-navigation is-layout-flex wp-container-core-navigation-is-layout-55b6a12f wp-block-navigation-is-layout-flex" aria-label="Footer" data-wp-interactive="core/navigation" data-wp-context='{"overlayOpenedBy":{"click":false,"hover":false,"focus":false},"type":"overlay","roleAttribute":"","ariaLabel":"Menu"}'><button aria-haspopup="dialog" aria-label="Open menu" class="wp-block-navigation__responsive-container-open" data-wp-on--click="actions.openMenuOnClick" data-wp-on--keydown="actions.handleMenuKeydown"><svg width="24" height="24" xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7.5h16v1.5H4z"></path><path d="M4 15h16v1.5H4z"></path></svg></button>
-				<div class="wp-block-navigation__responsive-container" id="modal-2" data-wp-class--has-modal-open="state.isMenuOpen" data-wp-class--is-menu-open="state.isMenuOpen" data-wp-watch="callbacks.initMenu" data-wp-on--keydown="actions.handleMenuKeydown" data-wp-on--focusout="actions.handleMenuFocusout" tabindex="-1">
-					<div class="wp-block-navigation__responsive-close" tabindex="-1">
-						<div class="wp-block-navigation__responsive-dialog" data-wp-bind--aria-modal="state.ariaModal" data-wp-bind--aria-label="state.ariaLabel" data-wp-bind--role="state.roleAttribute">
-							<button aria-label="Close menu" class="wp-block-navigation__responsive-container-close" data-wp-on--click="actions.closeMenuOnClick"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="m13.06 12 6.47-6.47-1.06-1.06L12 10.94 5.53 4.47 4.47 5.53 10.94 12l-6.47 6.47 1.06 1.06L12 13.06l6.47 6.47 1.06-1.06L13.06 12Z"></path></svg></button>
-							<div class="wp-block-navigation__responsive-container-content" data-wp-watch="callbacks.focusFirstElement" id="modal-2-content">
-								<ul class="wp-block-navigation__container has-text-color has-light-color has-medium-font-size is-responsive is-vertical hostinger-ai-site-navigation wp-block-navigation"><li class="has-medium-font-size wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="https://pickora.shop/"><span class="wp-block-navigation-item__label">Home</span></a></li><li class="has-medium-font-size wp-block-navigation-item current-menu-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="https://pickora.shop/products/" aria-current="page"><span class="wp-block-navigation-item__label">Products</span></a></li><li class="has-medium-font-size wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="https://pickora.shop/articles/"><span class="wp-block-navigation-item__label">Articles</span></a></li><li class="has-medium-font-size wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="https://pickora.shop/categories/"><span class="wp-block-navigation-item__label">Categories</span></a></li><li class="has-medium-font-size wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content" href="https://pickora.shop/about/"><span class="wp-block-navigation-item__label">About</span></a></li></ul>
-								
-							</div>
-						</div>
-					</div>
-				</div></nav></div>
-
-
-
-<div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:33.34%">
-<h3 class="wp-block-heading hostinger-locale has-light-color has-text-color has-link-color has-large-font-size wp-elements-c2a0dd262116d47410b00474bebbda23">
-                Contacts</h3>
-
-
-
-<p class="has-light-color has-text-color has-link-color has-medium-font-size wp-elements-f8607804e1199f92668658b8c64ba78c wp-block-paragraph">Pickora@proton.me<br></p>
-
-
-
-<h3 class="wp-block-heading hostinger-locale has-light-color has-text-color has-link-color has-large-font-size wp-elements-5ae2023f0bdf7002e795580d67ad0dcb" hidden>Socials</h3>
-
-
-
-<ul class="wp-block-social-links has-icon-color is-style-logos-only is-layout-flex wp-container-core-social-links-is-layout-87452e7f wp-block-social-links-is-layout-flex" data-pk-socials="empty" hidden></ul>
+<div class="site-disclosure wrap" role="note">
+  <p>Pickora is reader-supported. When you buy through links on our site, we may earn an affiliate commission at no extra cost to you. As an Amazon Associate we earn from qualifying purchases. <a href="../affiliate-disclosure/">Learn more</a>.</p>
 </div>
 
-
-
-<div class="wp-block-column has-light-color is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:33.33%">
-<h3 class="wp-block-heading hostinger-locale has-light-color has-text-color has-link-color has-large-font-size wp-elements-1f6518724eb976793f640f13eec34eee">
-                Subscribe to our newsletter</h3>
-        <div class="pk-ml-footer">
-<style type="text/css">@import url("https://assets.mlcdn.com/fonts.css?version=1786699");</style>
-<style type="text/css">
-    /* LOADER */
-    .ml-form-embedSubmitLoad {
-      display: inline-block;
-      width: 20px;
-      height: 20px;
-    }
-
-    .g-recaptcha {
-    transform: scale(1);
-    -webkit-transform: scale(1);
-    transform-origin: 0 0;
-    -webkit-transform-origin: 0 0;
-    height: auto;
-    }
-
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0,0,0,0);
-      border: 0;
-    }
-
-    .ml-form-embedSubmitLoad:after {
-      content: " ";
-      display: block;
-      width: 11px;
-      height: 11px;
-      margin: 1px;
-      border-radius: 50%;
-      border: 4px solid #fff;
-    border-color: #ffffff #ffffff #ffffff transparent;
-    animation: ml-form-embedSubmitLoad 1.2s linear infinite;
-    }
-    @keyframes ml-form-embedSubmitLoad {
-      0% {
-      transform: rotate(0deg);
-      }
-      100% {
-      transform: rotate(360deg);
-      }
-    }
-      #mlb2-44833402.ml-form-embedContainer {
-        box-sizing: border-box;
-        display: table;
-        margin: 0 auto;
-        position: static;
-        width: 100% !important;
-      }
-      #mlb2-44833402.ml-form-embedContainer h4,
-      #mlb2-44833402.ml-form-embedContainer p,
-      #mlb2-44833402.ml-form-embedContainer span,
-      #mlb2-44833402.ml-form-embedContainer button {
-        text-transform: none !important;
-        letter-spacing: normal !important;
-      }
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper {
-        background-color: #f6f6f6;
-        
-        border-width: 0px;
-        border-color: transparent;
-        border-radius: 4px;
-        border-style: solid;
-        box-sizing: border-box;
-        display: inline-block !important;
-        margin: 0;
-        padding: 0;
-        position: relative;
-              }
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper.embedPopup,
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper.embedDefault { width: 400px; }
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper.embedForm { max-width: 400px; width: 100%; }
-      #mlb2-44833402.ml-form-embedContainer .ml-form-align-left { text-align: left; }
-      #mlb2-44833402.ml-form-embedContainer .ml-form-align-center { text-align: center; }
-      #mlb2-44833402.ml-form-embedContainer .ml-form-align-default { display: table-cell !important; vertical-align: middle !important; text-align: center !important; }
-      #mlb2-44833402.ml-form-embedContainer .ml-form-align-right { text-align: right; }
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedHeader img {
-        border-top-left-radius: 4px;
-        border-top-right-radius: 4px;
-        height: auto;
-        margin: 0 auto !important;
-        max-width: 100%;
-      }
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody,
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-successBody {
-        padding: 20px 20px 0 20px;
-      }
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody.ml-form-embedBodyHorizontal {
-        padding-bottom: 0;
-      }
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedContent,
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-successBody .ml-form-successContent {
-        text-align: left;
-        margin: 0 0 20px 0;
-      }
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedContent h4,
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-successBody .ml-form-successContent h4 {
-        color: #000000;
-        font-family: 'Open Sans', Arial, Helvetica, sans-serif;
-        font-size: 30px;
-        font-weight: 400;
-        margin: 0 0 10px 0;
-        text-align: left;
-        word-break: break-word;
-      }
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedContent p,
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-successBody .ml-form-successContent p {
-        color: #000000;
-        font-family: 'Open Sans', Arial, Helvetica, sans-serif;
-        font-size: 14px;
-        font-weight: 400;
-        line-height: 20px;
-        margin: 0 0 10px 0;
-        text-align: left;
-      }
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedContent ul,
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedContent ol,
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-successBody .ml-form-successContent ul,
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-successBody .ml-form-successContent ol {
-        color: #000000;
-        font-family: 'Open Sans', Arial, Helvetica, sans-serif;
-        font-size: 14px;
-      }
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedContent ol ol,
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-successBody .ml-form-successContent ol ol {
-        list-style-type: lower-alpha;
-      }
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedContent ol ol ol,
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-successBody .ml-form-successContent ol ol ol {
-        list-style-type: lower-roman;
-      }
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedContent p a,
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-successBody .ml-form-successContent p a {
-        color: #000000;
-        text-decoration: underline;
-      }
-
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-block-form .ml-field-group {
-        text-align: left!important;
-      }
-
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-block-form .ml-field-group label {
-        margin-bottom: 5px;
-        color: #333333;
-        font-size: 14px;
-        font-family: 'Open Sans', Arial, Helvetica, sans-serif;
-        font-weight: bold; font-style: normal; text-decoration: none;;
-        display: inline-block;
-        line-height: 20px;
-      }
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedContent p:last-child,
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-successBody .ml-form-successContent p:last-child {
-        margin: 0;
-      }
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody form {
-        margin: 0;
-        width: 100%;
-      }
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-formContent,
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-checkboxRow {
-        margin: 0 0 20px 0;
-        width: 100%;
-      }
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-checkboxRow {
-        float: left;
-      }
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-formContent.horozintalForm {
-        margin: 0;
-        padding: 0 0 20px 0;
-        width: 100%;
-        height: auto;
-        float: left;
-      }
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow {
-        margin: 0 0 10px 0;
-        width: 100%;
-      }
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow.ml-last-item {
-        margin: 0;
-      }
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow.ml-formfieldHorizintal {
-        margin: 0;
-      }
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow input {
-        background-color: #ffffff !important;
-        color: #333333 !important;
-        border-color: #cccccc;
-        border-radius: 4px !important;
-        border-style: solid !important;
-        border-width: 1px !important;
-        font-family: 'Open Sans', Arial, Helvetica, sans-serif;
-        font-size: 14px !important;
-        height: auto;
-        line-height: 21px !important;
-        margin-bottom: 0;
-        margin-top: 0;
-        margin-left: 0;
-        margin-right: 0;
-        padding: 10px 10px !important;
-        width: 100% !important;
-        box-sizing: border-box !important;
-        max-width: 100% !important;
-      }
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow input::-webkit-input-placeholder,
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-horizontalRow input::-webkit-input-placeholder { color: #333333; }
-
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow input::-moz-placeholder,
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-horizontalRow input::-moz-placeholder { color: #333333; }
-
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow input:-ms-input-placeholder,
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-horizontalRow input:-ms-input-placeholder { color: #333333; }
-
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow input:-moz-placeholder,
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-horizontalRow input:-moz-placeholder { color: #333333; }
-
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow textarea, #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-horizontalRow textarea {
-        background-color: #ffffff !important;
-        color: #333333 !important;
-        border-color: #cccccc;
-        border-radius: 4px !important;
-        border-style: solid !important;
-        border-width: 1px !important;
-        font-family: 'Open Sans', Arial, Helvetica, sans-serif;
-        font-size: 14px !important;
-        height: auto;
-        line-height: 21px !important;
-        margin-bottom: 0;
-        margin-top: 0;
-        padding: 10px 10px !important;
-        width: 100% !important;
-        box-sizing: border-box !important;
-        max-width: 100% !important;
-      }
-
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow .custom-radio .custom-control-label::before, #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-horizontalRow .custom-radio .custom-control-label::before, #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow .custom-checkbox .custom-control-label::before, #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-horizontalRow .custom-checkbox .custom-control-label::before, #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedPermissions .ml-form-embedPermissionsOptionsCheckbox .label-description::before, #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-interestGroupsRow .ml-form-interestGroupsRowCheckbox .label-description::before, #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-checkboxRow .label-description::before {
-          border-color: #cccccc!important;
-          background-color: #ffffff!important;
-      }
-
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow input.custom-control-input[type="checkbox"]{
-        box-sizing: border-box;
-        padding: 0;
-        position: absolute;
-        z-index: -1;
-        opacity: 0;
-        margin-top: 5px;
-        margin-left: -1.5rem;
-        overflow: visible;
-      }
-
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow .custom-checkbox .custom-control-label::before, #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-horizontalRow .custom-checkbox .custom-control-label::before, #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedPermissions .ml-form-embedPermissionsOptionsCheckbox .label-description::before, #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-interestGroupsRow .ml-form-interestGroupsRowCheckbox .label-description::before, #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-checkboxRow .label-description::before {
-        border-radius: 4px!important;
-      }
-
-
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-checkboxRow input[type=checkbox]:checked~.label-description::after, #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedPermissions .ml-form-embedPermissionsOptionsCheckbox input[type=checkbox]:checked~.label-description::after, #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow .custom-checkbox .custom-control-input:checked~.custom-control-label::after, #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-horizontalRow .custom-checkbox .custom-control-input:checked~.custom-control-label::after, #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-interestGroupsRow .ml-form-interestGroupsRowCheckbox input[type=checkbox]:checked~.label-description::after {
-        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3e%3cpath fill='%23fff' d='M6.564.75l-3.59 3.612-1.538-1.55L0 4.26 2.974 7.25 8 2.193z'/%3e%3c/svg%3e");
-      }
-
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow .custom-radio .custom-control-input:checked~.custom-control-label::after, #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow .custom-radio .custom-control-input:checked~.custom-control-label::after {
-        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23fff'/%3e%3c/svg%3e");
-      }
-
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow .custom-radio .custom-control-input:checked~.custom-control-label::before, #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-horizontalRow .custom-radio .custom-control-input:checked~.custom-control-label::before, #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow .custom-checkbox .custom-control-input:checked~.custom-control-label::before, #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-horizontalRow .custom-checkbox .custom-control-input:checked~.custom-control-label::before, #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedPermissions .ml-form-embedPermissionsOptionsCheckbox input[type=checkbox]:checked~.label-description::before, #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-interestGroupsRow .ml-form-interestGroupsRowCheckbox input[type=checkbox]:checked~.label-description::before, #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-checkboxRow input[type=checkbox]:checked~.label-description::before  {
-          border-color: #000000!important;
-          background-color: #000000!important;
-      }
-
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow .custom-radio .custom-control-label::before, #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-horizontalRow .custom-radio .custom-control-label::before, #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow .custom-radio .custom-control-label::after, #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-horizontalRow .custom-radio .custom-control-label::after, #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow .custom-checkbox .custom-control-label::before, #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow .custom-checkbox .custom-control-label::after, #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-horizontalRow .custom-checkbox .custom-control-label::before, #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-horizontalRow .custom-checkbox .custom-control-label::after {
-           top: 2px;
-           box-sizing: border-box;
-      }
-
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedPermissions .ml-form-embedPermissionsOptionsCheckbox .label-description::before, #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedPermissions .ml-form-embedPermissionsOptionsCheckbox .label-description::after, #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-checkboxRow .label-description::before, #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-checkboxRow .label-description::after {
-           top: 0px!important;
-           box-sizing: border-box!important;
-      }
-
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-checkboxRow .label-description::before, #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-checkboxRow .label-description::after {
-        top: 0px!important;
-           box-sizing: border-box!important;
-      }
-
-       #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-interestGroupsRow .ml-form-interestGroupsRowCheckbox .label-description::after {
-            top: 0px!important;
-            box-sizing: border-box!important;
-            position: absolute;
-            left: -1.5rem;
-            display: block;
-            width: 1rem;
-            height: 1rem;
-            content: "";
-       }
-
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-interestGroupsRow .ml-form-interestGroupsRowCheckbox .label-description::before {
-        top: 0px!important;
-        box-sizing: border-box!important;
-      }
-
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .custom-control-label::before {
-          position: absolute;
-          top: 4px;
-          left: -1.5rem;
-          display: block;
-          width: 16px;
-          height: 16px;
-          pointer-events: none;
-          content: "";
-          background-color: #ffffff;
-          border: #adb5bd solid 1px;
-          border-radius: 50%;
-      }
-
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .custom-control-label::after {
-          position: absolute;
-          top: 2px!important;
-          left: -1.5rem;
-          display: block;
-          width: 1rem;
-          height: 1rem;
-          content: "";
-      }
-
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedPermissions .ml-form-embedPermissionsOptionsCheckbox .label-description::before, #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-interestGroupsRow .ml-form-interestGroupsRowCheckbox .label-description::before, #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-checkboxRow .label-description::before {
-          position: absolute;
-          top: 4px;
-          left: -1.5rem;
-          display: block;
-          width: 16px;
-          height: 16px;
-          pointer-events: none;
-          content: "";
-          background-color: #ffffff;
-          border: #adb5bd solid 1px;
-          border-radius: 50%;
-      }
-
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedPermissions .ml-form-embedPermissionsOptionsCheckbox .label-description::after {
-          position: absolute;
-          top: 0px!important;
-          left: -1.5rem;
-          display: block;
-          width: 1rem;
-          height: 1rem;
-          content: "";
-      }
-
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-checkboxRow .label-description::after {
-          position: absolute;
-          top: 0px!important;
-          left: -1.5rem;
-          display: block;
-          width: 1rem;
-          height: 1rem;
-          content: "";
-      }
-
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .custom-radio .custom-control-label::after {
-          background: no-repeat 50%/50% 50%;
-      }
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .custom-checkbox .custom-control-label::after, #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedPermissions .ml-form-embedPermissionsOptionsCheckbox .label-description::after, #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-interestGroupsRow .ml-form-interestGroupsRowCheckbox .label-description::after, #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-checkboxRow .label-description::after {
-          background: no-repeat 50%/50% 50%;
-      }
-
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow .custom-control, #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-horizontalRow .custom-control {
-        position: relative;
-        display: block;
-        min-height: 1.5rem;
-        padding-left: 1.5rem;
-      }
-
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow .custom-radio .custom-control-input, #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-horizontalRow .custom-radio .custom-control-input, #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow .custom-checkbox .custom-control-input, #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-horizontalRow .custom-checkbox .custom-control-input {
-          position: absolute;
-          z-index: -1;
-          opacity: 0;
-          box-sizing: border-box;
-          padding: 0;
-      }
-
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow .custom-radio .custom-control-label, #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-horizontalRow .custom-radio .custom-control-label, #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow .custom-checkbox .custom-control-label, #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-horizontalRow .custom-checkbox .custom-control-label {
-          color: #000000;
-          font-size: 12px!important;
-          font-family: 'Open Sans', Arial, Helvetica, sans-serif;
-          line-height: 22px;
-          margin-bottom: 0;
-          position: relative;
-          vertical-align: top;
-          font-style: normal;
-          font-weight: 700;
-      }
-
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow .custom-select, #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-horizontalRow .custom-select {
-        background-color: #ffffff !important;
-        color: #333333 !important;
-        border-color: #cccccc;
-        border-radius: 4px !important;
-        border-style: solid !important;
-        border-width: 1px !important;
-        font-family: 'Open Sans', Arial, Helvetica, sans-serif;
-        font-size: 14px !important;
-        line-height: 20px !important;
-        margin-bottom: 0;
-        margin-top: 0;
-        padding: 10px 28px 10px 12px !important;
-        width: 100% !important;
-        box-sizing: border-box !important;
-        max-width: 100% !important;
-        height: auto;
-        display: inline-block;
-        vertical-align: middle;
-        background: url('https://assets.mlcdn.com/ml/images/default/dropdown.svg') no-repeat right .75rem center/8px 10px;
-        -webkit-appearance: none;
-        -moz-appearance: none;
-        appearance: none;
-      }
-
-
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-horizontalRow {
-        height: auto;
-        width: 100%;
-        float: left;
-      }
-      .ml-form-formContent.horozintalForm .ml-form-horizontalRow .ml-input-horizontal { width: 70%; float: left; }
-      .ml-form-formContent.horozintalForm .ml-form-horizontalRow .ml-button-horizontal { width: 30%; float: left; }
-      .ml-form-formContent.horozintalForm .ml-form-horizontalRow .ml-button-horizontal.labelsOn { padding-top: 25px;  }
-      .ml-form-formContent.horozintalForm .ml-form-horizontalRow .horizontal-fields { box-sizing: border-box; float: left; padding-right: 10px;  }
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-horizontalRow input {
-        background-color: #ffffff;
-        color: #333333;
-        border-color: #cccccc;
-        border-radius: 4px;
-        border-style: solid;
-        border-width: 1px;
-        font-family: 'Open Sans', Arial, Helvetica, sans-serif;
-        font-size: 14px;
-        line-height: 20px;
-        margin-bottom: 0;
-        margin-top: 0;
-        padding: 10px 10px;
-        width: 100%;
-        box-sizing: border-box;
-        overflow-y: initial;
-      }
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-horizontalRow button {
-        background-color: #000000 !important;
-        border-color: #000000;
-        border-style: solid;
-        border-width: 1px;
-        border-radius: 4px;
-        box-shadow: none;
-        color: #ffffff !important;
-        cursor: pointer;
-        font-family: 'Open Sans', Arial, Helvetica, sans-serif;
-        font-size: 14px !important;
-        font-weight: 700;
-        line-height: 20px;
-        margin: 0 !important;
-        padding: 10px !important;
-        width: 100%;
-        height: auto;
-      }
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-horizontalRow button:hover {
-        background-color: #333333 !important;
-        border-color: #333333 !important;
-      }
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-checkboxRow input[type="checkbox"] {
-        box-sizing: border-box;
-        padding: 0;
-        position: absolute;
-        z-index: -1;
-        opacity: 0;
-        margin-top: 5px;
-        margin-left: -1.5rem;
-        overflow: visible;
-      }
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-checkboxRow .label-description {
-        color: #000000;
-        display: block;
-        font-family: 'Open Sans', Arial, Helvetica, sans-serif;
-        font-size: 12px;
-        text-align: left;
-        margin-bottom: 0;
-        position: relative;
-        vertical-align: top;
-      }
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-checkboxRow label {
-        font-weight: normal;
-        margin: 0;
-        padding: 0;
-        position: relative;
-        display: block;
-        min-height: 24px;
-        padding-left: 24px;
-
-      }
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-checkboxRow label a {
-        color: #000000;
-        text-decoration: underline;
-      }
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-checkboxRow label p {
-        color: #000000 !important;
-        font-family: 'Open Sans', Arial, Helvetica, sans-serif !important;
-        font-size: 12px !important;
-        font-weight: normal !important;
-        line-height: 18px !important;
-        padding: 0 !important;
-        margin: 0 5px 0 0 !important;
-      }
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-checkboxRow label p:last-child {
-        margin: 0;
-      }
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedSubmit {
-        margin: 0 0 20px 0;
-        float: left;
-        width: 100%;
-      }
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedSubmit button {
-        background-color: #000000 !important;
-        border: none !important;
-        border-radius: 4px !important;
-        box-shadow: none !important;
-        color: #ffffff !important;
-        cursor: pointer;
-        font-family: 'Open Sans', Arial, Helvetica, sans-serif !important;
-        font-size: 14px !important;
-        font-weight: 700 !important;
-        line-height: 21px !important;
-        height: auto;
-        padding: 10px !important;
-        width: 100% !important;
-        box-sizing: border-box !important;
-      }
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedSubmit button.loading {
-        display: none;
-      }
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedSubmit button:hover {
-        background-color: #333333 !important;
-      }
-      .ml-subscribe-close {
-        width: 30px;
-        height: 30px;
-        background: url('https://assets.mlcdn.com/ml/images/default/modal_close.png') no-repeat;
-        background-size: 30px;
-        cursor: pointer;
-        margin-top: -10px;
-        margin-right: -10px;
-        position: absolute;
-        top: 0;
-        right: 0;
-      }
-      .ml-error input, .ml-error textarea, .ml-error select {
-        border-color: red!important;
-      }
-
-      .ml-error .custom-checkbox-radio-list {
-        border: 1px solid red !important;
-        border-radius: 4px;
-        padding: 10px;
-      }
-
-      .ml-error .label-description,
-      .ml-error .label-description p,
-      .ml-error .label-description p a,
-      .ml-error label:first-child {
-        color: #ff0000 !important;
-      }
-
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-checkboxRow.ml-error .label-description p,
-      #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-checkboxRow.ml-error .label-description p:first-letter {
-        color: #ff0000 !important;
-      }
-            @media only screen and (max-width: 400px){
-
-        .ml-form-embedWrapper.embedDefault, .ml-form-embedWrapper.embedPopup { width: 100%!important; }
-        .ml-form-formContent.horozintalForm { float: left!important; }
-        .ml-form-formContent.horozintalForm .ml-form-horizontalRow { height: auto!important; width: 100%!important; float: left!important; }
-        .ml-form-formContent.horozintalForm .ml-form-horizontalRow .ml-input-horizontal { width: 100%!important; }
-        .ml-form-formContent.horozintalForm .ml-form-horizontalRow .ml-input-horizontal > div { padding-right: 0px!important; padding-bottom: 10px; }
-        .ml-form-formContent.horozintalForm .ml-button-horizontal { width: 100%!important; }
-        .ml-form-formContent.horozintalForm .ml-button-horizontal.labelsOn { padding-top: 0px!important; }
-
-      }
-    </style>
-
-    <div id="mlb2-44833402" class="ml-form-embedContainer ml-subscribe-form ml-subscribe-form-44833402">
-      <div class="ml-form-align-center ">
-        <div class="ml-form-embedWrapper embedForm">
-
-          <div class="ml-form-embedBody ml-form-embedBodyDefault row-form">
-
-            <div class="ml-form-embedContent" style="margin-bottom: 0px; ">
-              
-            </div>
-
-            <form class="ml-block-form" action="https://assets.mailerlite.com/jsonp/2575871/forms/195779655847905146/subscribe" data-code="" method="post" target="_blank">
-              <div class="ml-form-formContent">
-
-                  <div class="ml-form-fieldRow ml-last-item">
-                    <div class="ml-field-group ml-field-email ml-validate-email ml-validate-required">
-
-                      <input aria-label="email" aria-required="true" type="email" class="form-control" data-inputmask="" name="fields[email]" placeholder="Email" autocomplete="email">
-
-                    </div>
-                  </div>
-
-              </div>
-
-              <input type="hidden" name="ml-submit" value="1">
-
-              <div class="ml-form-embedSubmit">
-
-                  <button type="submit" class="primary">Subscribe</button>
-
-                <button disabled="disabled" style="display: none;" type="button" class="loading">
-                  <div class="ml-form-embedSubmitLoad"></div>
-                  <span class="sr-only">Loading...</span>
-                </button>
-              </div>
-
-              <input type="hidden" name="anticsrf" value="true">
-            </form>
-          </div>
-
-          <div class="ml-form-successBody row-success" style="display: none" aria-hidden="true">
-
-            <div class="ml-form-successContent">
-
-                <h4>Thank you!</h4>
-
-                  <p>You have successfully joined our subscriber list.</p>
-
-            </div>
-
-          </div>
-        </div>
-      </div>
+<footer class="colophon" id="colophon">
+  <div class="colophon-shell">
+    <div class="colophon-brand">
+      <p class="colophon-mark" aria-label="Pickora Shop">pickora<span class="colophon-dot">.</span><span class="colophon-mark-shop">shop</span></p>
+      <p class="colophon-dek">Independent affiliate buying guides for home, tech, fitness and pets. Research first, then the shortlist — written plainly and corrected in public.</p>
     </div>
 
-  <script>
-    function ml_webform_success_44833402() {
-      var $ = ml_jQuery || jQuery;
-      $('.ml-subscribe-form-44833402 .row-success').show();
-      $('.ml-subscribe-form-44833402 .row-form').hide();
-    }
-      </script>
+    <div class="colophon-cols">
+      <div>
+        <h2>Site</h2>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="./" aria-current="page">Products</a></li>
+          <li><a href="../guides/">Guides</a></li>
+          <li><a href="../ideas/">Ideas</a></li>
+          <li><a href="../about/">About</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Terms</h2>
+        <ul>
+          <li><a href="../affiliate-disclosure/">Affiliate disclosure</a></li>
+          <li><a href="../privacy-policy/">Privacy</a></li>
+          <li><a href="../terms-of-service/">Terms of service</a></li>
+          <li><a href="../contact/">Contact</a></li>
+          <li><a href="mailto:Pickora@proton.me">Pickora@proton.me</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#productsMain">Catalog</a></li>
+          <li><a href="#productsCatGrid">Product hubs</a></li>
+          <li><a href="#guidesRail">Latest guides</a></li>
+          <li><a href="../guides/">All guides</a></li>
+          <li><a href="../about/">About Pickora</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
 
-      <script src="https://groot.mailerlite.com/js/w/webforms.min.js?v83147fa8ce2d95cb73ece7f28b469519" type="text/javascript"></script>
-        <script>
-            fetch("https://assets.mailerlite.com/jsonp/2575871/forms/195779655847905146/takel")
-        </script>
-
-<style id="pk-ml-footer-dark">
-/* Pickora dark footer (#15223B) overrides for native MailerLite form */
-footer.site-footer .pk-ml-footer {
-  width: 100%;
-  max-width: 420px;
-  margin-top: 12px;
-  position: relative;
-  clear: both;
-}
-footer.site-footer .pk-ml-footer #mlb2-44833402.ml-form-embedContainer {
-  display: block !important;
-  margin: 0 !important;
-  width: 100% !important;
-}
-footer.site-footer .pk-ml-footer #mlb2-44833402.ml-form-embedContainer .ml-form-align-center {
-  display: block !important;
-  text-align: left !important;
-}
-footer.site-footer .pk-ml-footer #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper {
-  background-color: transparent !important;
-  border: none !important;
-  display: block !important;
-  max-width: 100% !important;
-  width: 100% !important;
-}
-footer.site-footer .pk-ml-footer #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody,
-footer.site-footer .pk-ml-footer #mlb2-44833402.ml-form-embedContainer .ml-form-embedWrapper .ml-form-successBody {
-  padding: 0 !important;
-}
-footer.site-footer .pk-ml-footer #mlb2-44833402.ml-form-embedContainer .ml-form-formContent {
-  margin-bottom: 12px !important;
-}
-footer.site-footer .pk-ml-footer #mlb2-44833402.ml-form-embedContainer .ml-form-fieldRow input {
-  min-height: 44px !important;
-}
-footer.site-footer .pk-ml-footer #mlb2-44833402.ml-form-embedContainer .ml-form-embedSubmit {
-  margin: 0 !important;
-  float: none !important;
-}
-footer.site-footer .pk-ml-footer #mlb2-44833402.ml-form-embedContainer .ml-form-embedSubmit button.primary,
-footer.site-footer .pk-ml-footer #mlb2-44833402.ml-form-embedContainer .ml-form-embedBody .ml-form-horizontalRow button {
-  background-color: #2075d2 !important;
-  border-color: #2075d2 !important;
-  min-height: 44px !important;
-}
-footer.site-footer .pk-ml-footer #mlb2-44833402.ml-form-embedContainer .ml-form-embedSubmit button.primary:hover,
-footer.site-footer .pk-ml-footer #mlb2-44833402.ml-form-embedContainer .ml-form-embedBody .ml-form-horizontalRow button:hover {
-  background-color: #1a63b3 !important;
-  border-color: #1a63b3 !important;
-}
-footer.site-footer .pk-ml-footer #mlb2-44833402.ml-form-embedContainer .ml-form-successContent h4,
-footer.site-footer .pk-ml-footer #mlb2-44833402.ml-form-embedContainer .ml-form-successContent p {
-  color: rgba(255, 255, 255, 0.92) !important;
-}
-footer.site-footer .pk-ml-footer #mlb2-44833402.ml-form-embedContainer .ml-block-form .ml-field-group label {
-  color: rgba(255, 255, 255, 0.85) !important;
-}
-@media (max-width: 781px) {
-  footer.site-footer .pk-ml-footer {
-    max-width: 100%;
-    margin-top: 16px;
-  }
-}
-</style>
-        </div>
-        </div>
-</div>
-
-
-
-<div class="wp-block-group alignwide is-content-justification-center is-layout-flex wp-container-core-group-is-layout-da6cc66d wp-block-group-is-layout-flex" style="margin-top:var(--wp--preset--spacing--60);padding-top:0;padding-right:0;padding-bottom:0;padding-left:0">
-<div class="pk-footer-bottom"><nav class="pk-footer-legal" aria-label="Legal"><a href="/privacy-policy/">Privacy Policy</a><span class="pk-sep" aria-hidden="true">•</span><a href="/affiliate-disclosure/">Affiliate Disclosure</a><span class="pk-sep" aria-hidden="true">•</span><a href="/terms-of-service/">Terms of Service</a><span class="pk-sep" aria-hidden="true">•</span><a href="/contact/">Contact</a></nav><p class="pk-footer-copyright">© 2026 Pickora Shop. All rights reserved.</p></div>
-
-</div>
-</div>
+  <div class="colophon-end">
+    <span>&copy; 2026 Pickora Shop</span>
+    <a href="#top">Back to the top</a>
+  </div>
 </footer>
 
-</div>
-<script data-wp-router-options="{&quot;loadOnClientNavigation&quot;:true}" fetchpriority="low" id="@wordpress/block-library/navigation/view-js-module" src="https://pickora.shop/wp-includes/js/dist/script-modules/block-library/navigation/view.min.js?ver=96a846e1d7b789c39ab9" type="module"></script>
-
-<!-- pk-analytics-body -->
-
-<script src="/assets/js/pickora-consent.js?v=3" defer></script>
-<link rel="stylesheet" href="/assets/css/pickora-nav.css?v=5">
-<script src="/assets/js/pickora-nav.js?v=5" defer></script>
-<script src="/assets/js/pickora-socials.js?v=1" defer></script>
-<link rel="stylesheet" href="/assets/css/pickora-mobile-fixes.css?v=2">
-<script src="/assets/js/pickora-analytics.js" defer></script>
+<script src="../js/reviews-data.js?v=r1"></script>
+<script src="../js/site.js?v=consent1"></script>
+<script src="../js/products-page.js?v=p3"></script>
 </body>
 </html>

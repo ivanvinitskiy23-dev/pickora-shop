@@ -1,249 +1,230 @@
 <!DOCTYPE html>
-<html lang="en-US">
+<html lang="en" data-theme="day">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, follow">
-<title>404: Page Not Found – Pickora</title>
-<link rel="canonical" href="https://pickora.shop/">
-<link rel="icon" href="/favicon.ico" type="image/x-icon">
-<link rel="icon" href="https://pickora.shop/wp-content/uploads/2026/06/cropped-EBB147B3-3B2F-4397-A012-C55F9BECCDC1-32x32.webp" sizes="32x32">
-<meta name="description" content="This Pickora page is missing. Head home, read the latest reviews, or browse categories.">
-<meta property="og:title" content="404: Page Not Found – Pickora">
-<meta property="og:site_name" content="Pickora">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat:600,700,800&amp;display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:400,600,700&amp;display=swap">
-<style>
-@font-face{font-family:Montserrat;font-style:normal;font-weight:400;font-display:swap;src:url("/wp-content/themes/hostinger-ai-theme/assets/fonts/Montserrat-Regular.ttf") format("truetype")}
-@font-face{font-family:"Open Sans";font-style:normal;font-weight:400;font-display:swap;src:url("/wp-content/themes/hostinger-ai-theme/assets/fonts/OpenSans-Variable.ttf") format("truetype")}
-*,*::before,*::after{box-sizing:border-box}
-html,body{margin:0;max-width:100%;overflow-x:clip;background:#fff;color:#15223B}
-body{min-height:100vh;display:flex;flex-direction:column;font-family:"Open Sans",system-ui,sans-serif;line-height:1.6}
-a{color:#2075d2}
-.site-header{
-  position:sticky;top:0;z-index:10000;background:#fff;
-  min-height:72px;box-shadow:0 1px 0 rgba(15,23,42,.06)
-}
-.header-inner{
-  max-width:1140px;margin:0 auto;padding:16px 24px;
-  display:flex;align-items:center;justify-content:space-between;gap:24px
-}
-.site-title{
-  font-family:Montserrat,sans-serif;font-weight:700;font-size:22px;
-  color:#2075d2;text-decoration:none;letter-spacing:-.02em
-}
-.nav-desktop{display:flex;align-items:center;gap:8px;list-style:none;margin:0;padding:0}
-.nav-desktop a{
-  display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;
-  color:#15223B;text-decoration:none;font-size:15px;font-weight:600
-}
-.nav-desktop a:hover{color:#2075d2}
-.burger{
-  display:none;width:44px;height:44px;border:0;background:transparent;cursor:pointer;padding:10px
-}
-.burger span,.burger span::before,.burger span::after{
-  display:block;width:18px;height:1.5px;background:#15223B;position:relative
-}
-.burger span::before,.burger span::after{content:"";position:absolute;left:0}
-.burger span::before{top:-6px}
-.burger span::after{top:6px}
-.drawer{
-  display:none;position:fixed;inset:0;z-index:1000001;background:rgba(15,23,42,.42)
-}
-.drawer.open{display:flex;justify-content:flex-end}
-.drawer-panel{
-  width:min(320px,86vw);height:100%;background:#fff;padding:20px 22px;
-  box-shadow:-12px 0 40px rgba(15,23,42,.18)
-}
-.drawer-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
-.drawer-close{width:44px;height:44px;border:0;background:transparent;font-size:28px;cursor:pointer;color:#15223B}
-.drawer nav a{
-  display:flex;align-items:center;min-height:48px;padding:8px 4px;
-  color:#0f172a;text-decoration:none;font-size:17px;font-weight:600;border-bottom:1px solid #e8eef5
-}
-main{flex:1}
-.hat{max-width:760px;margin:48px auto 8px;padding:32px 24px 8px;text-align:center}
-.hat-eye{
-  display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;
-  font-family:Montserrat,sans-serif;font-size:12px;font-weight:700;
-  letter-spacing:.14em;text-transform:uppercase;color:#2075d2
-}
-.hat-dot{width:8px;height:8px;border-radius:50%;background:#2075d2}
-.hat h1{
-  font-family:Montserrat,sans-serif;font-size:clamp(32px,4.6vw,52px);font-weight:800;
-  letter-spacing:-.03em;line-height:1.12;color:#15223B;margin:0 0 16px
-}
-.hat h1 span{color:#2075d2}
-.hat p{margin:0 auto 28px;max-width:560px;font-size:17px;line-height:1.65;color:#475569}
-.actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  min-height:48px;padding:12px 24px;border-radius:12px;text-decoration:none;
-  font-family:Montserrat,sans-serif;font-weight:700;font-size:15px
-}
-.btn-main{background:#2075d2;color:#fff !important;box-shadow:0 8px 22px rgba(32,117,210,.28)}
-.btn-main:hover{background:#1a63b3}
-.btn-ghost{background:#fff;color:#15223B !important;border:1.5px solid #d6dee8}
-.btn-ghost:hover{border-color:#2075d2;color:#2075d2 !important}
-.cards{
-  max-width:1140px;margin:36px auto 64px;padding:0 24px;
-  display:grid;grid-template-columns:repeat(4,1fr);gap:20px
-}
-.card{
-  display:block;text-decoration:none;color:inherit;border:1px solid #e8eef5;
-  border-radius:16px;overflow:hidden;background:#fff;
-  box-shadow:0 8px 24px rgba(15,23,42,.05)
-}
-.card img{width:100%;height:140px;object-fit:cover;display:block}
-.card-body{padding:16px 16px 18px}
-.card-tag{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#2075d2}
-.card h2{font-family:Montserrat,sans-serif;font-size:18px;margin:6px 0 0;color:#15223B}
-.pk-disclosure-footer{
-  max-width:1140px;width:100%;margin:20px auto 32px;padding:0 20px;
-  text-align:center;color:#64748b;font-size:13px;line-height:1.5
-}
-.pk-disclosure-footer a{color:#2075d2}
-.site-footer{background:#15223B;color:#fff;padding:56px 24px 28px;margin-top:auto}
-.footer-grid{
-  max-width:1140px;margin:0 auto;display:grid;
-  grid-template-columns:repeat(4,1fr);gap:32px
-}
-.site-footer h3{font-family:Montserrat,sans-serif;font-size:18px;margin:0 0 16px;font-weight:700}
-.site-footer a,.site-footer p{color:#fff;text-decoration:none;font-size:15px}
-.site-footer ul{list-style:none;margin:0;padding:0}
-.site-footer li{margin:0 0 10px}
-.socials{display:flex;gap:8px}
-.socials a{
-  width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;
-  color:#fff
-}
-.socials svg{width:22px;height:22px;fill:currentColor}
-.footer-bottom{
-  max-width:1140px;margin:40px auto 0;padding-top:22px;border-top:1px solid rgba(255,255,255,.12);
-  display:flex;flex-wrap:wrap;justify-content:center;gap:10px 16px;text-align:center
-}
-.footer-bottom a{color:#9ec9f0;min-height:44px;display:inline-flex;align-items:center}
-.footer-bottom p{margin:0;color:#94a3b8;font-size:13px;width:100%}
-@media (max-width:991px){
-  .nav-desktop{display:none}
-  .burger{display:inline-flex;align-items:center;justify-content:center}
-  .cards{grid-template-columns:1fr 1fr}
-  .footer-grid{grid-template-columns:1fr 1fr}
-}
-@media (max-width:640px){
-  .cards,.footer-grid{grid-template-columns:1fr}
-  .hat{padding:24px 20px 4px;margin-top:12px}
-}
-</style>
-</head>
-<body>
-<header class="site-header">
-  <div class="header-inner">
-    <a class="site-title" href="https://pickora.shop/">Pickora</a>
-    <nav aria-label="Primary">
-      <ul class="nav-desktop">
-        <li><a href="https://pickora.shop/">Home</a></li>
-        <li><a href="https://pickora.shop/products/">Products</a></li>
-        <li><a href="https://pickora.shop/articles/">Articles</a></li>
-        <li><a href="https://pickora.shop/categories/">Categories</a></li>
-        <li><a href="https://pickora.shop/about/">About</a></li>
-      </ul>
-    </nav>
-    <button class="burger" type="button" aria-label="Open menu" id="pk-open"><span></span></button>
-  </div>
-</header>
-<div class="drawer" id="pk-drawer">
-  <div class="drawer-panel">
-    <div class="drawer-top">
-      <a class="site-title" href="https://pickora.shop/">Pickora</a>
-      <button class="drawer-close" type="button" aria-label="Close menu" id="pk-close">&times;</button>
-    </div>
-    <nav>
-      <a href="https://pickora.shop/">Home</a>
-      <a href="https://pickora.shop/products/">Products</a>
-      <a href="https://pickora.shop/articles/">Articles</a>
-      <a href="https://pickora.shop/categories/">Categories</a>
-      <a href="https://pickora.shop/about/">About</a>
-    </nav>
-  </div>
-</div>
-<main id="content">
-  <section class="hat">
-    <div class="hat-eye"><span class="hat-dot"></span> Error 404</div>
-    <h1>This page is <span>missing</span></h1>
-    <p>The review may have moved. Use the menu or jump into a collection below — same Pickora guides, no dead ends.</p>
-    <div class="actions">
-      <a class="btn btn-main" href="https://pickora.shop/">Back home <span aria-hidden="true">→</span></a>
-      <a class="btn btn-ghost" href="https://pickora.shop/articles/">Latest reviews</a>
-      <a class="btn btn-ghost" href="https://pickora.shop/categories/">Browse categories</a>
-    </div>
-  </section>
-  <div class="cards">
-    <a class="card" href="https://pickora.shop/products/">
-      <img src="https://pickora.shop/wp-content/uploads/2026/06/Tech_gadgets_on_desk_202606231445-1100x450.webp" alt="" width="600" height="140">
-      <div class="card-body"><span class="card-tag">Catalog</span><h2>Products</h2></div>
-    </a>
-    <a class="card" href="https://pickora.shop/articles/">
-      <img src="https://pickora.shop/wp-content/uploads/2026/06/Ultra_realistic_commercial_food_photography_202606141721-1100x450.webp" alt="" width="600" height="140">
-      <div class="card-body"><span class="card-tag">Guides</span><h2>Articles</h2></div>
-    </a>
-    <a class="card" href="https://pickora.shop/home-kitchen/">
-      <img src="https://pickora.shop/wp-content/uploads/2026/06/Commercial_studio_photography_of_modern_202606231450-1100x450.webp" alt="" width="600" height="140">
-      <div class="card-body"><span class="card-tag">Hub</span><h2>Home &amp; Kitchen</h2></div>
-    </a>
-    <a class="card" href="https://pickora.shop/about/">
-      <img src="https://pickora.shop/wp-content/uploads/2026/06/A_premium_commercial_lifestyle_product_202606301559-hero.webp" alt="" width="600" height="140">
-      <div class="card-body"><span class="card-tag">Brand</span><h2>About Pickora</h2></div>
-    </a>
-  </div>
-</main>
-<div class="pk-disclosure-footer"><p>Pickora is reader-supported. When you buy through links on our site, we may earn an affiliate commission at no extra cost to you. As an Amazon Associate we earn from qualifying purchases. <a href="/affiliate-disclosure/">Learn more</a>.</p></div>
-<footer class="site-footer">
-  <div class="footer-grid">
-    <div>
-      <h3>Menu</h3>
-      <ul>
-        <li><a href="https://pickora.shop/">Home</a></li>
-        <li><a href="https://pickora.shop/products/">Products</a></li>
-        <li><a href="https://pickora.shop/articles/">Articles</a></li>
-        <li><a href="https://pickora.shop/categories/">Categories</a></li>
-        <li><a href="https://pickora.shop/about/">About</a></li>
-      </ul>
-    </div>
-    <div>
-      <h3>Contacts</h3>
-      <p>Pickora@proton.me</p>
-    </div>
-    <div data-pk-socials-col hidden>
-      <h3 data-pk-socials-heading>Socials</h3>
-      <div class="socials" data-pk-socials-simple data-pk-socials="empty"></div>
-    </div>
-    <div>
-      <h3>Keep reading</h3>
-      <p><a href="https://pickora.shop/articles/">Open the latest buying guides →</a></p>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <a href="/privacy-policy/">Privacy Policy</a>
-    <a href="/affiliate-disclosure/">Affiliate Disclosure</a>
-    <a href="/terms-of-service/">Terms of Service</a>
-    <a href="/contact/">Contact</a>
-    <p>© 2026 Pickora Shop. All rights reserved.</p>
-  </div>
-</footer>
-<script src="/assets/js/pickora-consent.js?v=3" defer></script>
+<meta charset="utf-8" />
 <script>
+/* Theme + scroll boot before first paint */
 (function () {
-  var drawer = document.getElementById("pk-drawer");
-  var openBtn = document.getElementById("pk-open");
-  var closeBtn = document.getElementById("pk-close");
-  function openMenu() { drawer.className = "drawer open"; }
-  function closeMenu() { drawer.className = "drawer"; }
-  openBtn.addEventListener("click", openMenu);
-  closeBtn.addEventListener("click", closeMenu);
-  drawer.addEventListener("click", function (e) { if (e.target === drawer) closeMenu(); });
+  var t = "day";
+  var y = 0;
+  try {
+    var s = localStorage.getItem("pickora_proto_theme");
+    if (s === "day" || s === "rain" || s === "night") t = s;
+  } catch (e) {}
+  try {
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    var scrollKey = "pickora_scroll_y:" + (location.pathname || "/");
+    y = parseInt(sessionStorage.getItem(scrollKey) || "0", 10) || 0;
+    window.__PICKORA_SCROLL_KEY__ = scrollKey;
+    try { sessionStorage.removeItem("pickora_scroll_y"); } catch (eScrollKey) {}
+  } catch (e2) {}
+  var root = document.documentElement;
+  root.setAttribute("data-theme", t);
+  root.style.colorScheme = t === "night" ? "dark" : "light";
+  root.style.backgroundColor = t === "night" ? "#0e1113" : t === "rain" ? "#e4e9ed" : "#f5f2ec";
+  window.__PICKORA_THEME__ = t;
+  window.__PICKORA_SCROLL_Y__ = y;
+  try {
+    var host = location.hostname || "";
+    var isLab = host === "127.0.0.1" || host === "localhost" || host === "[::1]";
+    if (!isLab && !localStorage.getItem("pk_consent")) root.classList.add("pk-consent-open");
+    else root.classList.remove("pk-consent-open");
+  } catch (e3) {}
+  if (y > 80) root.classList.add("is-scroll-pending");
 })();
 </script>
-<script src="/assets/js/pickora-socials.js?v=2" defer></script>
+<style id="pickora-theme-boot">
+  html, body { background-color: #f5f2ec; }
+  html[data-theme="rain"], html[data-theme="rain"] body { background-color: #e4e9ed; }
+  html[data-theme="night"], html[data-theme="night"] body { background-color: #0e1113; }
+  html.is-scroll-pending { scroll-behavior: auto !important; }
+  html.is-scroll-pending,
+  html.is-scroll-pending body { visibility: hidden !important; }
+</style>
+<script>
+(function () {
+  var t = "day";
+  try {
+    var s = localStorage.getItem("pickora_proto_theme");
+    if (s === "day" || s === "rain" || s === "night") t = s;
+  } catch (e) {}
+  var root = document.documentElement;
+  root.setAttribute("data-theme", t);
+  root.style.colorScheme = t === "night" ? "dark" : "light";
+  root.style.backgroundColor = t === "night" ? "#0e1113" : t === "rain" ? "#e4e9ed" : "#f5f2ec";
+  window.__PICKORA_THEME__ = t;
+  try {
+    var host = location.hostname || "";
+    var isLab = host === "127.0.0.1" || host === "localhost" || host === "[::1]";
+    if (!isLab && !localStorage.getItem("pk_consent")) root.classList.add("pk-consent-open");
+    else root.classList.remove("pk-consent-open");
+  } catch (e2) {}
+})();
+</script>
+<style id="pickora-theme-boot">
+  html, body { background-color: #f5f2ec; }
+  html[data-theme="rain"], html[data-theme="rain"] body { background-color: #e4e9ed; }
+  html[data-theme="night"], html[data-theme="night"] body { background-color: #0e1113; }
+</style>
+<link rel="icon" href="/favicon.ico" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, follow" />
+<title>404: Page not found | Pickora</title>
+<meta name="description" content="This Pickora page is missing. Head home, open the latest guides, or browse categories." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Space+Mono:wght@400;700&family=Work+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/site.css?v=glass-header9" />
+</head>
+<body class="page-404">
+<script src="/js/boot-scroll.js?v=2"></script>
+
+<a class="skip-link" href="#lostMain">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="mark" href="/">pickora<span class="dot">.</span>shop</a>
+    <nav class="header-nav" aria-label="Primary">
+      <a href="/products/">Products</a>
+      <a href="/guides/">Guides</a>
+      <a href="/ideas/">Ideas</a>
+      <a href="/about/">About</a>
+    </nav>
+    <div class="header-tools">
+      <div
+        class="scenic-switch"
+        id="scenicSwitch"
+        data-mood="day"
+        role="slider"
+        tabindex="0"
+        aria-label="Site lighting: Day, Rain, Night"
+        aria-valuemin="0"
+        aria-valuemax="2"
+        aria-valuenow="0"
+        aria-valuetext="Day"
+      >
+        <div class="scenic-track" aria-hidden="true">
+          <div class="scenic-scene is-day"></div>
+          <div class="scenic-scene is-rain"></div>
+          <div class="scenic-scene is-night"></div>
+          <span class="scenic-hit" data-mood="day" title="Day"></span>
+          <span class="scenic-hit" data-mood="rain" title="Rain"></span>
+          <span class="scenic-hit" data-mood="night" title="Night"></span>
+        </div>
+        <span class="scenic-thumb" aria-hidden="true"></span>
+      </div>
+<script>
+(function () {
+  var t = document.documentElement.getAttribute("data-theme") || window.__PICKORA_THEME__ || "day";
+  var el = document.getElementById("scenicSwitch");
+  if (!el) return;
+  var idx = { day: 0, rain: 1, night: 2 };
+  var labels = { day: "Day", rain: "Rain", night: "Night" };
+  el.setAttribute("data-mood", t);
+  el.setAttribute("aria-valuenow", String(idx[t] || 0));
+  el.setAttribute("aria-valuetext", labels[t] || "Day");
+})();
+</script>
+      <button class="edge-btn" id="sfxToggleBtn" type="button" aria-pressed="false" title="Toggle sound">Sound</button>
+      <button class="edge-btn nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mobileNav">Menu</button>
+    </div>
+  </div>
+</header>
+
+<nav class="mobile-nav" id="mobileNav" aria-label="Primary mobile" hidden>
+  <a href="/products/">Products</a>
+  <a href="/guides/">Guides</a>
+  <a href="/ideas/">Ideas</a>
+  <a href="/about/">About</a>
+  <a href="#lostMain">Jump to content</a>
+</nav>
+
+<main id="top">
+  <section class="lost-page" id="lostMain" aria-labelledby="lostHeading">
+    <header class="lost-hero">
+      <p class="lost-code">Error 404</p>
+      <h1 id="lostHeading">This page is <em>missing</em></h1>
+      <p class="lost-dek">The guide may have moved or the link is stale. Same Pickora shortlists — pick a way back in.</p>
+      <div class="lost-actions">
+        <a class="btn primary" href="/">Back home</a>
+        <a class="btn" href="/guides/">Latest guides</a>
+        <a class="btn" href="/products/">Browse categories</a>
+      </div>
+    </header>
+
+    <div class="lost-grid">
+      <a class="lost-card" href="/products/">
+        <span class="lost-card-tag">Catalog</span>
+        <h2>Products</h2>
+        <p>Category boards with clear picks for home, tech, fitness, and pets.</p>
+      </a>
+      <a class="lost-card" href="/guides/">
+        <span class="lost-card-tag">Guides</span>
+        <h2>Buying guides</h2>
+        <p>Finished shortlists — research first, then the verdict.</p>
+      </a>
+      <a class="lost-card" href="/ideas/">
+        <span class="lost-card-tag">Ideas</span>
+        <h2>Visual Ideas</h2>
+        <p>Lifestyle pins that land on the site, not straight to Amazon.</p>
+      </a>
+      <a class="lost-card" href="/about/">
+        <span class="lost-card-tag">Brand</span>
+        <h2>About Pickora</h2>
+        <p>How we write guides — independence, affiliate disclosure, corrections.</p>
+      </a>
+    </div>
+  </section>
+</main>
+
+<div class="site-disclosure wrap" role="note">
+  <p>Pickora is reader-supported. When you buy through links on our site, we may earn an affiliate commission at no extra cost to you. As an Amazon Associate we earn from qualifying purchases. <a href="/affiliate-disclosure/">Learn more</a>.</p>
+</div>
+
+<footer class="colophon" id="colophon">
+  <div class="colophon-shell">
+    <div class="colophon-brand">
+      <p class="colophon-mark" aria-label="Pickora Shop">pickora<span class="colophon-dot">.</span><span class="colophon-mark-shop">shop</span></p>
+      <p class="colophon-dek">Independent affiliate buying guides for home, tech, fitness and pets. Research first, then the shortlist — written plainly and corrected in public.</p>
+    </div>
+    <div class="colophon-cols">
+      <div>
+        <h2>Site</h2>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/products/">Products</a></li>
+          <li><a href="/guides/">Guides</a></li>
+          <li><a href="/ideas/">Ideas</a></li>
+          <li><a href="/about/">About</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Terms</h2>
+        <ul>
+          <li><a href="/affiliate-disclosure/">Affiliate disclosure</a></li>
+          <li><a href="/privacy-policy/">Privacy</a></li>
+          <li><a href="/terms-of-service/">Terms of service</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="mailto:Pickora@proton.me">Pickora@proton.me</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Ways back</h2>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/guides/">All guides</a></li>
+          <li><a href="/products/">Categories</a></li>
+          <li><a href="/about/">About Pickora</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="colophon-end">
+    <span>&copy; 2026 Pickora Shop</span>
+    <a href="#top">Back to the top</a>
+  </div>
+</footer>
+
+<script src="/js/site.js?v=consent3"></script>
 </body>
 </html>

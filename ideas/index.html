@@ -1,0 +1,418 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+<meta charset="utf-8" />
+<script>
+/* Theme + scroll boot before first paint */
+(function () {
+  var t = "day";
+  var y = 0;
+  try {
+    var s = localStorage.getItem("pickora_proto_theme");
+    if (s === "day" || s === "rain" || s === "night") t = s;
+  } catch (e) {}
+  try {
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    var scrollKey = "pickora_scroll_y:" + (location.pathname || "/");
+    y = parseInt(sessionStorage.getItem(scrollKey) || "0", 10) || 0;
+    window.__PICKORA_SCROLL_KEY__ = scrollKey;
+    try { sessionStorage.removeItem("pickora_scroll_y"); } catch (eScrollKey) {}
+  } catch (e2) {}
+  var root = document.documentElement;
+  root.setAttribute("data-theme", t);
+  root.style.colorScheme = t === "night" ? "dark" : "light";
+  root.style.backgroundColor = t === "night" ? "#0e1113" : t === "rain" ? "#e4e9ed" : "#f5f2ec";
+  window.__PICKORA_THEME__ = t;
+  window.__PICKORA_SCROLL_Y__ = y;
+  try {
+    var host = location.hostname || "";
+    var isLab = host === "127.0.0.1" || host === "localhost" || host === "[::1]";
+    if (!isLab && !localStorage.getItem("pk_consent")) root.classList.add("pk-consent-open");
+    else root.classList.remove("pk-consent-open");
+  } catch (e3) {}
+  if (y > 80) root.classList.add("is-scroll-pending");
+})();
+</script>
+<style id="pickora-theme-boot">
+  html, body { background-color: #f5f2ec; }
+  html[data-theme="rain"], html[data-theme="rain"] body { background-color: #e4e9ed; }
+  html[data-theme="night"], html[data-theme="night"] body { background-color: #0e1113; }
+  html.is-scroll-pending { scroll-behavior: auto !important; }
+  html.is-scroll-pending,
+  html.is-scroll-pending body { visibility: hidden !important; }
+</style>
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Visual Ideas 2026 — Home, Desk &amp; Kitchen Boards | Pickora</title>
+<meta name="description" content="Pinterest-style visual boards with researched Amazon picks for home, desk, kitchen, and travel. Open a look for the shortlist — affiliate links disclosed." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Space+Mono:wght@400;700&family=Work+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../css/site.css?v=glass-header9" />
+</head>
+<body class="page-ideas">
+<script src="../js/boot-scroll.js?v=2"></script>
+
+<a class="skip-link" href="#ideasMain">Skip to ideas</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="mark" href="../index.html">pickora<span class="dot">.</span>shop</a>
+    <nav class="header-nav" aria-label="Primary">
+      <a href="../products/">Products</a>
+      <a href="../guides/">Guides</a>
+      <a href="./" aria-current="page">Ideas</a>
+      <a href="../about/">About</a>
+    </nav>
+    <div class="header-tools">
+      <div class="scenic-switch" id="scenicSwitch" data-mood="day" role="slider" tabindex="0" aria-label="Site lighting: Day, Rain, Night" aria-valuemin="0" aria-valuemax="2" aria-valuenow="0" aria-valuetext="Day">
+        <div class="scenic-track" aria-hidden="true">
+          <div class="scenic-scene is-day"></div>
+          <div class="scenic-scene is-rain"></div>
+          <div class="scenic-scene is-night"></div>
+          <span class="scenic-hit" data-mood="day" title="Day"></span>
+          <span class="scenic-hit" data-mood="rain" title="Rain"></span>
+          <span class="scenic-hit" data-mood="night" title="Night"></span>
+        </div>
+        <span class="scenic-thumb" aria-hidden="true"></span>
+      </div>
+      <button class="edge-btn" id="sfxToggleBtn" type="button" aria-pressed="false" title="Toggle sound">Sound</button>
+      <button class="edge-btn nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mobileNav">Menu</button>
+    </div>
+  </div>
+<script>
+(function () {
+  var t = document.documentElement.getAttribute("data-theme") || window.__PICKORA_THEME__ || "day";
+  var el = document.getElementById("scenicSwitch");
+  if (!el) return;
+  var idx = { day: 0, rain: 1, night: 2 };
+  var labels = { day: "Day", rain: "Rain", night: "Night" };
+  el.setAttribute("data-mood", t);
+  el.setAttribute("aria-valuenow", String(idx[t] || 0));
+  el.setAttribute("aria-valuetext", labels[t] || "Day");
+})();
+</script>
+</header>
+
+<nav class="mobile-nav" id="mobileNav" aria-label="Primary mobile" hidden>
+  <a href="../products/">Products</a>
+  <a href="../guides/">Guides</a>
+  <a href="./" aria-current="page">Ideas</a>
+  <a href="../about/">About</a>
+  <a href="#ideasBoard">Browse boards</a>
+</nav>
+
+<main id="top">
+  <!--
+    Ideas · Pin Wall + Story-Ring Dock + Darkroom Cinema Lightbox (pd3)
+    Live copy + 8 pins from pickora.shop/categories/
+  -->
+  <section class="ideas-page wrap" id="ideasMain" aria-labelledby="ideasHeading">
+    <header class="ideas-hat">
+      <p class="kicker">Ideas</p>
+      <h1 id="ideasHeading">Visual <em class="accent-word">Ideas</em></h1>
+      <p class="ideas-dek">Explore visual boards for modern home setups and smart gadgets. Click a look to find curated picks and honest reviews.</p>
+    </header>
+
+    <!-- Story-Ring Dock · two-row wrap (no horizontal swipe) -->
+    <div class="ideas-story-ring" id="ideasFilters">
+      <div class="ideas-story-rail" role="tablist" aria-label="Idea filters">
+        <button type="button" class="ideas-filter" data-filter="all" aria-selected="true">
+          <span class="ideas-filter-thumb"><img src="https://pickora.shop/wp-content/uploads/2026/10/carry-on-night-edc-ideas.webp" alt="" /></span>
+          <span class="ideas-filter-lbl">All Ideas</span>
+          <span class="ideas-filter-cnt" data-cnt>8</span>
+        </button>
+        <button type="button" class="ideas-filter" data-filter="work" aria-selected="false">
+          <span class="ideas-filter-thumb"><img src="https://pickora.shop/wp-content/uploads/2026/07/Desk_with_MacBook_and_keyboard_202607011350.webp" alt="" /></span>
+          <span class="ideas-filter-lbl">Work &amp; Study</span>
+          <span class="ideas-filter-cnt" data-cnt>3</span>
+        </button>
+        <button type="button" class="ideas-filter" data-filter="kitchen" aria-selected="false">
+          <span class="ideas-filter-thumb"><img src="https://pickora.shop/wp-content/uploads/2026/10/kitchen-weeknight-staples-ideas-nowm.webp" alt="" /></span>
+          <span class="ideas-filter-lbl">Kitchen &amp; Dining</span>
+          <span class="ideas-filter-cnt" data-cnt>3</span>
+        </button>
+        <button type="button" class="ideas-filter" data-filter="home" aria-selected="false">
+          <span class="ideas-filter-thumb"><img src="https://pickora.shop/wp-content/uploads/2026/07/Sleek_Dyson_Hot_Cool_purifier_standing_on_slate_flagstone_flooring_beside.webp" alt="" /></span>
+          <span class="ideas-filter-lbl">Home &amp; Comfort</span>
+          <span class="ideas-filter-cnt" data-cnt>1</span>
+        </button>
+        <button type="button" class="ideas-filter" data-filter="travel" aria-selected="false">
+          <span class="ideas-filter-thumb"><img src="https://pickora.shop/wp-content/uploads/2026/10/carry-on-night-edc-ideas.webp" alt="" /></span>
+          <span class="ideas-filter-lbl">Travel &amp; EDC</span>
+          <span class="ideas-filter-cnt" data-cnt>1</span>
+        </button>
+        <button type="button" class="ideas-filter" data-filter="beauty" aria-selected="false">
+          <span class="ideas-filter-thumb is-empty" aria-hidden="true">+</span>
+          <span class="ideas-filter-lbl">Self-Care &amp; Beauty</span>
+          <span class="ideas-filter-cnt" data-cnt>0</span>
+        </button>
+        <button type="button" class="ideas-filter" data-filter="gifts" aria-selected="false">
+          <span class="ideas-filter-thumb is-empty" aria-hidden="true">+</span>
+          <span class="ideas-filter-lbl">Gifts &amp; Gadgets</span>
+          <span class="ideas-filter-cnt" data-cnt>0</span>
+        </button>
+        <button type="button" class="ideas-filter" data-filter="leisure" aria-selected="false">
+          <span class="ideas-filter-thumb is-empty" aria-hidden="true">+</span>
+          <span class="ideas-filter-lbl">Leisure &amp; Hobby</span>
+          <span class="ideas-filter-cnt" data-cnt>0</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="ideas-board" id="ideasBoard" aria-label="Visual idea boards">
+      <article class="ideas-pin" data-category="travel" data-pin-slug="carry-on-night-edc">
+        <a class="ideas-pin-link" href="https://pickora.shop/categories/#carry-on-night-edc">
+          <div class="ideas-pin-media">
+            <img src="https://pickora.shop/wp-content/uploads/2026/10/carry-on-night-edc-ideas.webp" alt="Open carry-on and travel EDC essentials laid out on a bed in soft evening light" width="896" height="1200" loading="eager" fetchpriority="high" decoding="async" />
+            <div class="ideas-pin-scrim">
+              <div class="ideas-pin-top">
+                <span class="ideas-pin-cat">Travel &amp; EDC</span>
+                <span class="ideas-pin-shop">Shop 3 picks →</span>
+              </div>
+              <div class="ideas-pin-copy">
+                <h2 class="ideas-pin-title">Carry-on night EDC — sling, bottle &amp; power bank</h2>
+                <p class="ideas-pin-desc">Carry-on night: soft light, open bag, and the EDC essentials you actually pack for a short trip.</p>
+                <div class="ideas-pin-peek" aria-hidden="true">
+                <span>Peak Design Everyday Sling 6L</span>
+                <span>Yeti Rambler 26 oz</span>
+                <span>Anker 737 Power Bank</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </a>
+      </article>
+
+      <article class="ideas-pin" data-category="kitchen" data-pin-slug="kitchen-weeknight-staples">
+        <a class="ideas-pin-link" href="https://pickora.shop/categories/#kitchen-weeknight-staples">
+          <div class="ideas-pin-media">
+            <img src="https://pickora.shop/wp-content/uploads/2026/10/kitchen-weeknight-staples-ideas-nowm.webp" alt="Lived-in kitchen counter with weeknight cooking staples under soft evening light" width="896" height="1200" loading="lazy" decoding="async" />
+            <div class="ideas-pin-scrim">
+              <div class="ideas-pin-top">
+                <span class="ideas-pin-cat">Kitchen</span>
+                <span class="ideas-pin-shop">Shop 3 picks →</span>
+              </div>
+              <div class="ideas-pin-copy">
+                <h2 class="ideas-pin-title">Weeknight kitchen staples</h2>
+                <p class="ideas-pin-desc">Weeknight meal prep made simple: a lived-in kitchen counter with the staples you actually reach for after work.</p>
+                <div class="ideas-pin-peek" aria-hidden="true">
+                <span>Instant Pot Duo</span>
+                <span>Zwilling Knife Block</span>
+                <span>Lodge Cast Iron</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </a>
+      </article>
+
+      <article class="ideas-pin" data-category="work" data-pin-slug="sunlit-simplicity">
+        <a class="ideas-pin-link" href="https://pickora.shop/categories/#sunlit-simplicity">
+          <div class="ideas-pin-media">
+            <img src="https://pickora.shop/wp-content/uploads/2026/07/Desk_with_MacBook_and_keyboard_202607011350.webp" alt="Minimalist Japandi home office setup featuring an Apple MacBook Pro on an aluminum Rain Design mStand laptop stand" width="896" height="1200" loading="lazy" decoding="async" />
+            <div class="ideas-pin-scrim">
+              <div class="ideas-pin-top">
+                <span class="ideas-pin-cat">Work &amp; Study</span>
+                <span class="ideas-pin-shop">Shop 3 picks →</span>
+              </div>
+              <div class="ideas-pin-copy">
+                <h2 class="ideas-pin-title">Sunlit Simplicity</h2>
+                <p class="ideas-pin-desc">Find your flow in a space defined by light and clarity. Minimalist Apple tech meets Japandi warmth.</p>
+                <div class="ideas-pin-peek" aria-hidden="true">
+                <span>MacBook Pro</span>
+                <span>Rain Design mStand</span>
+                <span>Keychron K3</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </a>
+      </article>
+
+      <article class="ideas-pin" data-category="kitchen" data-pin-slug="morning-alchemist">
+        <a class="ideas-pin-link" href="https://pickora.shop/categories/#morning-alchemist">
+          <div class="ideas-pin-media">
+            <img src="https://pickora.shop/wp-content/uploads/2026/07/Digen_image_1782918584661.webp" alt="Minimalist coffee setup featuring a Fellow Stagg white electric kettle and Ember smart mug" width="896" height="1200" loading="lazy" decoding="async" />
+            <div class="ideas-pin-scrim">
+              <div class="ideas-pin-top">
+                <span class="ideas-pin-cat">Kitchen</span>
+                <span class="ideas-pin-shop">Shop 3 picks →</span>
+              </div>
+              <div class="ideas-pin-copy">
+                <h2 class="ideas-pin-title">The Morning Alchemist</h2>
+                <p class="ideas-pin-desc">Master the art of the slow pour in a sun-drenched sanctuary.</p>
+                <div class="ideas-pin-peek" aria-hidden="true">
+                <span>Gooseneck Kettle</span>
+                <span>Ember Smart Mug</span>
+                <span>Maestri House S2</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </a>
+      </article>
+
+      <article class="ideas-pin" data-category="work" data-pin-slug="neon-noir-command">
+        <a class="ideas-pin-link" href="https://pickora.shop/categories/#neon-noir-command">
+          <div class="ideas-pin-media">
+            <img src="https://pickora.shop/wp-content/uploads/2026/07/Desk_setup_with_cyan_reflection_202607011648.webp" alt="Monitor setup" width="896" height="1200" loading="lazy" decoding="async" />
+            <div class="ideas-pin-scrim">
+              <div class="ideas-pin-top">
+                <span class="ideas-pin-cat">Work &amp; Study</span>
+                <span class="ideas-pin-shop">Shop 3 picks →</span>
+              </div>
+              <div class="ideas-pin-copy">
+                <h2 class="ideas-pin-title">Neon Noir Command</h2>
+                <p class="ideas-pin-desc">Embrace the night with a setup built for deep focus. A stealthy desk station lit by the screen.</p>
+                <div class="ideas-pin-peek" aria-hidden="true">
+                <span>Razer Huntsman Mini</span>
+                <span>MX Master 3S</span>
+                <span>BenQ ScreenBar Halo</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </a>
+      </article>
+
+      <article class="ideas-pin" data-category="work" data-pin-slug="scholars-corner">
+        <a class="ideas-pin-link" href="https://pickora.shop/categories/#scholars-corner">
+          <div class="ideas-pin-media">
+            <img src="https://pickora.shop/wp-content/uploads/2026/07/Digen_image_1782915940164.webp" alt="Cozy dark academia study setup featuring an Azio Retro Classic mechanical keyboard" width="896" height="1200" loading="lazy" decoding="async" />
+            <div class="ideas-pin-scrim">
+              <div class="ideas-pin-top">
+                <span class="ideas-pin-cat">Work &amp; Study</span>
+                <span class="ideas-pin-shop">Shop 3 picks →</span>
+              </div>
+              <div class="ideas-pin-copy">
+                <h2 class="ideas-pin-title">The Scholar’s Corner</h2>
+                <p class="ideas-pin-desc">Disconnect from the noise and reconnect with tactile craftsmanship.</p>
+                <div class="ideas-pin-peek" aria-hidden="true">
+                <span>Harber London Desk Mat</span>
+                <span>Azio Retro Classic</span>
+                <span>Edison Desk Lamp</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </a>
+      </article>
+
+      <article class="ideas-pin" data-category="kitchen" data-pin-slug="midnight-speakeasy">
+        <a class="ideas-pin-link" href="https://pickora.shop/categories/#midnight-speakeasy">
+          <div class="ideas-pin-media">
+            <img src="https://pickora.shop/wp-content/uploads/2026/07/A_moody_cinematic_close-up_of_202607011921.webp" alt="Moody home bar scene with a cocktail smoker kit" width="896" height="1200" loading="lazy" decoding="async" />
+            <div class="ideas-pin-scrim">
+              <div class="ideas-pin-top">
+                <span class="ideas-pin-cat">Kitchen</span>
+                <span class="ideas-pin-shop">Shop 3 picks →</span>
+              </div>
+              <div class="ideas-pin-copy">
+                <h2 class="ideas-pin-title">The Midnight Speakeasy</h2>
+                <p class="ideas-pin-desc">Sophisticated cocktail tech for the modern nocturnal host.</p>
+                <div class="ideas-pin-peek" aria-hidden="true">
+                <span>Cocktail Smoker Kit</span>
+                <span>Viski Decanter</span>
+                <span>Ice Ball Press</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </a>
+      </article>
+
+      <article class="ideas-pin" data-category="home" data-pin-slug="plaster-mohair-hideaway">
+        <a class="ideas-pin-link" href="https://pickora.shop/categories/#plaster-mohair-hideaway">
+          <div class="ideas-pin-media">
+            <img src="https://pickora.shop/wp-content/uploads/2026/07/Sleek_Dyson_Hot_Cool_purifier_standing_on_slate_flagstone_flooring_beside.webp" alt="Sleek Dyson Hot+Cool purifier beside a rust-colored mohair armchair" width="896" height="1200" loading="lazy" decoding="async" />
+            <div class="ideas-pin-scrim">
+              <div class="ideas-pin-top">
+                <span class="ideas-pin-cat">Home &amp; Comfort</span>
+                <span class="ideas-pin-shop">Shop 3 picks →</span>
+              </div>
+              <div class="ideas-pin-copy">
+                <h2 class="ideas-pin-title">Plaster &amp; Mohair Hideaway</h2>
+                <p class="ideas-pin-desc">Shelter from the rain in a heated reading alcove wrapped in tactile warmth.</p>
+                <div class="ideas-pin-peek" aria-hidden="true">
+                <span>Dyson Purifier Hot+Cool</span>
+                <span>Kindle Scribe</span>
+                <span>DREO Space Heater</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </a>
+      </article>
+    </div>
+
+    <div class="ideas-empty" id="ideasEmpty" hidden>
+      <p class="ideas-empty-kicker">Coming soon</p>
+      <p class="ideas-empty-title">No visual boards in this filter yet</p>
+      <p class="ideas-empty-dek">We only publish rooms once every pick is researched. Browse all live boards in the meantime.</p>
+      <button type="button" class="ideas-empty-reset" data-reset-filter>Show All Ideas →</button>
+    </div>
+
+    <p class="ideas-foot-note">Lifestyle boards with researched Amazon picks — not a blog feed. Tap a look for the shortlist, or read our <a href="../guides/">buying guides</a> when you want the full verdict.</p>
+  </section>
+</main>
+
+<!-- Darkroom Cinema Lightbox · pin detail (#slug) -->
+<div class="ideas-lightbox" id="ideasLightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="ideasLightboxTitle">
+  <button type="button" class="ideas-lightbox-close" data-close-lightbox aria-label="Close pin detail">✕</button>
+  <div class="ideas-lightbox-stage" id="ideasLightboxStage"></div>
+</div>
+
+<div class="site-disclosure wrap" role="note">
+  <p>Pickora is reader-supported. When you buy through links on our site, we may earn an affiliate commission at no extra cost to you. As an Amazon Associate we earn from qualifying purchases. <a href="../affiliate-disclosure/">Learn more</a>.</p>
+</div>
+
+<footer class="colophon" id="colophon">
+  <div class="colophon-shell">
+    <div class="colophon-brand">
+      <p class="colophon-mark" aria-label="Pickora Shop">pickora<span class="colophon-dot">.</span><span class="colophon-mark-shop">shop</span></p>
+      <p class="colophon-dek">Independent affiliate buying guides for home, tech, fitness and pets. Research first, then the shortlist — written plainly and corrected in public.</p>
+    </div>
+    <div class="colophon-cols">
+      <div>
+        <h2>Site</h2>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../products/">Products</a></li>
+          <li><a href="../guides/">Guides</a></li>
+          <li><a href="./" aria-current="page">Ideas</a></li>
+          <li><a href="../about/">About</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Terms</h2>
+        <ul>
+          <li><a href="../affiliate-disclosure/">Affiliate disclosure</a></li>
+          <li><a href="../privacy-policy/">Privacy</a></li>
+          <li><a href="../terms-of-service/">Terms of service</a></li>
+          <li><a href="../contact/">Contact</a></li>
+          <li><a href="mailto:Pickora@proton.me">Pickora@proton.me</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#ideasHeading">Visual Ideas</a></li>
+          <li><a href="#ideasFilters">Filters</a></li>
+          <li><a href="#ideasBoard">Idea boards</a></li>
+          <li><a href="../products/">Browse products</a></li>
+          <li><a href="https://pickora.shop/articles/">All guides</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="colophon-end">
+    <span>&copy; 2026 Pickora Shop</span>
+    <a href="#top">Back to the top</a>
+  </div>
+</footer>
+
+<script src="../js/site.js?v=consent1"></script>
+<script src="../js/ideas-page.js?v=i3"></script>
+</body>
+</html>

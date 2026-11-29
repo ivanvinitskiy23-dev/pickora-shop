@@ -1,0 +1,26 @@
+---
+description: How to publish Pickora articles (Studio-equivalent path on main)
+alwaysApply: true
+---
+
+# Article publish path (HARD)
+
+When the user says `выпусти` / `publish` / «через Studio» — **do not** open `/pk-studio/` login UI and do not ask for Studio password.
+
+## Canonical path (same as Worker)
+
+1. Gate: filled brief, real affiliate URLs (no `TODO`), cover + body media on disk under `wp-content/uploads/…`, SEO blockers empty (`validateArticleDraft`).
+2. Prepare `content/articles/{slug}.json` (`status` → published at ship time; H1 uses `pk-blue-text`).
+3. Ship with **Studio-equivalent** Node script using `publishArticleDraft` + `gh auth token` on branch **`main`** only:
+   - Upload missing media via `putBinaryFile` → `wp-content/uploads/…`
+   - Then `publishArticleDraft(env, draft)` (JSON + hub card + sitemap + `{slug}/index.html` with `live_chrome.js`)
+4. References: `scripts/studio_publish_pet_cluster.mjs`, `scripts/studio_publish_batch12.mjs`, `admin-api/src/publish_article.js`.
+5. After ship: poll GitHub Pages until live `https://pickora.shop/{slug}/` returns 200 (rapid multi-commits can cancel builds — wait / watch Actions).
+6. Update `CONTENT-BANK.md` → `live`. Commit/push **local** WIP only if the user explicitly asks; GitHub Contents API already wrote live files.
+
+## Forbidden
+
+- Logging into Studio UI as the publish mechanism
+- Inventing a second publish pipeline / hand-copying Elementor chrome for new guides
+- Publishing from non-`main` branches
+- Shipping with `TODO` affiliate links or missing cover

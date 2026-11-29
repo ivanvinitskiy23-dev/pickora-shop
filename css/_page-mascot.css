@@ -1,0 +1,54 @@
+/* page-mascot preview — draggable companion on guides (Warm Print) */
+.page-mascot {
+  position: fixed;
+  z-index: 90;
+  pointer-events: none;
+  touch-action: none;
+}
+.page-mascot-btn {
+  pointer-events: auto;
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  appearance: none;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  /* Soft halo only — keeps ink fox readable on Night without a frame */
+  filter:
+    drop-shadow(0 0 1px color-mix(in srgb, var(--bg) 85%, transparent))
+    drop-shadow(0 8px 18px color-mix(in srgb, var(--ink) 22%, transparent));
+}
+html[data-theme="night"] .page-mascot-btn {
+  filter:
+    drop-shadow(0 0 2px rgba(245, 242, 236, 0.55))
+    drop-shadow(0 10px 22px rgba(0, 0, 0, 0.45));
+}
+.page-mascot.is-dragging .page-mascot-btn {
+  cursor: grabbing;
+}
+.page-mascot.is-dragging {
+  z-index: 110;
+}
+.page-mascot-squash {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 78%;
+}
+.page-mascot-layer {
+  position: absolute;
+  inset: 0;
+  background-size: 300% 300%;
+  background-repeat: no-repeat;
+  transition: opacity 0.05s linear;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-mascot-layer { transition: none; }
+}
