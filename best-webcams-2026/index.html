@@ -1,5 +1,39 @@
 <!DOCTYPE html><html lang="en" data-theme="day"><head>
 <meta charset="utf-8">
+<!-- GA4 + Consent Mode v2 -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    'ad_storage': 'denied',
+    'ad_user_data': 'denied',
+    'ad_personalization': 'denied',
+    'analytics_storage': 'denied',
+    'functionality_storage': 'granted',
+    'security_storage': 'granted',
+    'wait_for_update': 500,
+    'region': ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','GB','CH','NO','IS','LI']
+  });
+  gtag('consent', 'default', {
+    'ad_storage': 'denied',
+    'ad_user_data': 'denied',
+    'ad_personalization': 'denied',
+    'analytics_storage': 'granted',
+    'functionality_storage': 'granted',
+    'security_storage': 'granted'
+  });
+  try {
+    var saved = JSON.parse(localStorage.getItem('pk_consent') || 'null');
+    if (saved && saved.analytics_storage) gtag('consent', 'update', saved);
+  } catch (e) {}
+  gtag('js', new Date());
+  gtag('config', 'G-Q4SCHBR4QM', { anonymize_ip: true, send_page_view: true });
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Q4SCHBR4QM"></script>
+
+<link rel="canonical" href="https://pickora.shop/best-webcams-2026/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta property="og:url" content="https://pickora.shop/best-webcams-2026/" />
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
 <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />

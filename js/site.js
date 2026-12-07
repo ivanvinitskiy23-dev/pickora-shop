@@ -1889,8 +1889,15 @@
     }
 
     try {
-      if (localStorage.getItem(KEY)) {
+      var existing = localStorage.getItem(KEY);
+      if (existing) {
         root.classList.remove("pk-consent-open");
+        try {
+          var saved = JSON.parse(existing);
+          if (saved && saved.analytics_storage && typeof gtag === "function") {
+            gtag("consent", "update", saved);
+          }
+        } catch (eSaved) {}
         return;
       }
     } catch (e) {
