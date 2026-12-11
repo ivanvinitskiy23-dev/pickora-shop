@@ -1,6 +1,6 @@
 /**
  * Pickora client-side search — articles & products (autocomplete → navigate or scroll).
- * Articles mode indexes the local grid, then merges the full /articles/ catalog.
+ * Articles mode indexes the local grid, then merges the full /guides/ catalog.
  * Products mode indexes local DOM + fetches all category hub pages automatically.
  */
 (function () {
@@ -319,7 +319,7 @@
     var rail = document.getElementById('pk-reviews-rail');
     if (!rail || rail.dataset.pkRailReady === 'true') return;
 
-    var source = rail.getAttribute('data-pk-reviews-source') || '/articles/';
+    var source = rail.getAttribute('data-pk-reviews-source') || '/guides/';
     var track = rail.querySelector('.pk-reviews-rail-track') || document.createElement('div');
     track.className = 'pk-reviews-rail-track';
     track.setAttribute('aria-live', 'polite');
@@ -414,7 +414,7 @@
     var indexedProducts = mode === 'products' ? collectLocalProducts(config) : null;
     var indexedArticles = mode === 'articles' ? collectArticles(config) : null;
     var catalogUrl = root.getAttribute('data-pk-search-catalog') ||
-      (mode === 'articles' ? '/articles/' : '');
+      (mode === 'articles' ? '/guides/' : '');
     var needsArticleCatalog = mode === 'articles' && !!catalogUrl;
     var indexReady = mode === 'articles' ? !needsArticleCatalog : mode !== 'products';
     var defaultPlaceholder = input.getAttribute('placeholder') || '';

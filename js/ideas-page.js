@@ -21,9 +21,9 @@
       img: "https://pickora.shop/wp-content/uploads/2026/10/carry-on-night-edc-ideas.webp",
       alt: "Open carry-on and travel EDC essentials laid out on a bed in soft evening light",
       products: [
-        { name: "Peak Design Everyday Sling 6L", url: "https://link.amazon/B09mLWhbw" },
-        { name: "Yeti Rambler 26 oz Bottle", url: "https://link.amazon/B0fvvpExR" },
-        { name: "Anker 737 Power Bank (PowerCore 24K)", url: "https://link.amazon/B0evyc94L" }
+        { name: "Peak Design Everyday Sling 6L", url: "https://www.amazon.com/s?k=Peak+Design+Everyday+Sling+6L" },
+        { name: "Yeti Rambler 26 oz Bottle", url: "https://www.amazon.com/s?k=Yeti+Rambler+26+oz+Bottle" },
+        { name: "Anker 737 Power Bank (PowerCore 24K)", url: "https://www.amazon.com/s?k=Anker+737+Power+Bank+PowerCore+24K" }
       ]
     },
     {
@@ -34,10 +34,10 @@
       img: "https://pickora.shop/wp-content/uploads/2026/10/kitchen-weeknight-staples-ideas-nowm.webp",
       alt: "Lived-in kitchen counter with weeknight cooking staples under soft evening light",
       products: [
-        { name: "Instant Pot Duo", url: "https://link.amazon/B05z1wuLQ" },
-        { name: "Zwilling Knife Block", url: "https://link.amazon/B09A1AvJv" },
-        { name: "Lodge Cast Iron", url: "https://link.amazon/B0dh82WRX" },
-        { name: "Ball Mason Jars", url: "https://link.amazon/B02rHJoxr" }
+        { name: "Instant Pot Duo", url: "https://www.amazon.com/s?k=Instant+Pot+Duo" },
+        { name: "Zwilling Knife Block", url: "https://www.amazon.com/s?k=Zwilling+Knife+Block" },
+        { name: "Lodge Cast Iron", url: "https://www.amazon.com/s?k=Lodge+Cast+Iron" },
+        { name: "Ball Mason Jars", url: "https://www.amazon.com/s?k=Ball+Mason+Jars" }
       ]
     },
     {

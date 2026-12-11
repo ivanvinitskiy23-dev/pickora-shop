@@ -12,12 +12,12 @@
       "description": null
     },
     {
-      "path": "/categories/",
+      "path": "/ideas/",
       "title": null,
       "description": null
     },
     {
-      "path": "/articles/",
+      "path": "/guides/",
       "title": null,
       "description": null
     }

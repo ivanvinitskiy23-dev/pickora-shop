@@ -13,7 +13,7 @@
   "coverAlt": "Example product on a kitchen counter",
   "canonical": "https://pickora.shop/example-article-slug/",
   "affiliateLinks": ["https://amzn.to/xxxxxxxx"],
-  "internalLinks": ["/articles/", "/home-kitchen/"],
+  "internalLinks": ["/guides/", "/home-kitchen/"],
   "bodyHtml": "<p>Replace with real article HTML from the brief draft. Research-only voice. No AggregateRating. Affiliate links need target=_blank and rel=sponsored nofollow noopener noreferrer.</p>",
   "faq": [],
   "updatedAt": null,

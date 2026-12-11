@@ -1942,4 +1942,119 @@
       decide(false);
     });
   })();
+
+  /* ============================================================
+     Affiliate click, read-depth & outbound tracking (GA4)
+     Uses event delegation so dynamic /ideas/ lightbox CTAs are tracked too
+     ============================================================ */
+  (function analytics() {
+    if (typeof window.gtag !== "function") {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+    }
+
+    var AFFILIATE_HOSTS = [
+      "amzn.to",
+      "amazon.com",
+      "www.amazon.com",
+      "amazon.co.uk",
+      "geni.us",
+      "walmart.com",
+      "www.walmart.com",
+      "goto.walmart.com",
+      "goto.target.com",
+      "bestbuy.com",
+      "www.bestbuy.com"
+    ];
+
+    function getHost(url) {
+      try {
+        return new URL(url, location.href).hostname.toLowerCase();
+      } catch (e) {
+        return "";
+      }
+    }
+
+    function isAffiliateHost(host) {
+      return AFFILIATE_HOSTS.indexOf(host) !== -1;
+    }
+
+    function resolveProductName(link) {
+      var card = link.closest("article, .pk-mw-pick, .pk-product-card, .ideas-lb-prod, li, tr, section");
+      if (card) {
+        var h = card.querySelector("h2, h3, h4, .ideas-lb-prod-name, strong");
+        if (h && h.textContent.trim()) return h.textContent.trim().slice(0, 100);
+      }
+      var label = (link.textContent || "").trim();
+      if (label && label.length > 2) return label.slice(0, 100);
+      var img = link.querySelector("img");
+      return (img && img.alt) ? img.alt.slice(0, 100) : "unknown";
+    }
+
+    document.addEventListener("click", function (e) {
+      var link = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+      if (!link) return;
+      var href = link.href || "";
+      if (!/^https?:/i.test(href)) return;
+      var host = getHost(href);
+      if (!host || host === location.hostname.toLowerCase()) return;
+
+      if (isAffiliateHost(host)) {
+        var name = resolveProductName(link);
+        var brand = host.indexOf("walmart") !== -1 ? "Walmart" : (host.indexOf("bestbuy") !== -1 ? "BestBuy" : "Amazon");
+        gtag("event", "select_item", {
+          item_list_name: document.title.slice(0, 100),
+          items: [{
+            item_id: href.split("/").pop().split("?")[0],
+            item_name: name,
+            item_brand: brand,
+            item_category: (location.pathname.split("/")[1] || "home")
+          }]
+        });
+        gtag("event", "affiliate_click", {
+          product_name: name,
+          destination_url: href,
+          destination_host: host,
+          source_page: location.pathname + (location.hash || ""),
+          link_text: (link.textContent || "").trim().slice(0, 80)
+        });
+      } else {
+        gtag("event", "outbound_click", { destination: host, url: href });
+      }
+    }, { passive: true });
+
+    var milestones = [25, 50, 75, 90, 100];
+    var reached = {};
+    var ticking = false;
+    function checkScroll() {
+      var doc = document.documentElement;
+      var scrollable = doc.scrollHeight - window.innerHeight;
+      if (scrollable <= 0) { ticking = false; return; }
+      var pct = Math.round((window.scrollY / scrollable) * 100);
+      for (var i = 0; i < milestones.length; i++) {
+        var m = milestones[i];
+        if (pct >= m && !reached[m]) {
+          reached[m] = true;
+          gtag("event", "read_depth", { percent: m, page_path: location.pathname });
+        }
+      }
+      ticking = false;
+    }
+    window.addEventListener("scroll", function () {
+      if (!ticking) {
+        window.requestAnimationFrame(checkScroll);
+        ticking = true;
+      }
+    }, { passive: true });
+
+    var seconds = 0;
+    var timer = setInterval(function () {
+      if (document.visibilityState !== "visible") return;
+      seconds += 15;
+      if (seconds === 30 || seconds === 60 || seconds === 180) {
+        gtag("event", "engaged_read", { seconds: seconds, page_path: location.pathname });
+      }
+      if (seconds >= 180) clearInterval(timer);
+    }, 15000);
+  })();
 })();

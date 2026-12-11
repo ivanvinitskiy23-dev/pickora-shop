@@ -7465,3 +7465,7 @@ html[data-theme="night"] .page-legal .pk-contact-email-address {
     grid-template-columns: 1fr;
   }
 }
+
+@media (max-width: 768px) {
+  .page-mascot { display: none !important; }
+}

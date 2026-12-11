@@ -52,3 +52,6 @@ html[data-theme="night"] .page-mascot-btn {
 @media (prefers-reduced-motion: reduce) {
   .page-mascot-layer { transition: none; }
 }
+@media (max-width: 768px) {
+  .page-mascot { display: none !important; }
+}
