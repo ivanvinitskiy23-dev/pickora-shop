@@ -79,27 +79,8 @@
   html.is-scroll-pending,
   html.is-scroll-pending body { visibility: hidden !important; }
 </style>
-<script>
-(function () {
-  var t = "day";
-  try {
-    var s = localStorage.getItem("pickora_proto_theme");
-    if (s === "day" || s === "rain" || s === "night") t = s;
-  } catch (e) {}
-  var root = document.documentElement;
-  root.setAttribute("data-theme", t);
-  root.style.colorScheme = t === "night" ? "dark" : "light";
-  root.style.backgroundColor = t === "night" ? "#0e1113" : t === "rain" ? "#e4e9ed" : "#f5f2ec";
-  window.__PICKORA_THEME__ = t;
-})();
-</script>
-<style id="pickora-theme-boot">
-  html, body { background-color: #f5f2ec; }
-  html[data-theme="rain"], html[data-theme="rain"] body { background-color: #e4e9ed; }
-  html[data-theme="night"], html[data-theme="night"] body { background-color: #0e1113; }
-</style>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Terms of Service | Pickora</title>
+<title>Terms of Service &amp; Site Usage | Pickora</title>
 <meta name="description" content="These terms cover using this site, how Amazon affiliate links work, and what we cannot promise. Read them before you rely on any review or outbound link." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -107,14 +88,14 @@
 <link rel="stylesheet" href="../css/site.css?v=glass-header9" />
 <meta property="og:site_name" content="Pickora" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="Terms of Service | Pickora" />
+<meta property="og:title" content="Terms of Service &amp; Site Usage | Pickora" />
 <meta property="og:description" content="These terms cover using this site, how Amazon affiliate links work, and what we cannot promise. Read them before you rely on any review or outbound link." />
 <meta property="og:image" content="https://pickora.shop/wp-content/uploads/2026/10/carry-on-night-edc-ideas.webp" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Terms of Service | Pickora" />
+<meta name="twitter:title" content="Terms of Service &amp; Site Usage | Pickora" />
 <meta name="twitter:description" content="These terms cover using this site, how Amazon affiliate links work, and what we cannot promise. Read them before you rely on any review or outbound link." />
 <meta name="twitter:image" content="https://pickora.shop/wp-content/uploads/2026/10/carry-on-night-edc-ideas.webp" />
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Terms of Service | Pickora", "description": "These terms cover using this site, how Amazon affiliate links work, and what we cannot promise. Read them before you rely on any review or outbound link.", "url": "https://pickora.shop/terms-of-service/", "isPartOf": {"@type": "WebSite", "name": "Pickora", "url": "https://pickora.shop/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Terms of Service & Site Usage | Pickora", "description": "These terms cover using this site, how Amazon affiliate links work, and what we cannot promise. Read them before you rely on any review or outbound link.", "url": "https://pickora.shop/terms-of-service/", "isPartOf": {"@type": "WebSite", "name": "Pickora", "url": "https://pickora.shop/"}}</script>
 </head>
 <body class="page-legal">
 <script src="../js/boot-scroll.js?v=2"></script>

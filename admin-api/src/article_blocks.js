@@ -82,8 +82,13 @@ function sanitizeRichHtml(html) {
     } catch {
       href = "";
     }
+    if (!href || /^(javascript|data|vbscript):/i.test(href)) return "";
+    const isInternalRel = href.startsWith("/") || href.startsWith("./") || href.startsWith("../") || href.startsWith("#");
+    const isPickoraAbs = /^https?:\/\/(?:www\.)?pickora\.shop(?:\/|$|\?|#)/i.test(href);
+    if (isInternalRel || isPickoraAbs) {
+      return `<a href="${escAttr(href)}">`;
+    }
     if (!/^https?:\/\//i.test(href)) return "";
-    if (/^(javascript|data|vbscript):/i.test(href)) return "";
     const rel = isAmazonUrl(href) ? AFFILIATE_REL : "noopener noreferrer";
     return `<a href="${escAttr(href)}" target="_blank" rel="${rel}">`;
   });
@@ -125,7 +130,7 @@ function amazonBtn(url, label) {
 export const AFFILIATE_REL = "sponsored nofollow noopener noreferrer";
 
 export function isAmazonUrl(url) {
-  return /^https?:\/\/(amzn\.to\/|www\.amazon\.|amazon\.|link\.amazon\/)/i.test(
+  return /^https?:\/\/(amzn\.to\/|www\.amazon\.|amazon\.)/i.test(
     String(url || "").trim()
   );
 }

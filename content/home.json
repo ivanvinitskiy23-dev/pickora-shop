@@ -42,7 +42,7 @@
     }
   ],
   "topPicks": {
-    "sourceNote": "Mirrors assets/data/top-picks.json — render syncs both lab HTML fallback and that JSON file in lab.",
+    "sourceNote": "Mirrors assets/data/top-picks.json — render syncs both static HTML fallback and that JSON file.",
     "updated": "2026-09-22",
     "picks": [
       {
@@ -83,12 +83,12 @@
           "Solid multipoint",
           "Long battery"
         ],
-        "amazonUrl": "https://www.amazon.com/s?k=Quick+comparison",
+        "amazonUrl": "https://www.amazon.com/s?k=Sony+WH-1000XM6",
         "guideUrl": "/best-noise-cancelling-headphones-2026/",
         "links": [
           {
             "label": "Amazon",
-            "url": "https://www.amazon.com/s?k=Quick+comparison",
+            "url": "https://www.amazon.com/s?k=Sony+WH-1000XM6",
             "style": "amazon"
           }
         ]
@@ -107,12 +107,12 @@
           "Thermal carafe",
           "Daily reliability"
         ],
-        "amazonUrl": "https://www.amazon.com/s?k=Quick+comparison",
+        "amazonUrl": "https://www.amazon.com/s?k=OXO+Brew+9-Cup+Coffee+Maker",
         "guideUrl": "/best-coffee-makers-2026/",
         "links": [
           {
             "label": "Amazon",
-            "url": "https://www.amazon.com/s?k=Quick+comparison",
+            "url": "https://www.amazon.com/s?k=OXO+Brew+9-Cup+Coffee+Maker",
             "style": "amazon"
           }
         ]

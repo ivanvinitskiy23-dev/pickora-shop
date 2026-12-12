@@ -181,20 +181,20 @@
         {
           hub: "Consumer Electronics",
           title: "Best Wireless Earbuds 2026",
-          img: "https://pickora.shop/wp-content/uploads/2026/06/Create_an_ultra-realistic_editorial_hero_202606141914-scaled.webp",
-          url: "https://pickora.shop/best-wireless-earbuds-2026-top-7-models-tested-honest-reviews/"
+          img: "/wp-content/uploads/2026/12/wireless-earbuds/cover.webp",
+          url: "/best-wireless-earbuds-2026-top-7-models-tested-honest-reviews/"
         },
         {
           hub: "Consumer Electronics",
           title: "How to Choose Wireless Earbuds",
-          img: "https://pickora.shop/wp-content/uploads/2026/09/how-to-choose-wireless-earbuds-cover.webp",
-          url: "https://pickora.shop/how-to-choose-wireless-earbuds/"
+          img: "/wp-content/uploads/2026/09/how-to-choose-wireless-earbuds-cover.webp",
+          url: "/how-to-choose-wireless-earbuds/"
         },
         {
           hub: "Consumer Electronics",
           title: "Best ANC Headphones 2026",
-          img: "https://pickora.shop/wp-content/uploads/2026/09/best-noise-cancelling-headphones-2026-cover.webp",
-          url: "https://pickora.shop/best-noise-cancelling-headphones-2026/"
+          img: "/wp-content/uploads/2026/09/best-noise-cancelling-headphones-2026-cover.webp",
+          url: "/best-noise-cancelling-headphones-2026/"
         }
       ]
     },
@@ -205,20 +205,20 @@
         {
           hub: "Home & Kitchen",
           title: "Best Microwaves of 2026",
-          img: "https://pickora.shop/wp-content/uploads/2026/11/best-microwaves-2026-cover.webp",
-          url: "https://pickora.shop/best-microwaves-2026/"
+          img: "/wp-content/uploads/2026/11/best-microwaves-2026-cover.webp",
+          url: "/best-microwaves-2026/"
         },
         {
           hub: "Home & Kitchen",
           title: "Best Blenders for Smoothies 2026",
-          img: "https://pickora.shop/wp-content/uploads/2026/11/best-blenders-for-smoothies-2026-cover.webp",
-          url: "https://pickora.shop/best-blenders-for-smoothies-2026/"
+          img: "/wp-content/uploads/2026/11/best-blenders-for-smoothies-2026-cover.webp",
+          url: "/best-blenders-for-smoothies-2026/"
         },
         {
           hub: "Home & Kitchen",
           title: "How to Choose a Robot Vacuum in 2026",
-          img: "https://pickora.shop/wp-content/uploads/2026/11/how-to-choose-a-robot-vacuum-cover.webp",
-          url: "https://pickora.shop/how-to-choose-a-robot-vacuum/"
+          img: "/wp-content/uploads/2026/11/how-to-choose-a-robot-vacuum-cover.webp",
+          url: "/how-to-choose-a-robot-vacuum/"
         }
       ]
     },
@@ -234,20 +234,20 @@
         {
           hub: "Pet Supplies",
           title: "Best Dog Cameras of 2026",
-          img: "https://pickora.shop/wp-content/uploads/2026/11/best-dog-camera-2026-cover.webp",
-          url: "https://pickora.shop/best-dog-camera-2026/"
+          img: "/wp-content/uploads/2026/11/best-dog-camera-2026-cover.webp",
+          url: "/best-dog-camera-2026/"
         },
         {
           hub: "Pet Supplies",
           title: "How to Choose a Pet Camera",
-          img: "https://pickora.shop/wp-content/uploads/2026/11/how-to-choose-a-pet-camera-cover.webp",
-          url: "https://pickora.shop/how-to-choose-a-pet-camera/"
+          img: "/wp-content/uploads/2026/11/how-to-choose-a-pet-camera-cover.webp",
+          url: "/how-to-choose-a-pet-camera/"
         },
         {
           hub: "Pet Supplies",
           title: "Best Budget Pet Cameras 2026",
-          img: "https://pickora.shop/wp-content/uploads/2026/11/best-budget-pet-camera-2026-cover.webp",
-          url: "https://pickora.shop/best-budget-pet-camera-2026/"
+          img: "/wp-content/uploads/2026/11/best-budget-pet-camera-2026-cover.webp",
+          url: "/best-budget-pet-camera-2026/"
         }
       ]
     }
@@ -256,12 +256,12 @@
   function hubGuides() {
     var rule = HUB_RULES[hubFilter] || HUB_RULES["consumer-electronics"];
     var data = window.PICKORA_REVIEWS;
-    var featured = (data && data.featured) || [];
+    var pool = (data && data.all && data.all.length ? data.all : (data && data.featured) || []);
     var seen = {};
-    var list = featured.filter(function (g) {
+    var list = pool.filter(function (g) {
       var hub = String(g.hub || g.cat || "").toLowerCase();
       var hay = [g.title, g.keywords, g.summary, hub].join(" ").toLowerCase();
-      var ok = rule.hubMatch.test(hub) || rule.keywords.test(hay);
+      var ok = hub ? rule.hubMatch.test(hub) : rule.keywords.test(hay);
       if (!ok) return false;
       var id = g.id || g.url || g.title;
       if (seen[id]) return false;
@@ -285,13 +285,13 @@
     if (countLabel) {
       countLabel.textContent = list.length
         ? "Current desk · 2026"
-        : "No matches on this desk";
+        : "Shortlist hub · 2026";
     }
     if (!list.length) {
       if (hubFilter === "fitness-health") {
         rail.innerHTML =
-          '<p class="guides-spine-empty">No published fitness guides yet — product shortlists live below. <a class="guides-spine-browse" href="../guides/">Browse all guides →</a></p>';
-        if (countLabel) countLabel.textContent = "Guides coming · 2026";
+          '<p class="guides-spine-empty">Fitness &amp; Health features curated product shortlists while dedicated long-form buying guides are queued. <a class="guides-spine-browse" href="../guides/">Browse All Buying Guides →</a></p>';
+        if (countLabel) countLabel.textContent = "Shortlists live · guides queued";
       } else {
         rail.innerHTML = '<p class="guides-spine-empty">No guides on this desk yet. <a class="guides-spine-browse" href="../guides/">Browse all guides →</a></p>';
       }

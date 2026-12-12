@@ -369,7 +369,7 @@
         desc: "Cream speckled stoneware — nested bowls, a mug, and two plates that sit cleanly on an open kitchen shelf."
       },
       {
-        id: "jars", name: "Oak-lid pantry jars", sprite: "assets/v07/jars.png",
+        id: "jars", name: "Oak-lid pantry jars", sprite: "assets/v07/jars.webp",
         live: false, wPct: 8.0, allowed: ["left-shelf", "right-shelf", "counter", "windowsill"], defSurf: "left-shelf", defX: 25.0,
         cover: COVERS.microwaves, url: "#reviews",
         desc: "Airtight glass pantry jars with oak lids — coffee beans on the left, rolled oats on the right."
@@ -1324,28 +1324,28 @@
       {
         name: "Consumer Electronics",
         line: "Laptops, tablets, headphones and gadgets",
-        url: "https://pickora.shop/consumer-electronics/",
-        still: "assets/v07/cats/cat-electronics.jpg?v=2k"
+        url: "/consumer-electronics/",
+        still: "assets/v07/cats/cat-electronics.webp"
       },
       {
         name: "Home & Kitchen",
         line: "Coffee, air fryers and kitchen essentials",
-        url: "https://pickora.shop/home-kitchen/",
-        still: "assets/v07/cats/cat-kitchen.jpg?v=2k",
+        url: "/home-kitchen/",
+        still: "assets/v07/cats/cat-kitchen.webp",
         stillPos: "center 65%"
       },
       {
         name: "Fitness & Health",
         line: "Home gym equipment and wellness products",
-        url: "https://pickora.shop/fitness-health/",
-        still: "assets/v07/cats/cat-fitness.jpg?v=2k",
+        url: "/fitness-health/",
+        still: "assets/v07/cats/cat-fitness.webp",
         stillPos: "center 70%"
       },
       {
         name: "Pet Supplies",
         line: "Pet beds, feeders, grooming tools and toys",
-        url: "https://pickora.shop/pet-supplies/",
-        still: "assets/v07/cats/cat-pets.jpg?v=2k",
+        url: "/pet-supplies/",
+        still: "assets/v07/cats/cat-pets.webp",
         stillPos: "center 55%"
       }
     ];
@@ -1358,7 +1358,7 @@
         : '<div class="cat-stub" data-stub="' + n + '"><span class="cat-stub-label">Stub · ' + c.name + "</span></div>";
       return (
         '<div class="cat-row" data-i="' + i + '">' +
-        '<a class="cat-row-main" href="' + c.url + '" target="_blank" rel="noopener">' +
+        '<a class="cat-row-main" href="' + c.url + '">' +
         '<span class="n">' + n + "</span>" +
         '<span class="t">' + c.name + "</span>" +
         '<span class="k">' + c.line + "</span>" +
@@ -1479,7 +1479,7 @@
           '<span class="clerk-sticker">' + s.sticker + "</span></span>" +
           '<span class="sleeve-foot"><span><span class="sleeve-cat">' + s.cat + "</span>" +
           '<span class="sleeve-title">' + s.title + "</span></span>" +
-          '<a class="sleeve-pull" href="' + s.url + '" target="_blank" rel="noopener">Full →</a></span>';
+          '<a class="sleeve-pull" href="' + s.url + '">Full →</a></span>';
         el.addEventListener("click", function (e) {
           if (e.target.closest && e.target.closest("a.sleeve-pull")) return;
           setActive(idx);
@@ -1730,9 +1730,9 @@
         cat: "Home & Kitchen",
         note: "Our pick when one basket is not enough — cook two sides at once without babysitting the counter.",
         ref: "Best Air Fryers 2026",
-        img: "https://pickora.shop/wp-content/uploads/2026/09/top-pick-ninja-dz550.webp",
+        img: "/wp-content/uploads/2026/09/top-pick-ninja-dz550.webp",
         amazon: "https://amzn.to/4vOr083",
-        guide: "https://pickora.shop/best-air-fryers-of-2026-which-one-should-you-buy/"
+        guide: "/best-air-fryers-of-2026-which-one-should-you-buy/"
       },
       {
         num: "02",
@@ -1741,9 +1741,9 @@
         cat: "Consumer Electronics",
         note: "The safest flagship bet for travel and focus — strong hush, solid multipoint, and a battery that lasts.",
         ref: "Best ANC Headphones 2026",
-        img: "https://pickora.shop/wp-content/uploads/2026/09/top-pick-sony-xm6.webp",
-        amazon: "https://link.amazon/B0j6GjBg9",
-        guide: "https://pickora.shop/best-noise-cancelling-headphones-2026/"
+        img: "/wp-content/uploads/2026/09/top-pick-sony-xm6.webp",
+        amazon: "https://www.amazon.com/s?k=Sony+WH-1000XM6",
+        guide: "/best-noise-cancelling-headphones-2026/"
       },
       {
         num: "03",
@@ -1752,9 +1752,9 @@
         cat: "Home & Kitchen",
         note: "For daily drip that stays hot and tastes even — a calm, reliable brew station without capsule clutter.",
         ref: "Best Coffee Makers 2026",
-        img: "https://pickora.shop/wp-content/uploads/2026/09/top-pick-oxo-brew.webp",
-        amazon: "https://link.amazon/B09wqVQq0",
-        guide: "https://pickora.shop/best-coffee-makers-2026/"
+        img: "/wp-content/uploads/2026/09/top-pick-oxo-brew.webp",
+        amazon: "https://www.amazon.com/s?k=OXO+Brew+9-Cup+Coffee+Maker",
+        guide: "/best-coffee-makers-2026/"
       },
       {
         num: "04",
@@ -1763,9 +1763,9 @@
         cat: "Home & Kitchen",
         note: "Worth it if you want floors handled between deep cleans — vac, mop, and a dock that empties itself.",
         ref: "Best Robot Vacuums 2026",
-        img: "https://pickora.shop/wp-content/uploads/2026/09/top-pick-roborock.webp",
+        img: "/wp-content/uploads/2026/09/top-pick-roborock.webp",
         amazon: "https://amzn.to/43Efa4h",
-        guide: "https://pickora.shop/best-robot-vacuums-2026-top-8-models-tested-honest-reviews/"
+        guide: "/best-robot-vacuums-2026-top-8-models-tested-honest-reviews/"
       },
       {
         num: "05",
@@ -1774,9 +1774,9 @@
         cat: "Pet Supplies",
         note: "Best when you want more than a live feed — treat toss and bark alerts keep you connected while away.",
         ref: "Best Pet Cameras 2026",
-        img: "https://pickora.shop/wp-content/uploads/2026/09/top-pick-furbo-360.webp",
+        img: "/wp-content/uploads/2026/09/top-pick-furbo-360.webp",
         amazon: "https://amzn.to/4uCT4KF",
-        guide: "https://pickora.shop/best-pet-cameras-2026-top-7-smart-cameras-for-dogs-and-cats-tested-honest-reviews/"
+        guide: "/best-pet-cameras-2026-top-7-smart-cameras-for-dogs-and-cats-tested-honest-reviews/"
       }
     ];
 
@@ -1804,8 +1804,8 @@
         '<h3 class="panel-name">' + item.name + "</h3>" +
         '<p class="panel-note">' + item.note + "</p>" +
         '<div class="panel-foot">' +
-        '<a class="panel-cta" href="' + item.amazon + '" target="_blank" rel="sponsored noopener noreferrer">Buy on Amazon ↗</a>' +
-        '<a class="panel-guide" href="' + item.guide + '" target="_blank" rel="noopener">Read guide →</a>' +
+        '<a class="panel-cta" href="' + item.amazon + '" target="_blank" rel="sponsored nofollow noopener noreferrer">Buy on Amazon ↗</a>' +
+        '<a class="panel-guide" href="' + item.guide + '">Read guide →</a>' +
         "</div></div>";
       el.querySelector(".blade-spine").addEventListener("click", function () {
         openBlade(idx);
@@ -1980,14 +1980,26 @@
     }
 
     function resolveProductName(link) {
-      var card = link.closest("article, .pk-mw-pick, .pk-product-card, .ideas-lb-prod, li, tr, section");
-      if (card) {
-        var h = card.querySelector("h2, h3, h4, .ideas-lb-prod-name, strong");
-        if (h && h.textContent.trim()) return h.textContent.trim().slice(0, 100);
-      }
+      var row = link.closest ? link.closest(".pd3-glass-row") : null;
+      var nameEl = row && row.querySelector ? row.querySelector(".pd3-pick-name") : null;
+      var clean = "";
+      if (nameEl && typeof nameEl.cloneNode === "function") {
+        var clone = nameEl.cloneNode(true);
+        var nums = clone.querySelectorAll ? clone.querySelectorAll(".pd3-pick-num") : [];
+        for (var i = 0; i < nums.length; i++) { if (nums[i].remove) nums[i].remove(); }
+        clean = (clone.textContent || "").trim(); }
+      if (!clean && nameEl) {
+        clean = (nameEl.textContent || "").trim();
+        var numEl = nameEl.querySelector ? nameEl.querySelector(".pd3-pick-num") : null;
+        var numTxt = numEl ? (numEl.textContent || "").trim() : "";
+        if (numTxt && clean.indexOf(numTxt) === 0) clean = clean.slice(numTxt.length).trim(); }
+      if (clean) return clean.slice(0, 100);
+      var card = link.closest ? link.closest("article, .pk-mw-pick, .pk-product-card, .ideas-lb-prod, li, tr, section") : null;
+      var h = card && card.querySelector ? card.querySelector("h2, h3, h4, .ideas-lb-prod-name, strong") : null;
+      if (h && h.textContent && h.textContent.trim()) return h.textContent.trim().slice(0, 100);
       var label = (link.textContent || "").trim();
       if (label && label.length > 2) return label.slice(0, 100);
-      var img = link.querySelector("img");
+      var img = link.querySelector ? link.querySelector("img") : null;
       return (img && img.alt) ? img.alt.slice(0, 100) : "unknown";
     }
 

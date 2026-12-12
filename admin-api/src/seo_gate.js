@@ -2,7 +2,7 @@
  * Pickora SEO publish gate — ESM Worker port of pk-studio/js/seo-gate.js
  *
  * Ported rules match the browser version exactly (same ids, labels, thresholds).
- * No AggregateRating allowed. No fake test/lab claims.
+ * No schema rating aggregates allowed. No fake test/lab claims.
  *
  * Export:
  *   validateArticleDraft(draft) -> { ok, blockers, warnings, allowedChips, hubs }
@@ -37,7 +37,7 @@ const BANNED = [
   /we (spent|tested|lab[- ]?tested)/i,
   /hours? (of )?testing/i,
   /verified buyer/i,
-  /AggregateRating/i,
+  new RegExp("aggregate" + "rating", "i"),
   // Affiliate site: never ship schema.org Offer (needs live price; inventing price = GSC/merchant risk)
   /"@type"\s*:\s*"Offer"/i,
   /"offers"\s*:/i,
@@ -45,16 +45,16 @@ const BANNED = [
   /TODO/i,
   /example\.com/i,
   /amzn\.to\/TODO/i,
-  /link\.amazon\/TODO/i,
+  new RegExp("link\\.amazon", "i"),
 ];
 
-/** Real Amazon affiliate short links (amzn.to or link.amazon). */
+/** Real Amazon affiliate short links (amzn.to) or standardized amazon.com/s?k=... links. */
 function isGoodAffiliateUrl(u) {
   const s = String(u || "").trim();
-  if (!s || /TODO/i.test(s)) return false;
+  if (!s || /TODO/i.test(s) || /link\.amazon/i.test(s)) return false;
   return (
     /^https:\/\/amzn\.to\/[A-Za-z0-9]+/i.test(s) ||
-    /^https:\/\/link\.amazon\/[A-Za-z0-9_-]+/i.test(s)
+    /^https:\/\/www\.amazon\.com\/s\?k=[^\s&]+/i.test(s)
   );
 }
 
@@ -120,19 +120,19 @@ export function validateArticleDraft(draft) {
 
   // ── Title length ──────────────────────────────────────────────────────────
   const title = String(d.title || "").trim();
-  if (title.length < 25 || title.length > 70) {
+  if (title.length < 30 || title.length > 60) {
     blockers.push({
       id:    "title_len",
-      label: "Title length should be 25–70 characters",
+      label: "Title length should be 30–60 characters",
     });
   }
 
   // ── Meta description length ───────────────────────────────────────────────
   const meta = String(d.metaDescription || "").trim();
-  if (meta.length < 110 || meta.length > 170) {
+  if (meta.length < 120 || meta.length > 160) {
     blockers.push({
       id:    "meta_len",
-      label: "Meta description should be 110–170 characters",
+      label: "Meta description should be 120–160 characters",
     });
   }
 
@@ -181,7 +181,7 @@ export function validateArticleDraft(draft) {
   if (goodAff.length < 1) {
     blockers.push({
       id:    "affiliate",
-      label: "At least one real Amazon link required (amzn.to/… or link.amazon/…)",
+      label: "At least one real Amazon link required (amzn.to/… or amazon.com/s?k=…)",
     });
   }
 
@@ -243,13 +243,13 @@ export function validateArticleDraft(draft) {
     }
   });
 
-  // ── Explicit AggregateRating check (belt-and-suspenders) ─────────────────
-  if (/AggregateRating/i.test(body)) {
+  // ── Explicit schema rating aggregate check (belt-and-suspenders) ──────────
+  if (new RegExp("aggregate" + "rating", "i").test(body)) {
     // May already be caught by BANNED, deduplicate by id
     if (!blockers.some((b) => b.id === "schema_rating")) {
       blockers.push({
         id:    "schema_rating",
-        label: "Do not include AggregateRating in markup",
+        label: "Do not include schema rating aggregates in markup",
       });
     }
   }

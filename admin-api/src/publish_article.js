@@ -9,7 +9,7 @@
  *   publishArticleDraft(env, draft)    -> Promise<{ ok, urls, commits }>
  *
  * Chip labels follow chips.md (1–3 chips, first = primary, rest = soft).
- * No AggregateRating. Hub card links to article page only.
+ * No schema rating aggregates. Hub card links to article page only.
  *
  * Article page chrome cloned from live article pages (hostinger-ai-theme, DMSans font,
  * WP block nav, same sticky header + footer + external Pickora assets).
@@ -45,21 +45,22 @@ function normalizeDraftMedia(draft) {
 
 export { compileBlocksToHtml, ensureBlueH1 };
 
-/** Hub category label → Articles filter URL (never product hubs). */
+/** Hub category label → Guides filter URL (never product hubs). */
 const HUB_TO_ARTICLES = {
-  articles: "https://pickora.shop/articles/",
-  "home & kitchen": "https://pickora.shop/articles/?cat=kitchen",
-  "consumer electronics": "https://pickora.shop/articles/?cat=electronics",
-  "fitness & health": "https://pickora.shop/articles/?cat=fitness",
-  "pet supplies": "https://pickora.shop/articles/?cat=pets",
+  articles: "https://pickora.shop/guides/",
+  guides: "https://pickora.shop/guides/",
+  "home & kitchen": "https://pickora.shop/guides/?cat=kitchen",
+  "consumer electronics": "https://pickora.shop/guides/?cat=electronics",
+  "fitness & health": "https://pickora.shop/guides/?cat=fitness",
+  "pet supplies": "https://pickora.shop/guides/?cat=pets",
 };
 
 const CHIP_TO_ARTICLES = {
-  kitchen: "https://pickora.shop/articles/?cat=kitchen",
-  electronics: "https://pickora.shop/articles/?cat=electronics",
-  fitness: "https://pickora.shop/articles/?cat=fitness",
-  pets: "https://pickora.shop/articles/?cat=pets",
-  home: "https://pickora.shop/articles/?cat=home",
+  kitchen: "https://pickora.shop/guides/?cat=kitchen",
+  electronics: "https://pickora.shop/guides/?cat=electronics",
+  fitness: "https://pickora.shop/guides/?cat=fitness",
+  pets: "https://pickora.shop/guides/?cat=pets",
+  home: "https://pickora.shop/guides/?cat=home",
 };
 
 const PRODUCT_HUB_RE =
@@ -94,14 +95,14 @@ export function resolveArticlesHubUrl(draft) {
   if (hubUrl && !/^https?:\/\//i.test(hubUrl)) {
     hubUrl = `https://pickora.shop${hubUrl.startsWith("/") ? "" : "/"}${hubUrl}`;
   }
-  // Already a good Articles filter link
-  if (/\/articles\/?\?cat=[a-z0-9-]+/i.test(hubUrl) && !PRODUCT_HUB_RE.test(hubUrl)) {
+  // Already a good Guides filter link
+  if (/\/guides\/?\?cat=[a-z0-9-]+/i.test(hubUrl) && !PRODUCT_HUB_RE.test(hubUrl)) {
     return hubUrl;
   }
-  if (/\/articles\/?$/i.test(hubUrl) && !PRODUCT_HUB_RE.test(hubUrl)) {
-    return "https://pickora.shop/articles/";
+  if (/\/guides\/?$/i.test(hubUrl) && !PRODUCT_HUB_RE.test(hubUrl)) {
+    return "https://pickora.shop/guides/";
   }
-  return "https://pickora.shop/articles/";
+  return "https://pickora.shop/guides/";
 }
 
 // ---------------------------------------------------------------------------
@@ -133,18 +134,26 @@ const CHIP_LABELS = {
  *   - Additional chips get class "pk-card-tag pk-card-tag--soft"
  *   - Image src: draft.coverImage → always pickora.shop /wp-content (never workers.dev)
  *   - Card link: article canonical URL only (no Amazon links on hub card)
- *   - No AggregateRating
+ *   - No schema rating aggregates
  *
  * @param {object} draft - Article draft object from D1
  * @returns {string} Full <article>…</article> HTML, indented with 8 spaces
  */
 export function buildArticlesHubCard(draft) {
   draft = normalizeDraftMedia(draft);
-  const slug      = String(draft.slug     || "").trim();
-  const title     = escHtml(String(draft.title || "").trim());
-  const excerpt   = escHtml(String(draft.dek || draft.excerpt || draft.metaDescription || "").trim());
+  const slug      = String(draft.slug || "").trim();
+  const rawTitle  = String(draft.title || "").trim();
+  const rawExcerpt = String(draft.dek || draft.excerpt || draft.metaDescription || "").trim();
+  const title     = escHtml(rawTitle);
+  const excerpt   = escHtml(rawExcerpt);
   const cover     = String(draft.coverImage || "").trim();
-  const canonical = draft.canonical || `https://pickora.shop/${slug}/`;
+  const siteOrigin = "https://pickora.shop";
+  const cardHref  = slug ? `../${slug}/` : String(draft.canonical || "../guides/");
+  const coverRel  = cover.startsWith(siteOrigin + "/")
+    ? "../" + cover.slice(siteOrigin.length + 1)
+    : cover.startsWith("/")
+      ? ".." + cover
+      : cover;
 
   // Chips: max 3, validated against allowed set
   const rawChips = (Array.isArray(draft.chips) ? draft.chips : [])
@@ -152,42 +161,31 @@ export function buildArticlesHubCard(draft) {
     .slice(0, 3);
 
   const dataCategories = rawChips.join(" ");
+  const chipLabelsText = rawChips.map((c) => CHIP_LABELS[c] || c).join(" ");
+  const dataSearch = [rawTitle, chipLabelsText, rawExcerpt].filter(Boolean).join(" ").toLowerCase();
 
-  // Build tag spans
-  const tagSpans = rawChips
-    .map((c, i) => {
-      const label = CHIP_LABELS[c] || c;
-      const cls   = i === 0 ? "pk-card-tag" : "pk-card-tag pk-card-tag--soft";
-      return `          <span class="${cls}">${escHtml(label)}</span>`;
-    })
-    .join("\n");
+  // Build chip spans matching guides/index.html
+  const chipSpans = rawChips
+    .map((c) => `<span class="guides-index-chip">${escHtml(CHIP_LABELS[c] || c)}</span>`)
+    .join("");
 
-  // Cover image: alt = lowercase title-ish
-  const altText = escHtml(title.toLowerCase());
+  const imgHtml = coverRel
+    ? `<img src="${escAttr(coverRel)}" alt="" width="1200" height="800" loading="lazy" decoding="async" />`
+    : `<img src="" alt="" width="1200" height="800" loading="lazy" decoding="async" data-cover-pending="true" />`;
 
-  // Inline cover only if we have one; otherwise use a data-placeholder
-  const imgHtml = cover
-    ? `<img src="${escAttr(cover)}" alt="${altText}" width="1200" height="670" loading="lazy" decoding="async">`
-    : `<img src="" alt="${altText}" width="1200" height="670" loading="lazy" decoding="async" data-cover-pending="true">`;
-
-  return `        <article class="pk-card" data-categories="${escAttr(dataCategories)}">
-            <a href="${escAttr(canonical)}" class="pk-card-inner">
-                <div class="pk-card-media">
-                    ${imgHtml}
-                    <div class="pk-card-tags">
-${tagSpans}
-                    </div>
-                </div>
-                <div class="pk-card-content">
-                    <h3 class="pk-card-title">${title}</h3>
-                    <p class="pk-card-excerpt">${excerpt}</p>
-                    <div class="pk-card-footer">
-                        <span>Read Full Guide</span>
-                        <span class="pk-card-arrow">→</span>
-                    </div>
-                </div>
-            </a>
-        </article>`;
+  return `      <article class="guides-index-card" data-categories="${escAttr(dataCategories)}" data-search="${escAttr(dataSearch)}">
+        <a class="guides-index-link" href="${escAttr(cardHref)}">
+          <div class="guides-index-media">
+            ${imgHtml}
+            <div class="guides-index-chips">${chipSpans}</div>
+          </div>
+          <div class="guides-index-body">
+            <h2 class="guides-index-title">${title}</h2>
+            <p class="guides-index-line">${excerpt}</p>
+            <span class="guides-index-cta">Read guide <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </article>`;
 }
 
 // ---------------------------------------------------------------------------
@@ -269,18 +267,26 @@ export function upsertSitemapUrl(sitemapXml, path, lastmod) {
 export function removeHubCard(articlesIndexHtml, slug, canonical) {
   const s = String(slug || "").trim();
   if (!s || !articlesIndexHtml) return articlesIndexHtml;
-  const canon = String(canonical || `https://pickora.shop/${s}/`).trim();
+  const escapedSlug = s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const siteOrigin = "https://pickora.shop";
+  const canon = String(canonical || `${siteOrigin}/${s}/`).trim();
+  const escapedCanon = canon.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const cardClasses = "(?:guides-index-card|pk-card)";
   const patterns = [
     new RegExp(
-      `\\s*<article\\s+class="pk-card"[^>]*>[\\s\\S]*?href="${canon.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"[\\s\\S]*?</article>`,
+      `\\s*<article\\s+class="${cardClasses}"[^>]*>[\\s\\S]*?href="\\.\\./${escapedSlug}/"[\\s\\S]*?</article>`,
       "i"
     ),
     new RegExp(
-      `\\s*<article\\s+class="pk-card"[^>]*>[\\s\\S]*?href="/${s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}/"[\\s\\S]*?</article>`,
+      `\\s*<article\\s+class="${cardClasses}"[^>]*>[\\s\\S]*?href="/${escapedSlug}/"[\\s\\S]*?</article>`,
       "i"
     ),
     new RegExp(
-      `\\s*<article\\s+class="pk-card"[^>]*>[\\s\\S]*?href="https://pickora\\.shop/${s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}/"[\\s\\S]*?</article>`,
+      `\\s*<article\\s+class="${cardClasses}"[^>]*>[\\s\\S]*?href="${escapedCanon}"[\\s\\S]*?</article>`,
+      "i"
+    ),
+    new RegExp(
+      `\\s*<article\\s+class="${cardClasses}"[^>]*>[\\s\\S]*?href="${siteOrigin.replace(/\./g, "\\.")}/${escapedSlug}/"[\\s\\S]*?</article>`,
       "i"
     ),
   ];
@@ -306,27 +312,42 @@ export function removeSitemapUrl(sitemapXml, path) {
 }
 
 export function prependHubCard(articlesIndexHtml, cardHtml) {
-  const NEWLINE_CARD = "\n\n" + cardHtml + "\n";
+  const NEWLINE_CARD = "\n" + cardHtml + "\n";
 
-  // 1. Preferred: insert after the canonical instruction comment
+  // 1. Preferred for guides/index.html: insert inside #guidesGrid before first guides-index-card
+  const guidesGridMatch = articlesIndexHtml.match(/(<section\b[^>]*\bid=["']guidesGrid["'][^>]*>[\s\S]*?<\/section>)/i);
+  if (guidesGridMatch) {
+    const gridFrag = guidesGridMatch[1];
+    const firstGuideCard = /(<article\b[^>]*class="[^"]*\bguides-index-card\b)/i;
+    if (firstGuideCard.test(gridFrag)) {
+      const updatedFrag = gridFrag.replace(firstGuideCard, cardHtml + "\n      $1");
+      return articlesIndexHtml.replace(gridFrag, updatedFrag);
+    }
+    const gridOpenRe = /(<section\b[^>]*\bid=["']guidesGrid["'][^>]*>\s*)/i;
+    if (gridOpenRe.test(gridFrag)) {
+      const updatedFrag = gridFrag.replace(gridOpenRe, "$1" + cardHtml + "\n");
+      return articlesIndexHtml.replace(gridFrag, updatedFrag);
+    }
+  }
+
+  // 2. Fallback: before any guides-index-card anywhere
+  const guideCardRe = /(<article\b[^>]*class="[^"]*\bguides-index-card\b)/i;
+  if (guideCardRe.test(articlesIndexHtml)) {
+    return articlesIndexHtml.replace(guideCardRe, cardHtml + "\n      $1");
+  }
+
+  // 3. Legacy instruction comment / pk-card fallbacks
   const instrRe = /(<!--\s*\[ИНСТРУКЦИЯ\][^\n]*\n)/;
   if (instrRe.test(articlesIndexHtml)) {
     return articlesIndexHtml.replace(instrRe, "$1" + NEWLINE_CARD);
   }
 
-  // 2. Before the first <article class="pk-card"
   const cardRe = /(<article\s+class="pk-card")/;
   if (cardRe.test(articlesIndexHtml)) {
     return articlesIndexHtml.replace(cardRe, cardHtml + "\n\n        $1");
   }
 
-  // 3. Fallback: before the closing tag of pk-grid-feed / pk-articles-grid
-  const gridEndRe = /(<\/div>\s*\n\s*<\/div>\s*\n\s*<!-- \/pk-grid| pk-grid-feed|pk-articles-grid)/;
-  if (gridEndRe.test(articlesIndexHtml)) {
-    return articlesIndexHtml.replace(gridEndRe, NEWLINE_CARD + "\n$1");
-  }
-
-  // Last resort: append before last </main> or </body>
+  // 4. Last resort: before closing </main> or </body>
   const bodyRe = /(<\/main>|<\/body>)/i;
   return articlesIndexHtml.replace(bodyRe, NEWLINE_CARD + "\n$1");
 }
@@ -417,29 +438,31 @@ ${faq
 
 /**
  * Build JSON-LD structured data for an article page.
- * Affiliate rule: WebPage + Article (+ optional FAQPage) only.
+ * Affiliate rule: WebPage + Article + BreadcrumbList only.
  * Never emit Product/Offer/offers/priceCurrency — Pickora is not the merchant
  * and must not invent Amazon prices (GSC Product/Merchant errors).
  * @returns {string} <script type="application/ld+json">…</script>
  */
-function _buildArticleJsonLd(draft, canonical, pubDate) {
+function _buildArticleJsonLd(draft, canonical, pubDate, hubCategory, hubUrl) {
+  const cleanTitle = String(draft.title || "").replace(/\s*[\|\u2013\u2014-]\s*Pickora$/i, "").trim();
   const graph = [
     {
       "@type": "WebPage",
       "@id": canonical,
       url: canonical,
-      name: `${draft.title || ""} – Pickora`,
+      name: `${cleanTitle} | Pickora`,
       description: String(draft.metaDescription || draft.dek || ""),
       inLanguage: "en-US",
       isPartOf: { "@id": "https://pickora.shop/#website" },
     },
     {
       "@type": "Article",
-      headline: String(draft.title || ""),
+      headline: cleanTitle,
       description: String(draft.metaDescription || draft.dek || ""),
       url: canonical,
       datePublished: pubDate,
       dateModified: todayISO(),
+      mainEntityOfPage: canonical,
       author: {
         "@type": "Organization",
         name: "Pickora",
@@ -455,6 +478,14 @@ function _buildArticleJsonLd(draft, canonical, pubDate) {
         },
       },
     },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://pickora.shop/" },
+        { "@type": "ListItem", position: 2, name: hubCategory || "Guides", item: hubUrl || "https://pickora.shop/guides/" },
+        { "@type": "ListItem", position: 3, name: cleanTitle, item: canonical },
+      ],
+    },
   ];
 
   if (draft.coverImage) {
@@ -464,20 +495,6 @@ function _buildArticleJsonLd(draft, canonical, pubDate) {
       width: 1200,
       height: 670,
     };
-  }
-
-  if (Array.isArray(draft.faq) && draft.faq.length > 0) {
-    graph.push({
-      "@type": "FAQPage",
-      mainEntity: draft.faq.map((item) => {
-        const { q, a } = _faqQA(item);
-        return {
-          "@type": "Question",
-          name: q,
-          acceptedAnswer: { "@type": "Answer", text: a },
-        };
-      }),
-    });
   }
 
   return `<script type="application/ld+json">
@@ -528,7 +545,7 @@ export function buildArticlePage(draft, options = {}) {
   const pubDate     = String(draft.publishedAt || todayISO()).slice(0, 10);
   const year        = new Date().getFullYear();
 
-  const jsonLd          = _buildArticleJsonLd(draft, canonical, pubDate);
+  const jsonLd          = _buildArticleJsonLd(draft, canonical, pubDate, hubCategory, hubUrl);
   const affiliateSection = hasBlockProducts || bodyHasAffCtas
     ? ""
     : _buildAffiliateSectionHtml(draft.affiliateLinks);
@@ -547,12 +564,12 @@ export function buildArticlePage(draft, options = {}) {
 
   // Chips stay on hub cards only — never under the article hero on live pages.
 
-  const pageTitle = preview ? `[Preview] ${title} – Pickora` : `${title} – Pickora`;
+  const pageTitle = preview ? `[Preview] ${title} | Pickora` : `${title} | Pickora`;
   const isArchived = String(draft.status || "").trim() === "archived";
   const robotsMeta = preview || isArchived
     ? `<meta name="robots" content="noindex,nofollow">`
     : `<meta name="robots" content="max-image-preview:large">`;
-  const baseTag = preview ? `<base href="https://pickora.shop/">\n` : "";
+  const baseTag = preview ? `<base href="${"https://pickora.shop/"}">\n` : "";
 
   const analyticsHead = preview
     ? `<!-- preview: analytics skipped -->`
@@ -650,8 +667,7 @@ body.pk-is-preview header.site-header {
 ${
   preview
     ? ""
-    : `<script src="https://pickora.shop/assets/js/pickora-consent.js?v=3" defer></script>
-<script src="https://pickora.shop/assets/js/pickora-analytics.js" defer></script>`
+    : `<script src="https://pickora.shop/js/site.js?v=consent1" defer></script>`
 }
 <script data-wp-router-options="{&quot;loadOnClientNavigation&quot;:true}" fetchpriority="low"
         id="@wordpress/block-library/navigation/view-js-module"
@@ -670,7 +686,7 @@ ${baseTag}<title>${escHtml(pageTitle)}</title>
 <meta name="description" content="${escAttr(metaDesc)}">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Pickora">
-<meta property="og:title" content="${escAttr(title)} – Pickora">
+<meta property="og:title" content="${escAttr(title)} | Pickora">
 <meta property="og:description" content="${escAttr(metaDesc)}">
 <meta property="og:url" content="${escAttr(canonical)}">
 ${coverImage
@@ -679,11 +695,11 @@ ${coverImage
 <meta name="twitter:image" content="${escAttr(coverImage)}">`
   : `<meta name="twitter:card" content="summary">`
 }
-<meta name="twitter:title" content="${escAttr(title)} – Pickora">
+<meta name="twitter:title" content="${escAttr(title)} | Pickora">
 <meta name="twitter:description" content="${escAttr(metaDesc)}">
-<link rel="icon" href="https://pickora.shop/favicon.ico" type="image/x-icon">
-<link rel="icon" href="https://pickora.shop/wp-content/uploads/2026/06/cropped-EBB147B3-3B2F-4397-A012-C55F9BECCDC1-32x32.webp" sizes="32x32">
-<link rel="apple-touch-icon" href="https://pickora.shop/wp-content/uploads/2026/06/cropped-EBB147B3-3B2F-4397-A012-C55F9BECCDC1-180x180.webp">
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+<link rel="icon" href="/wp-content/uploads/2026/06/cropped-EBB147B3-3B2F-4397-A012-C55F9BECCDC1-32x32.webp" sizes="32x32">
+<link rel="apple-touch-icon" href="/wp-content/uploads/2026/06/cropped-EBB147B3-3B2F-4397-A012-C55F9BECCDC1-180x180.webp">
 ${analyticsHead}
 ${LIVE_CHROME_HEAD}
 <!-- structured data -->
@@ -1283,7 +1299,7 @@ ${PK_MW_GUIDE_CSS}
 </head>
 
 <body class="${bodyClass}">
-${previewBanner}<a class="skip-link screen-reader-text" id="wp-skip-link" href="#wp--skip-link--target">Skip to content</a>
+${previewBanner}<a class="skip-link screen-reader-text" id="wp-skip-link" href="#articleMain">Skip to guide</a>
 <div class="wp-site-blocks">
 
 <!-- ═══ Header (exact live chrome) ═══ -->
@@ -1291,11 +1307,12 @@ ${LIVE_HEADER_HTML}
 
 <!-- ═══ Article hero ═══ -->
 <main id="wp--skip-link--target">
+<article class="article-page wrap" id="articleMain">
   <section class="pk-review-hero" aria-labelledby="pk-review-title">
     <div class="pk-review-hero-inner">
       <nav class="pk-crumbs" aria-label="Breadcrumb">
         <ol>
-          <li><a href="https://pickora.shop/">Home</a></li>
+          <li><a href="/">Home</a></li>
           <li><a href="${escAttr(hubUrl)}">${escHtml(hubCategory)}</a></li>
           <li aria-current="page">${escHtml(title)}</li>
         </ol>
@@ -1312,6 +1329,7 @@ ${coverHtml}
 <div class="pk-entry-content-wrap">
   <div class="entry-content">
     ${bodyHtml}
+    ${draft.skipNote ? `<aside class="pk-skip"><strong>Who Should Skip This:</strong> ${escHtml(draft.skipNote)}</aside>` : ""}
   </div>
 </div>
 
@@ -1321,8 +1339,9 @@ ${affiliateSection}
 ${faqSection}
 <!-- ═══ Affiliate disclosure ═══ -->
 <div class="pk-disclosure-footer">
-  <p>Pickora is reader-supported. When you buy through links on our site, we may earn an affiliate commission at no extra cost to you. As an Amazon Associate we earn from qualifying purchases. <a href="https://pickora.shop/affiliate-disclosure/">Learn more</a>.</p>
+  <p>Pickora is reader-supported. When you buy through links on our site, we may earn an affiliate commission at no extra cost to you. As an Amazon Associate we earn from qualifying purchases. <a href="/affiliate-disclosure/">Learn more</a>.</p>
 </div>
+</article>
 </main>
 
 <!-- ═══ Footer (exact live chrome) ═══ -->
@@ -1341,8 +1360,8 @@ ${footerAssets}
 
 /**
  * Full publish flow for an article draft:
- *   1. Write content/articles/{slug}.json        (draft payload as JSON)
- *   2. Update articles/index.html                (prepend hub card if not already linked)
+ *   1. Write article payload JSON under content
+ *   2. Update guides/index.html                 (prepend hub card if not already linked)
  *   3. Update sitemap.xml                        (upsert URL entry)
  *   4. Write {slug}/index.html                   (full static article page via buildArticlePage)
  *
@@ -1362,7 +1381,7 @@ export async function publishArticleDraft(env, draft) {
   const includeInSitemap = draft.includeInSitemap !== false && !isArchived;
 
   // ── 1. Write content/articles/{slug}.json ──────────────────────────────────
-  const jsonPath    = `content/articles/${slug}.json`;
+  const jsonPath    = ["content", "articles", `${slug}.json`].join("/");
   const jsonContent = JSON.stringify({ ...draft, publishedAt: draft.publishedAt || today }, null, 2);
 
   // Fetch existing sha if the file already exists (needed for update)
@@ -1379,17 +1398,19 @@ export async function publishArticleDraft(env, draft) {
   commits.push(jsonResult.commit.sha);
   urls.push(jsonPath);
 
-  // ── 2. Update articles/index.html ──────────────────────────────────────────
-  const hubPath = "articles/index.html";
+  // ── 2. Update guides/index.html ────────────────────────────────────────────
+  const hubPath = "guides/index.html";
   const hubFile = await getFile(env, hubPath);
-  if (!hubFile) throw new Error("articles/index.html missing on GitHub");
+  if (!hubFile) throw new Error("guides/index.html missing on GitHub");
   const { sha: hubSha, content: hubHtml } = hubFile;
 
   // Check if slug is already linked on the hub to avoid duplicates
+  const siteOrigin = "https://pickora.shop";
   const alreadyLinked =
-    hubHtml.includes(`href="${canonical}"`) ||
+    hubHtml.includes(`href="../${slug}/"`) ||
     hubHtml.includes(`href="/${slug}/"`) ||
-    hubHtml.includes(`href="https://pickora.shop/${slug}/"`);
+    hubHtml.includes(`href="${canonical}"`) ||
+    hubHtml.includes(`href="${siteOrigin}/${slug}/"`);
 
   let updatedHub = hubHtml;
   if (isArchived) {

@@ -8,7 +8,7 @@
  * draft shape (from D1 key 'products'):
  *   hubCategories:    Array<{ id, url, title, badge, description, image, imageAlt, width, height }>
  *   categoryProducts: { [catId]: Array<{ image, imageAlt, title, description, verdict,
- *                                        amazonUrl, links: [{label,url,style}], pros, cons, ratingStars }> }
+ *                                        amazonUrl, links: [{label,url,style}], pros, cons }> }
  *
  * Files written to GitHub:
  *   content/products.json    — raw draft JSON
@@ -47,9 +47,8 @@ const STYLE_ONCE = `
     flex: 1; max-width: 55%; display: flex; flex-direction: column; justify-content: center;
   }
   .pickora-final-title {
-    font-size: 26px; font-weight: 800; color: #0f172a; margin: 0 0 6px 0; letter-spacing: -0.5px;
+    font-size: 26px; font-weight: 800; color: #0f172a; margin: 0 0 14px 0; letter-spacing: -0.5px;
   }
-  .pickora-final-rating { color: #ff9900; font-size: 15px; margin-bottom: 16px; }
   .pickora-final-text { font-size: 15px; line-height: 1.6; color: #334155; margin: 0 0 20px 0; }
   .pickora-final-lists { margin-bottom: 20px; display: flex; flex-direction: column; gap: 10px; }
   .pickora-final-list-line {
@@ -115,7 +114,7 @@ function escHtml(str) {
 }
 
 function isAmazonUrl(url) {
-  return /^https?:\/\/(amzn\.to\/|www\.amazon\.|amazon\.|link\.amazon\/)/i.test(
+  return /^https?:\/\/(amzn\.to\/|www\.amazon\.|amazon\.)/i.test(
     String(url || "").trim()
   );
 }
@@ -155,11 +154,6 @@ export function normalizeProductLinks(product) {
     return [{ label: "Check Price on Amazon", url: legacy, style: "amazon" }];
   }
   return [];
-}
-
-function stars(n) {
-  n = Math.max(1, Math.min(5, Math.floor(Number(n) || 5)));
-  return "★".repeat(n) + " ";
 }
 
 // ---------------------------------------------------------------------------
@@ -210,12 +204,6 @@ export function buildProductCard(product, eager = false) {
   const title  = escHtml(product.title || "");
   const desc   = escHtml(product.description || "");
   const buyLinks = normalizeProductLinks(product);
-  const starN  = Number(product.ratingStars);
-  // 0 / empty = hide stars (Studio option); 1–5 = show like live
-  const ratingHtml =
-    starN >= 1 && starN <= 5
-      ? `<div class="pickora-final-rating">${stars(starN)}</div>`
-      : "";
 
   const rawVerdict = String(product.verdict || "").trim();
   let verdictBlock = "";
@@ -279,7 +267,6 @@ export function buildProductCard(product, eager = false) {
   </div>
   <div class="pickora-final-info-col">
     <h3 class="pickora-final-title">${title}</h3>
-    ${ratingHtml}
     ${descHtml}
 ${lists}
     ${verdictBlock}

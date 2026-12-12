@@ -649,12 +649,17 @@ function publicCatalogImage(img) {
 }
 
 async function handleArticles() {
-  const res = await fetch("https://pickora.shop/articles/", {
+  const res = await fetch("https://pickora.shop/guides/", {
     cf: { cacheTtl: 120 },
   });
   if (!res.ok) return json({ articles: [], error: "catalog_fetch_failed" }, 502);
   const text = await res.text();
-  const blocks = [...text.matchAll(/<article class="pk-card"[^>]*>([\s\S]*?)<\/article>/gi)];
+  const guideBlocks = [
+    ...text.matchAll(/<article\b[^>]*class="[^"]*\bguides-index-card\b[^"]*"[^>]*>([\s\S]*?)<\/article>/gi),
+  ];
+  const blocks = guideBlocks.length
+    ? guideBlocks
+    : [...text.matchAll(/<article\b[^>]*class="[^"]*\bpk-card\b[^"]*"[^>]*>([\s\S]*?)<\/article>/gi)];
   const CATEGORY_MAP = {
     audio: "Consumer Electronics",
     electronics: "Consumer Electronics",
@@ -668,14 +673,29 @@ async function handleArticles() {
     pets: "Pet Supplies",
   };
   const articles = blocks.map((m) => {
+    const openTag = m[0].slice(0, m[0].indexOf(">") + 1);
     const block = m[1];
     const href = (block.match(/href="([^"]+)"/) || [])[1] || "";
-    const img = (block.match(/<img[^>]+src="([^"]+)"/) || [])[1] || "";
+    const rawImg = (block.match(/<img[^>]+src="([^"]+)"/) || [])[1] || "";
+    const img = rawImg.replace(/^(?:\.\.\/)+/, "/");
     const alt = (block.match(/<img[^>]+alt="([^"]*)"/) || [])[1] || "";
-    const title = stripTags((block.match(/class="pk-card-title">([\s\S]*?)<\/h3>/) || [])[1] || "");
-    const excerpt = stripTags((block.match(/class="pk-card-excerpt">([\s\S]*?)<\/p>/) || [])[1] || "");
-    const cats = ((block.match(/data-categories="([^"]*)"/) || [])[1] || "").split(/\s+/).filter(Boolean);
-    let url = href.startsWith("http") ? new URL(href).pathname : href;
+    const title = stripTags(
+      (block.match(/class="guides-index-title">([\s\S]*?)<\/h2>/) ||
+        block.match(/class="pk-card-title">([\s\S]*?)<\/h3>/) ||
+        [])[1] || ""
+    );
+    const excerpt = stripTags(
+      (block.match(/class="guides-index-line">([\s\S]*?)<\/p>/) ||
+        block.match(/class="pk-card-excerpt">([\s\S]*?)<\/p>/) ||
+        [])[1] || ""
+    );
+    const catAttr =
+      (openTag.match(/data-(?:categories|chips)="([^"]*)"/) ||
+        block.match(/data-(?:categories|chips)="([^"]*)"/) ||
+        [])[1] || "";
+    const cats = catAttr.split(/\s+/).filter(Boolean);
+    let url = href.startsWith("http") ? new URL(href).pathname : href.replace(/^(?:\.\.\/)+/, "/");
+    if (url && !url.startsWith("/")) url = "/" + url;
     if (url && !url.endsWith("/")) url += "/";
     const slug = url.replace(/^\/|\/$/g, "").split("/").pop() || "";
     let category = "Home & Kitchen";

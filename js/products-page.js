@@ -14,9 +14,8 @@
   function guides() {
     var data = window.PICKORA_REVIEWS;
     if (!data) return [];
-    var featured = data.featured || [];
-    if (featured.length) return featured.slice();
-    return [];
+    var list = (data.all && data.all.length) ? data.all : (data.featured || []);
+    return list.slice();
   }
 
   function escapeAttr(s) {

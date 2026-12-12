@@ -54,7 +54,7 @@ export function resolvePinSlug(pin) {
 }
 
 function isAmazonUrl(url) {
-  return /^https?:\/\/(amzn\.to\/|www\.amazon\.|amazon\.|link\.amazon\/)/i.test(
+  return /^https?:\/\/(amzn\.to\/|www\.amazon\.|amazon\.)/i.test(
     String(url || "").trim()
   );
 }

@@ -1,4 +1,4 @@
-/* Guides index — search + category filter (live /articles/ categories) + live count */
+/* Guides index — search + category filter (/guides/ chips) + live count */
 (function () {
   "use strict";
 
@@ -9,7 +9,7 @@
   var cards = [].slice.call(document.querySelectorAll(".guides-index-card"));
   var activeFilter = "all";
 
-  /* Same category set as the live /articles/ filter row */
+  /* Category set matching /guides/ chip filter row */
   var CATS = [
     "audio",
     "electronics",

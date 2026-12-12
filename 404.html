@@ -76,35 +76,10 @@
   html.is-scroll-pending,
   html.is-scroll-pending body { visibility: hidden !important; }
 </style>
-<script>
-(function () {
-  var t = "day";
-  try {
-    var s = localStorage.getItem("pickora_proto_theme");
-    if (s === "day" || s === "rain" || s === "night") t = s;
-  } catch (e) {}
-  var root = document.documentElement;
-  root.setAttribute("data-theme", t);
-  root.style.colorScheme = t === "night" ? "dark" : "light";
-  root.style.backgroundColor = t === "night" ? "#0e1113" : t === "rain" ? "#e4e9ed" : "#f5f2ec";
-  window.__PICKORA_THEME__ = t;
-  try {
-    var host = location.hostname || "";
-    var isLab = host === "127.0.0.1" || host === "localhost" || host === "[::1]";
-    if (!isLab && !localStorage.getItem("pk_consent")) root.classList.add("pk-consent-open");
-    else root.classList.remove("pk-consent-open");
-  } catch (e2) {}
-})();
-</script>
-<style id="pickora-theme-boot">
-  html, body { background-color: #f5f2ec; }
-  html[data-theme="rain"], html[data-theme="rain"] body { background-color: #e4e9ed; }
-  html[data-theme="night"], html[data-theme="night"] body { background-color: #0e1113; }
-</style>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex, follow" />
 <title>404: Page not found | Pickora</title>
-<meta name="description" content="This Pickora page is missing. Head home, open the latest guides, or browse categories." />
+<meta name="description" content="This Pickora page is missing. Head home, open the latest buying guides, or browse products." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Space+Mono:wght@400;700&family=Work+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />

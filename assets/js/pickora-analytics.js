@@ -13,7 +13,6 @@
 
   var AFFILIATE_HOSTS = [
     'amzn.to',
-    'link.amazon',
     'amazon.com',
     'www.amazon.com',
     'amazon.co.uk',

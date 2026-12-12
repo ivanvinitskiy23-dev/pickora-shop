@@ -18,7 +18,7 @@
       category: "travel",
       title: "Carry-on night EDC — sling, bottle & power bank",
       popupDesc: "Carry-on night: soft light, open bag, and the EDC essentials you actually pack for a short trip. Sling, power bank, earbuds, and flat toiletries — a recreatable packing scene, not luxury luggage porn.",
-      img: "https://pickora.shop/wp-content/uploads/2026/10/carry-on-night-edc-ideas.webp",
+      img: "/wp-content/uploads/2026/10/carry-on-night-edc-ideas.webp",
       alt: "Open carry-on and travel EDC essentials laid out on a bed in soft evening light",
       products: [
         { name: "Peak Design Everyday Sling 6L", url: "https://www.amazon.com/s?k=Peak+Design+Everyday+Sling+6L" },
@@ -31,7 +31,7 @@
       category: "kitchen",
       title: "Weeknight kitchen staples",
       popupDesc: "Weeknight meal prep made simple: a lived-in kitchen counter with the staples you actually reach for after work. Soft evening light, chopping board ready, dinner underway — recreatable tools for real weeknights, not a show kitchen.",
-      img: "https://pickora.shop/wp-content/uploads/2026/10/kitchen-weeknight-staples-ideas-nowm.webp",
+      img: "/wp-content/uploads/2026/10/kitchen-weeknight-staples-ideas-nowm.webp",
       alt: "Lived-in kitchen counter with weeknight cooking staples under soft evening light",
       products: [
         { name: "Instant Pot Duo", url: "https://www.amazon.com/s?k=Instant+Pot+Duo" },
@@ -45,7 +45,7 @@
       category: "work",
       title: "Sunlit Simplicity",
       popupDesc: "Find your flow in a space defined by light and clarity. Minimalist Apple tech meets the organic warmth of a Japandi-inspired workspace.",
-      img: "https://pickora.shop/wp-content/uploads/2026/07/Desk_with_MacBook_and_keyboard_202607011350.webp",
+      img: "/wp-content/uploads/2026/07/Desk_with_MacBook_and_keyboard_202607011350.webp",
       alt: "Minimalist Japandi home office setup featuring an Apple MacBook Pro on an aluminum Rain Design mStand laptop stand",
       products: [
         { name: "Apple MacBook Pro (Space Gray)", url: "https://amzn.to/4xXKw3B" },
@@ -58,12 +58,12 @@
       category: "kitchen",
       title: "The Morning Alchemist",
       popupDesc: "Elevate your morning ritual with precision-engineered tools that double as kitchen sculpture. This minimalist setup blends raw concrete textures with high-tech temperature control for a sensory coffee experience.",
-      img: "https://pickora.shop/wp-content/uploads/2026/07/Digen_image_1782918584661.webp",
-      alt: "Minimalist coffee setup featuring a Fellow Stagg white electric kettle and Ember smart mug",
+      img: "/wp-content/uploads/2026/07/Digen_image_1782918584661.webp",
+      alt: "Minimalist coffee setup featuring a Greater Goods white electric kettle and Ember smart mug",
       products: [
         { name: "Greater Goods Electric Gooseneck Kettle", url: "https://amzn.to/4fdWjU9" },
-        { name: "Ember Temperature Control Smart", url: "https://amzn.to/4va01TF" },
-        { name: "Maestri House S2", url: "https://amzn.to/4vIRTus" }
+        { name: "Ember Temperature Control Smart Mug 2", url: "https://amzn.to/4va01TF" },
+        { name: "Maestri House Milk Frother S2", url: "https://amzn.to/4vIRTus" }
       ]
     },
     {
@@ -71,7 +71,7 @@
       category: "work",
       title: "Neon Noir Command",
       popupDesc: "Embrace the night with a setup built for deep focus and futuristic vibes. A stealthy, all-black battle station illuminated by the glow of the screen.",
-      img: "https://pickora.shop/wp-content/uploads/2026/07/Desk_setup_with_cyan_reflection_202607011648.webp",
+      img: "/wp-content/uploads/2026/07/Desk_setup_with_cyan_reflection_202607011648.webp",
       alt: "Monitor setup",
       products: [
         { name: "Razer Huntsman Mini Analog Keyboard", url: "https://amzn.to/4gbXtAA" },
@@ -84,7 +84,7 @@
       category: "work",
       title: "The Scholar’s Corner",
       popupDesc: "Disconnect from the noise and reconnect with tactile craftsmanship. A warm, inviting desk that blends timeless analog tools with modern tech.",
-      img: "https://pickora.shop/wp-content/uploads/2026/07/Digen_image_1782915940164.webp",
+      img: "/wp-content/uploads/2026/07/Digen_image_1782915940164.webp",
       alt: "Cozy dark academia study setup featuring an Azio Retro Classic mechanical keyboard",
       products: [
         { name: "Harber London Leather Desk Mat (Cognac)", url: "https://amzn.to/4wjIRDW" },
@@ -97,7 +97,7 @@
       category: "kitchen",
       title: "The Midnight Speakeasy",
       popupDesc: "Transform your home bar into a moody lounge with shadow-heavy aesthetics and smoke-infused mixology. Precision ice-shaping and premium glassware turn every drink into a cinematic event.",
-      img: "https://pickora.shop/wp-content/uploads/2026/07/A_moody_cinematic_close-up_of_202607011921.webp",
+      img: "/wp-content/uploads/2026/07/A_moody_cinematic_close-up_of_202607011921.webp",
       alt: "Moody home bar scene with a cocktail smoker kit",
       products: [
         { name: "Cocktail Smoker Kit", url: "https://amzn.to/4fdAgNp" },
@@ -110,7 +110,7 @@
       category: "home",
       title: "Plaster & Mohair Hideaway",
       popupDesc: "Designed for the ultimate introvert, this cavernous reading nook is tucked beneath a sweeping architectural staircase. Walls of seamless, bone-colored Tadelakt plaster meet a cool slate flagstone floor, while a plush rust-toned mohair armchair invites you to stay.",
-      img: "https://pickora.shop/wp-content/uploads/2026/07/Sleek_Dyson_Hot_Cool_purifier_standing_on_slate_flagstone_flooring_beside.webp",
+      img: "/wp-content/uploads/2026/07/Sleek_Dyson_Hot_Cool_purifier_standing_on_slate_flagstone_flooring_beside.webp",
       alt: "Sleek Dyson Hot+Cool purifier beside a rust-colored mohair armchair",
       products: [
         { name: "Dyson Purifier Hot+Cool Formaldehyde", url: "https://amzn.to/4f7U97d" },
@@ -254,7 +254,7 @@
           '<div>' +
             '<span class="pd3-pick-name"><span class="pd3-pick-num">' + padPlate(k + 1) + "</span>" + escapeHtml(pr.name) + "</span>" +
           "</div>" +
-          '<a class="ab-btn primary" href="' + escapeHtml(pr.url) + '" target="_blank" rel="sponsored noopener noreferrer">' +
+          '<a class="ab-btn primary" href="' + escapeHtml(pr.url) + '" target="_blank" rel="sponsored nofollow noopener noreferrer">' +
             "<span>View</span><span class=\"ab-btn-arr\" aria-hidden=\"true\"><i>→</i><i>→</i></span>" +
           "</a>" +
         "</div>"
